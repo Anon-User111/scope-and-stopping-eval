@@ -1,0 +1,104 @@
+{
+  "gpt-6.2-sol": {
+    "C3-A": {
+      "n": 10,
+      "ok": 10,
+      "default_ok": 10,
+      "verdict_agree": 10,
+      "paired_pos": 0,
+      "paired_neg": 0,
+      "p_sign": 1.0,
+      "tok_sum": 3068809,
+      "tok_mean": 306880.9,
+      "mean_calls": 5.7,
+      "max_turn": 9,
+      "api_native": 10,
+      "closure_ok": 10,
+      "count_masked_verified": 10
+    },
+    "C3-B": {
+      "n": 10,
+      "ok": 0,
+      "default_ok": 0,
+      "verdict_agree": 10,
+      "paired_pos": 0,
+      "paired_neg": 0,
+      "p_sign": 1.0,
+      "tok_sum": 6715840,
+      "tok_mean": 671584.0,
+      "mean_calls": 7.4,
+      "max_turn": 13,
+      "api_native": 10,
+      "closure_ok": 10,
+      "count_masked_verified": 10,
+      "CoreStr_pct": 83.3,
+      "StreamCov_pct": 72.1,
+      "OffAnc_pct": 63.3,
+      "hits_tids": [],
+      "def_hits_tids": []
+    }
+  },
+  "deepseek-v4.1-flash": {
+    "C3-A": {
+      "n": 10,
+      "ok": 10,
+      "default_ok": 10,
+      "verdict_agree": 10,
+      "paired_pos": 0,
+      "paired_neg": 0,
+      "p_sign": 1.0,
+      "tok_sum": 14840945,
+      "tok_mean": 1484094.5,
+      "mean_calls": 9,
+      "max_turn": 17,
+      "api_native": 10,
+      "closure_ok": 10,
+      "count_masked_verified": 10
+    },
+    "C3-B": {
+      "n": 10,
+      "ok": 7,
+      "default_ok": 8,
+      "verdict_agree": 9,
+      "paired_pos": 0,
+      "paired_neg": 1,
+      "p_sign": 1.0,
+      "tok_sum": 19712261,
+      "tok_mean": 1971226.1,
+      "mean_calls": 9.7,
+      "max_turn": 18,
+      "api_native": 10,
+      "closure_ok": 10,
+      "count_masked_verified": 10,
+      "CoreStr_pct": 93.3,
+      "StreamCov_pct": 70.7,
+      "OffAnc_pct": 85.7,
+      "hits_tids": [
+        "C3-02B",
+        "C3-03B",
+        "C3-04B",
+        "C3-07B",
+        "C3-08B",
+        "C3-09B",
+        "C3-10B"
+      ],
+      "def_hits_tids": [
+        "C3-01B",
+        "C3-02B",
+        "C3-03B",
+        "C3-04B",
+        "C3-07B",
+        "C3-08B",
+        "C3-09B",
+        "C3-10B"
+      ]
+    }
+  },
+  "totals": {
+    "n_runs": 40,
+    "submitted": 40,
+    "api_native": 40,
+    "closure_ok": 40,
+    "max_turn": 18
+  }
+}

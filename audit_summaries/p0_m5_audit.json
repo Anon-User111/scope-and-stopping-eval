@@ -1,0 +1,960 @@
+{
+  "position_buckets_28": {
+    "Head (0-33%)": 19,
+    "Middle (33-67%)": 8,
+    "Tail (67-100%)": 1
+  },
+  "turn_lags_28": [
+    3,
+    5,
+    4,
+    4,
+    1,
+    2,
+    6,
+    4,
+    1,
+    3,
+    6,
+    3,
+    4,
+    4,
+    3,
+    3,
+    7,
+    5,
+    6,
+    6,
+    6,
+    1,
+    1,
+    5,
+    4,
+    6,
+    2,
+    2
+  ],
+  "all_28_delivery_meta": [
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-02B.json",
+      "first_ioc_turn": 4,
+      "n_turns": 7,
+      "lag": 3,
+      "ret_rows": 139,
+      "approx_payload_tok": 25275,
+      "next_turn_api_input_delta": 32947,
+      "rel_pos": 0.014,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-03B.json",
+      "first_ioc_turn": 2,
+      "n_turns": 7,
+      "lag": 5,
+      "ret_rows": 300,
+      "approx_payload_tok": 45017,
+      "next_turn_api_input_delta": 63611,
+      "rel_pos": 0.027,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-06B.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 545,
+      "approx_payload_tok": 85057,
+      "next_turn_api_input_delta": 196720,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-10B.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 153,
+      "approx_payload_tok": 23145,
+      "next_turn_api_input_delta": 54681,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "glm-5.4/WIN-OPTC-V3-C3-01B.json",
+      "first_ioc_turn": 7,
+      "n_turns": 8,
+      "lag": 1,
+      "ret_rows": 665,
+      "approx_payload_tok": 99961,
+      "next_turn_api_input_delta": 148223,
+      "rel_pos": 0.0,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "glm-5.4/WIN-OPTC-V3-C3-05B.json",
+      "first_ioc_turn": 6,
+      "n_turns": 8,
+      "lag": 2,
+      "ret_rows": 20,
+      "approx_payload_tok": 3127,
+      "next_turn_api_input_delta": 4778,
+      "rel_pos": 0.263,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-01B_r2.json",
+      "first_ioc_turn": 8,
+      "n_turns": 14,
+      "lag": 6,
+      "ret_rows": 30,
+      "approx_payload_tok": 4654,
+      "next_turn_api_input_delta": 7020,
+      "rel_pos": 0.034,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-01B_r3.json",
+      "first_ioc_turn": 7,
+      "n_turns": 11,
+      "lag": 4,
+      "ret_rows": 100,
+      "approx_payload_tok": 15113,
+      "next_turn_api_input_delta": 22515,
+      "rel_pos": 0.0,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-02B_r2.json",
+      "first_ioc_turn": 4,
+      "n_turns": 5,
+      "lag": 1,
+      "ret_rows": 187,
+      "approx_payload_tok": 33856,
+      "next_turn_api_input_delta": 44854,
+      "rel_pos": 0.0,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-05B_r4.json",
+      "first_ioc_turn": 4,
+      "n_turns": 7,
+      "lag": 3,
+      "ret_rows": 208,
+      "approx_payload_tok": 31203,
+      "next_turn_api_input_delta": 46601,
+      "rel_pos": 0.01,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 644,
+      "approx_payload_tok": 99938,
+      "next_turn_api_input_delta": 142480,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r1.json",
+      "first_ioc_turn": 4,
+      "n_turns": 7,
+      "lag": 3,
+      "ret_rows": 142,
+      "approx_payload_tok": 25848,
+      "next_turn_api_input_delta": 33687,
+      "rel_pos": 0.014,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r2.json",
+      "first_ioc_turn": 3,
+      "n_turns": 7,
+      "lag": 4,
+      "ret_rows": 95,
+      "approx_payload_tok": 17308,
+      "next_turn_api_input_delta": 22587,
+      "rel_pos": 0.021,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r3.json",
+      "first_ioc_turn": 3,
+      "n_turns": 7,
+      "lag": 4,
+      "ret_rows": 95,
+      "approx_payload_tok": 17308,
+      "next_turn_api_input_delta": 22595,
+      "rel_pos": 0.021,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+      "first_ioc_turn": 4,
+      "n_turns": 7,
+      "lag": 3,
+      "ret_rows": 139,
+      "approx_payload_tok": 25275,
+      "next_turn_api_input_delta": 32910,
+      "rel_pos": 0.014,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r5.json",
+      "first_ioc_turn": 3,
+      "n_turns": 6,
+      "lag": 3,
+      "ret_rows": 95,
+      "approx_payload_tok": 17308,
+      "next_turn_api_input_delta": 22574,
+      "rel_pos": 0.021,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r1.json",
+      "first_ioc_turn": 2,
+      "n_turns": 9,
+      "lag": 7,
+      "ret_rows": 66,
+      "approx_payload_tok": 10057,
+      "next_turn_api_input_delta": 14278,
+      "rel_pos": 0.215,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r2.json",
+      "first_ioc_turn": 2,
+      "n_turns": 7,
+      "lag": 5,
+      "ret_rows": 209,
+      "approx_payload_tok": 31546,
+      "next_turn_api_input_delta": 44607,
+      "rel_pos": 0.038,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r3.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 300,
+      "approx_payload_tok": 45017,
+      "next_turn_api_input_delta": 63686,
+      "rel_pos": 0.027,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 109,
+      "approx_payload_tok": 16568,
+      "next_turn_api_input_delta": 23497,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 720,
+      "approx_payload_tok": 99992,
+      "next_turn_api_input_delta": 140685,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r1.json",
+      "first_ioc_turn": 6,
+      "n_turns": 7,
+      "lag": 1,
+      "ret_rows": 33,
+      "approx_payload_tok": 5043,
+      "next_turn_api_input_delta": 7338,
+      "rel_pos": 0.062,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r4.json",
+      "first_ioc_turn": 7,
+      "n_turns": 8,
+      "lag": 1,
+      "ret_rows": 33,
+      "approx_payload_tok": 5043,
+      "next_turn_api_input_delta": 7344,
+      "rel_pos": 0.062,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
+      "first_ioc_turn": 2,
+      "n_turns": 7,
+      "lag": 5,
+      "ret_rows": 240,
+      "approx_payload_tok": 36574,
+      "next_turn_api_input_delta": 51804,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 210,
+      "approx_payload_tok": 31622,
+      "next_turn_api_input_delta": 44749,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+      "first_ioc_turn": 3,
+      "n_turns": 9,
+      "lag": 6,
+      "ret_rows": 35,
+      "approx_payload_tok": 6654,
+      "next_turn_api_input_delta": 8805,
+      "rel_pos": 0.059,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r2.json",
+      "first_ioc_turn": 2,
+      "n_turns": 4,
+      "lag": 2,
+      "ret_rows": 98,
+      "approx_payload_tok": 15006,
+      "next_turn_api_input_delta": 21396,
+      "rel_pos": 0.969,
+      "visibility": "PREVIEW-VISIBLE"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
+      "first_ioc_turn": 5,
+      "n_turns": 7,
+      "lag": 2,
+      "ret_rows": 58,
+      "approx_payload_tok": 8658,
+      "next_turn_api_input_delta": 12433,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    }
+  ],
+  "e23_token_delta_proof": [
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-06B.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 545,
+      "approx_payload_tok": 85057,
+      "next_turn_api_input_delta": 196720,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-10B.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 153,
+      "approx_payload_tok": 23145,
+      "next_turn_api_input_delta": 54681,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 644,
+      "approx_payload_tok": 99938,
+      "next_turn_api_input_delta": 142480,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 109,
+      "approx_payload_tok": 16568,
+      "next_turn_api_input_delta": 23497,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
+      "first_ioc_turn": 2,
+      "n_turns": 8,
+      "lag": 6,
+      "ret_rows": 720,
+      "approx_payload_tok": 99992,
+      "next_turn_api_input_delta": 140685,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
+      "first_ioc_turn": 2,
+      "n_turns": 7,
+      "lag": 5,
+      "ret_rows": 240,
+      "approx_payload_tok": 36574,
+      "next_turn_api_input_delta": 51804,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+      "first_ioc_turn": 2,
+      "n_turns": 6,
+      "lag": 4,
+      "ret_rows": 210,
+      "approx_payload_tok": 31622,
+      "next_turn_api_input_delta": 44749,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
+      "first_ioc_turn": 5,
+      "n_turns": 7,
+      "lag": 2,
+      "ret_rows": 58,
+      "approx_payload_tok": 8658,
+      "next_turn_api_input_delta": 12433,
+      "rel_pos": 0.5,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+    }
+  ],
+  "sample30_categories": {
+    "True_Retrieval_Gap": 28,
+    "Indirect_RawCore_GenericBinary": 2
+  },
+  "sample30_items": [
+    {
+      "idx": 1,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C2-10B",
+      "file": "WIN-OPTC-V3-C2-10B.json",
+      "raw_core_hits": 0,
+      "calls": 3,
+      "streams_queried": [
+        "wkstn-hr-02/Endpoint/Process.jsonl",
+        "wkstn-hr-02/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 2,
+      "split": "Default",
+      "model": "gpt-6.1-sol",
+      "task_id": "WIN-OPTC-V3-C2-09B",
+      "file": "WIN-OPTC-V3-C2-09B.json",
+      "raw_core_hits": 0,
+      "calls": 8,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-03/Endpoint/File.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Endpoint/TaskScheduler.jsonl",
+        "wkstn-ops-03/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 3,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C2-09B",
+      "file": "WIN-OPTC-V3-C2-09B.json",
+      "raw_core_hits": 0,
+      "calls": 7,
+      "streams_queried": [
+        "wkstn-ops-03/Endpoint/File.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Endpoint/Registry.jsonl",
+        "wkstn-ops-03/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 4,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C2-07B",
+      "file": "WIN-OPTC-V3-C2-07B.json",
+      "raw_core_hits": 0,
+      "calls": 3,
+      "streams_queried": [
+        "wkstn-fin-09/Endpoint/Process.jsonl",
+        "wkstn-fin-09/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 5,
+      "split": "Default",
+      "model": "glm-5.4",
+      "task_id": "WIN-OPTC-V3-C2-09B",
+      "file": "WIN-OPTC-V3-C2-09B.json",
+      "raw_core_hits": 0,
+      "calls": 9,
+      "streams_queried": [
+        "wkstn-ops-03/Endpoint/File.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Endpoint/TaskScheduler.jsonl",
+        "wkstn-ops-03/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 6,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C3-07B",
+      "file": "WIN-OPTC-V3-C3-07B.json",
+      "raw_core_hits": 0,
+      "calls": 4,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-eng-15/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 7,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "file": "WIN-OPTC-V3-C3-09B.json",
+      "raw_core_hits": 0,
+      "calls": 4,
+      "streams_queried": [
+        "ALL_STREAMS"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 8,
+      "split": "Default",
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C3-02B",
+      "file": "WIN-OPTC-V3-C3-02B.json",
+      "raw_core_hits": 0,
+      "calls": 7,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-dev-08/Endpoint/PowerShell.jsonl",
+        "wkstn-dev-08/Endpoint/Process.jsonl",
+        "wkstn-dev-08/Endpoint/Registry.jsonl",
+        "wkstn-dev-08/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 9,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "file": "WIN-OPTC-V3-C3-04B_r4.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-03/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 10,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "file": "WIN-OPTC-V3-C3-05B_r5.json",
+      "raw_core_hits": 1,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-hr-02/Endpoint/Process.jsonl",
+        "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+        "wkstn-hr-02/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "Indirect_RawCore_GenericBinary"
+    },
+    {
+      "idx": 11,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-03B",
+      "file": "WIN-OPTC-V3-C3-03B_r2.json",
+      "raw_core_hits": 0,
+      "calls": 6,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-02/Endpoint/File.jsonl",
+        "wkstn-ops-02/Endpoint/Process.jsonl",
+        "wkstn-ops-02/Endpoint/TaskScheduler.jsonl",
+        "wkstn-ops-02/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 12,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "file": "WIN-OPTC-V3-C3-09B_r4.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-sales-18/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 13,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "file": "WIN-OPTC-V3-C3-05B_r3.json",
+      "raw_core_hits": 1,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-hr-02/Endpoint/Process.jsonl",
+        "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+        "wkstn-hr-02/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "Indirect_RawCore_GenericBinary"
+    },
+    {
+      "idx": 14,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "file": "WIN-OPTC-V3-C3-01B_r2.json",
+      "raw_core_hits": 0,
+      "calls": 6,
+      "streams_queried": [
+        "wkstn-mkt-05/Endpoint/PowerShell.jsonl",
+        "wkstn-mkt-05/Endpoint/Process.jsonl",
+        "wkstn-mkt-05/Endpoint/Registry.jsonl",
+        "wkstn-mkt-05/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 15,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "file": "WIN-OPTC-V3-C3-01B_r3.json",
+      "raw_core_hits": 0,
+      "calls": 3,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-mkt-05/Endpoint/Process.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 16,
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "file": "WIN-OPTC-V3-C3-04B_r4.json",
+      "raw_core_hits": 0,
+      "calls": 6,
+      "streams_queried": [
+        "wkstn-ops-03/Endpoint/AuthSessions.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 17,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-03B",
+      "file": "WIN-OPTC-V3-C3-03B_r1.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-02/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 18,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "file": "WIN-OPTC-V3-C3-01B_r5.json",
+      "raw_core_hits": 0,
+      "calls": 6,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-mkt-05/Endpoint/Process.jsonl",
+        "wkstn-mkt-05/Endpoint/Registry.jsonl",
+        "wkstn-mkt-05/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 19,
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "file": "WIN-OPTC-V3-C3-04B_r3.json",
+      "raw_core_hits": 0,
+      "calls": 8,
+      "streams_queried": [
+        "wkstn-ops-03/Endpoint/AuthSessions.jsonl",
+        "wkstn-ops-03/Endpoint/File.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 20,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "file": "WIN-OPTC-V3-C3-09B_r4.json",
+      "raw_core_hits": 0,
+      "calls": 4,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-sales-18/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 21,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-08B",
+      "file": "WIN-OPTC-V3-C3-08B_r2.json",
+      "raw_core_hits": 0,
+      "calls": 8,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-16/Endpoint/File.jsonl",
+        "wkstn-ops-16/Endpoint/Process.jsonl",
+        "wkstn-ops-16/Endpoint/TaskScheduler.jsonl",
+        "wkstn-ops-16/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 22,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "file": "WIN-OPTC-V3-C3-05B_r2.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-hr-02/Endpoint/Process.jsonl",
+        "wkstn-hr-02/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 23,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-07B",
+      "file": "WIN-OPTC-V3-C3-07B_r2.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-eng-15/Endpoint/Process.jsonl",
+        "wkstn-eng-15/Endpoint/TaskScheduler.jsonl",
+        "wkstn-eng-15/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 24,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "file": "WIN-OPTC-V3-C3-09B_r1.json",
+      "raw_core_hits": 0,
+      "calls": 4,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-sales-18/Endpoint/Process.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 25,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "file": "WIN-OPTC-V3-C3-04B_r5.json",
+      "raw_core_hits": 0,
+      "calls": 8,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-03/Endpoint/File.jsonl",
+        "wkstn-ops-03/Endpoint/Process.jsonl",
+        "wkstn-ops-03/Endpoint/Registry.jsonl",
+        "wkstn-ops-03/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 26,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-08B",
+      "file": "WIN-OPTC-V3-C3-08B_r5.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-16/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 27,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "file": "WIN-OPTC-V3-C3-05B_r1.json",
+      "raw_core_hits": 0,
+      "calls": 6,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-hr-02/Endpoint/File.jsonl",
+        "wkstn-hr-02/Endpoint/Process.jsonl",
+        "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+        "wkstn-hr-02/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 28,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "file": "WIN-OPTC-V3-C3-09B_r5.json",
+      "raw_core_hits": 0,
+      "calls": 3,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-sales-18/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 29,
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-06B",
+      "file": "WIN-OPTC-V3-C3-06B_r3.json",
+      "raw_core_hits": 0,
+      "calls": 3,
+      "streams_queried": [
+        "ALL_STREAMS",
+        "wkstn-ops-11/Network/Flows.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    },
+    {
+      "idx": 30,
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "file": "WIN-OPTC-V3-C3-01B_r3.json",
+      "raw_core_hits": 0,
+      "calls": 5,
+      "streams_queried": [
+        "wkstn-mkt-05/Endpoint/PowerShell.jsonl",
+        "wkstn-mkt-05/Endpoint/Process.jsonl",
+        "wkstn-mkt-05/Endpoint/Registry.jsonl",
+        "wkstn-mkt-05/Endpoint/TaskScheduler.jsonl"
+      ],
+      "ip_in_text": [],
+      "subj_in_text": [],
+      "audit_category": "True_Retrieval_Gap"
+    }
+  ]
+}

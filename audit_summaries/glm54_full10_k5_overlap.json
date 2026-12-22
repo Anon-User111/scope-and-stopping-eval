@@ -1,0 +1,202 @@
+{
+  "n_tasks": 10,
+  "n_runs": 50,
+  "glm54_search_calls": 281,
+  "total_150_search_calls": 721,
+  "glm54_preview_checked": 3267,
+  "glm54_preview_matched": 3267,
+  "empty_qt_pairs": 3,
+  "empty_ev_pairs": 0,
+  "mean_qterm_j": 0.3488,
+  "mean_vis_strm_j": 0.669,
+  "mean_row_set_j": 0.2052,
+  "mean_overlap_coeff": 0.5627,
+  "delta_vis_vs_qt": 0.3202,
+  "delta_rs_vs_qt": -0.1436,
+  "delta_oc_vs_qt": 0.2139,
+  "mean_rows": 318.7,
+  "mean_anchor_share_inter": 0.5197,
+  "mean_ortho_share": 0.5732,
+  "cum_qterms": [
+    4.92,
+    8.19,
+    10.9,
+    13.24,
+    15.3
+  ],
+  "cum_growth": 3.11,
+  "wilcoxon_vis_vs_qterm": {
+    "n_nonzero": 10,
+    "has_abs_ties": false,
+    "w_plus": 52.0,
+    "w_minus": 3.0,
+    "p_greater": 0.00488281,
+    "p_less": 0.99707031,
+    "p_two_sided": 0.00976562
+  },
+  "wilcoxon_rs_vs_qterm": {
+    "n_nonzero": 10,
+    "has_abs_ties": false,
+    "w_plus": 9.0,
+    "w_minus": 46.0,
+    "p_greater": 0.97558594,
+    "p_less": 0.03222656,
+    "p_two_sided": 0.06445312
+  },
+  "wilcoxon_oc_vs_qterm": {
+    "n_nonzero": 10,
+    "has_abs_ties": false,
+    "w_plus": 51.0,
+    "w_minus": 4.0,
+    "p_greater": 0.00683594,
+    "p_less": 0.99511719,
+    "p_two_sided": 0.01367188
+  },
+  "g62_gt_glm54_10tasks": {
+    "row_set_j": 9,
+    "overlap_coeff": 9
+  },
+  "g61_gt_glm54_10tasks": {
+    "row_set_j": 8,
+    "overlap_coeff": 9
+  },
+  "dev5_2x2_maxt": 25,
+  "sop61": {
+    "c3b_sum": 13899686,
+    "c3b_mean": 1389968.6,
+    "c3a_sum": 20341591,
+    "c3a_mean": 2034159.1,
+    "c3b_calls": 8.3,
+    "c3a_calls": 10.6,
+    "c3a_maxt": 15,
+    "c3b_maxt": 15
+  },
+  "shs": {
+    "gpt-6.2-sol": {
+      "c3a_sum": 5243369,
+      "c3b_sum": 5575103,
+      "c3a_calls": 10.4,
+      "c3b_calls": 8.6,
+      "c3a_maxt": 17,
+      "c3b_maxt": 16
+    },
+    "gpt-6.1-sol": {
+      "c3a_sum": 7161961,
+      "c3b_sum": 6785206,
+      "c3a_calls": 8,
+      "c3b_calls": 7.4,
+      "c3a_maxt": 13,
+      "c3b_maxt": 11
+    },
+    "glm-5.4": {
+      "c3a_sum": 1735901,
+      "c3b_sum": 1659975,
+      "c3a_calls": 6.2,
+      "c3b_calls": 6.6,
+      "c3a_maxt": 15,
+      "c3b_maxt": 11
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "qterm_j": 0.2917132867132867,
+      "vis_strm_j": 0.6721428571428572,
+      "row_set_j": 0.24490437966352005,
+      "overlap_coeff": 0.5997515732905281,
+      "mean_rows": 318.6,
+      "anchor_share_inter": 0.7110420741924247,
+      "ortho_share": 0.8149619462071528
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-02B",
+      "qterm_j": 0.07142857142857142,
+      "vis_strm_j": 0.485,
+      "row_set_j": 0.25640967827332434,
+      "overlap_coeff": 0.43707775325571535,
+      "mean_rows": 669.8,
+      "anchor_share_inter": 0.7739211220352098,
+      "ortho_share": 0.5989193645614607
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-03B",
+      "qterm_j": 0.28095959595959596,
+      "vis_strm_j": 0.7466666666666666,
+      "row_set_j": 0.14016550997902721,
+      "overlap_coeff": 0.41311024588726364,
+      "mean_rows": 118.6,
+      "anchor_share_inter": 0.7853968253968254,
+      "ortho_share": 0.6599799944234084
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "qterm_j": 0.545,
+      "vis_strm_j": 0.47333333333333333,
+      "row_set_j": 0.11961896692898936,
+      "overlap_coeff": 0.264018563946284,
+      "mean_rows": 317,
+      "anchor_share_inter": 0.22142130626944304,
+      "ortho_share": 0.10409278190830236
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "qterm_j": 0.35238095238095235,
+      "vis_strm_j": 0.7383333333333333,
+      "row_set_j": 0.18893674830271673,
+      "overlap_coeff": 0.6863152848564364,
+      "mean_rows": 213.6,
+      "anchor_share_inter": 0.39512534423121565,
+      "ortho_share": 0.7164873520246487
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-06B",
+      "qterm_j": 0.5,
+      "vis_strm_j": 0.5933333333333334,
+      "row_set_j": 0.27818794478055037,
+      "overlap_coeff": 0.6345802005012531,
+      "mean_rows": 47.4,
+      "anchor_share_inter": 0.9875,
+      "ortho_share": 0.4552773061686474
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-07B",
+      "qterm_j": 0.18428571428571427,
+      "vis_strm_j": 0.8,
+      "row_set_j": 0.16786283793681125,
+      "overlap_coeff": 0.5529224389841761,
+      "mean_rows": 516.8,
+      "anchor_share_inter": 0.019997265403724214,
+      "ortho_share": 0.6599018134368374
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-08B",
+      "qterm_j": 0.34023809523809523,
+      "vis_strm_j": 0.7566666666666667,
+      "row_set_j": 0.11899775503971884,
+      "overlap_coeff": 0.40344105798775176,
+      "mean_rows": 291.6,
+      "anchor_share_inter": 0.5625358002062092,
+      "ortho_share": 0.7933502977145985
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-09B",
+      "qterm_j": 0.6571428571428571,
+      "vis_strm_j": 0.65,
+      "row_set_j": 0.22182928182928183,
+      "overlap_coeff": 0.9952380952380953,
+      "mean_rows": 58.2,
+      "anchor_share_inter": 0.7272222222222222,
+      "ortho_share": 0.26866910866910865
+    },
+    {
+      "task_id": "WIN-OPTC-V3-C3-10B",
+      "qterm_j": 0.265,
+      "vis_strm_j": 0.775,
+      "row_set_j": 0.31509639455231647,
+      "overlap_coeff": 0.6402312752959608,
+      "mean_rows": 635.2,
+      "anchor_share_inter": 0.012409075932124786,
+      "ortho_share": 0.6601403761431421
+    }
+  ]
+}

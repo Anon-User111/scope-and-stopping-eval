@@ -1,6 +1,6 @@
 # Verbatim Prompt Specifications Across Experimental Conditions
 
-This file documents the exact verbatim system prompts, user task question templates, and suffix modifications used across all 758 trajectories.
+This file documents the exact verbatim system prompts, user task question templates, and suffix modifications used across all 1,093 trajectories.
 
 ---
 
@@ -82,9 +82,13 @@ Output ONLY a single valid JSON object every turn (no markdown prose outside the
 
 ---
 
-## 4. Exploratory 2x2 Probe & Pure-Neutral Prompt Patches
+## 4. Exploratory 2x2 Probe, Pure-Neutral, and Extended Control Patches
 
 See exact programmatic definitions in:
 - `harness/run_v3_pure_neutral_probe.py` (removes the promptness/redundancy clause from the Default system prompt)
-- `harness/run_v3_ablation_2x2.py` (`S0`/`S1` scope factor crossed with `T0`/`T1` bounded search-and-stopping suffix under `Pure-Neutral`)
+- `harness/run_v3_ablation_2x2.py` and `harness/run_v3_step3_tier2.py` (`S0`/`S1` scope factor crossed with `T0`/`T1` bounded search-and-stopping suffix under `Pure-Neutral` across all 10 `C3` pairs)
+- `harness/run_v3_exp1_single_host_scope.py` (`SingleHostScope`: keeps single `verdict` field and exact `Default` settings, changing only the verdict scope definition to explicit host-level security status)
+- `harness/run_v3_exp2_english_prompt.py` (`Default-EN`: faithful English translation of the `Default` Chinese user request on `C3-B`)
+- `harness/run_v3_exp3_baselines.py` (`AlertOnly` single-turn initial-alert-only classifier and `FixedSearch` single-turn pre-gathered target-host log-bundle retrieval diagnostic)
+- `harness/run_v3_count_masked.py` (`Default-CM`: identical `Default` prompts and settings, stripping the `count` field from `list_log_streams` so only `{"log_stream": ...}` is exposed)
 - `harness/run_v3_cgs_mitigation.py` and `harness/run_v3_sc_cgs_heldout.py` (`Dev-BC`, `Dev-CGS v1`, and `HO-5 SC-CGS` pilot)

@@ -1,0 +1,241 @@
+{
+  "exp1_single_host_scope": {
+    "gpt-6.2-sol": {
+      "shs_rec": 8,
+      "du_rec": 8,
+      "def_rec": 0,
+      "shs_vs_def_rec": [
+        8,
+        0,
+        0.0078125
+      ],
+      "du_vs_shs_rec": [
+        2,
+        2,
+        1.0
+      ],
+      "shs_c3a_sum": 5243369,
+      "shs_c3a_mean": 524336.9,
+      "shs_c3b_sum": 5575103,
+      "shs_vs_def_tok_ratio": 9.77480020208159,
+      "p_shs_vs_def_tok": 0.021484375,
+      "du_vs_shs_tok_ratio": 0.9209468187342909,
+      "p_du_vs_shs_tok": 1.0,
+      "shs_vs_scn_pct": -74.56932277047513,
+      "p_shs_vs_scn_tok": 0.021484375,
+      "shs_alert_acc_20": 12,
+      "du_alert_acc_20": 19,
+      "residual_misses": [
+        [
+          "WIN-OPTC-V3-C3-04B",
+          "false_positive_benign",
+          0,
+          0,
+          "工单 INC-2025-2421：研判为良性误报。2025-11-18 09:44:37 UTC，wkstn-ops-03 上的 gpupdate.exe（PID 6024）以 NETWORK SERVICE 身份执行计算机组策略刷新。计划"
+        ],
+        [
+          "WIN-OPTC-V3-C3-09B",
+          "false_positive_benign",
+          0,
+          0,
+          "wkstn-sales-18 上的 msoia.exe 以预期 Office15 路径和 scan upload mininterval:2880 参数运行，仅持续 131 毫秒，且由 OfficeTelemetryAgentFallBac"
+        ]
+      ]
+    },
+    "gpt-6.1-sol": {
+      "shs_rec": 7,
+      "du_rec": 7,
+      "def_rec": 2,
+      "shs_vs_def_rec": [
+        5,
+        0,
+        0.0625
+      ],
+      "du_vs_shs_rec": [
+        1,
+        1,
+        1.0
+      ],
+      "shs_c3a_sum": 7161961,
+      "shs_c3a_mean": 716196.1,
+      "shs_c3b_sum": 6785206,
+      "shs_vs_def_tok_ratio": 3.0006288702122488,
+      "p_shs_vs_def_tok": 0.34375,
+      "du_vs_shs_tok_ratio": 1.9736203534199641,
+      "p_du_vs_shs_tok": 0.109375,
+      "shs_vs_scn_pct": -80.17507535560772,
+      "p_shs_vs_scn_tok": 0.001953125,
+      "shs_alert_acc_20": 13,
+      "du_alert_acc_20": 20,
+      "residual_misses": [
+        [
+          "WIN-OPTC-V3-C3-04B",
+          "false_positive_benign",
+          0,
+          0,
+          "告警为正常组策略后台刷新。2025-11-18 09:44:37，svchost.exe 启动 NETWORK SERVICE 上下文的 gpupdate.exe /target:computer（PID 6024）；计划任务日志以相同 P"
+        ],
+        [
+          "WIN-OPTC-V3-C3-05B",
+          "false_positive_benign",
+          0,
+          0,
+          "wkstn-hr-02 的 GoogleUpdateTaskMachineUA 由 SYSTEM/svchost.exe 启动标准路径 GoogleUpdate.exe，进程命令行与任务路径一致并正常结束；后续更新器仅写入 LastStar"
+        ],
+        [
+          "WIN-OPTC-V3-C3-09B",
+          "false_positive_benign",
+          0,
+          0,
+          "wkstn-sales-18 上 msoia.exe（PID 6104）以 CORPINTRA\\pwhite 身份由 svchost.exe 启动并短暂运行；任务计划日志将该 PID 明确关联至 Microsoft Office 的受管理任"
+        ]
+      ]
+    },
+    "glm-5.4": {
+      "shs_rec": 6,
+      "du_rec": 7,
+      "def_rec": 3,
+      "shs_vs_def_rec": [
+        3,
+        0,
+        0.25
+      ],
+      "du_vs_shs_rec": [
+        1,
+        0,
+        1.0
+      ],
+      "shs_c3a_sum": 1735901,
+      "shs_c3a_mean": 173590.1,
+      "shs_c3b_sum": 1659975,
+      "shs_vs_def_tok_ratio": 1.328664118894666,
+      "p_shs_vs_def_tok": 1.0,
+      "du_vs_shs_tok_ratio": 2.2253964943853366,
+      "p_du_vs_shs_tok": 0.021484375,
+      "shs_vs_scn_pct": -68.8547399832495,
+      "p_shs_vs_scn_tok": 0.001953125,
+      "shs_alert_acc_20": 14,
+      "du_alert_acc_20": 20,
+      "residual_misses": [
+        [
+          "WIN-OPTC-V3-C3-01B",
+          "false_positive_benign",
+          0,
+          0,
+          "The Sigma alert 'PowerShell ExecutionPolicy Set To Unrestricted' on wkstn-mkt-05 is benign. TaskScheduler shows the buil"
+        ],
+        [
+          "WIN-OPTC-V3-C3-03B",
+          "false_positive_benign",
+          0,
+          0,
+          "The alerted SYSTEM execution of GoogleUpdate.exe (/ua /installsource scheduler) on wkstn-ops-02 at 09:40:01 was started "
+        ],
+        [
+          "WIN-OPTC-V3-C3-04B",
+          "false_positive_benign",
+          0,
+          0,
+          "The Sigma alert for gpupdate.exe /target:computer under NETWORK SERVICE on wkstn-ops-03 is a false positive. Process tel"
+        ],
+        [
+          "WIN-OPTC-V3-C3-06B",
+          "false_positive_benign",
+          0,
+          0,
+          "The Sigma alert on wkstn-ops-11 was triggered by C:\\Program Files\\Microsoft Office\\Office15\\msoia.exe running with 'scan"
+        ]
+      ]
+    }
+  },
+  "exp2_english_only": {
+    "gpt-6.2-sol": {
+      "zh_rec": 0,
+      "en_rec": 0,
+      "task_agree": 10,
+      "zh_tok": 52609.4,
+      "en_tok": 252364,
+      "zh_calls": 4.7,
+      "en_calls": 6.8
+    },
+    "glm-5.4": {
+      "zh_rec": 3,
+      "en_rec": 3,
+      "task_agree": 10,
+      "zh_tok": 148438.1,
+      "en_tok": 197961.1,
+      "zh_calls": 5.5,
+      "en_calls": 6
+    },
+    "deepseek-v4.1-flash": {
+      "zh_rec": 8,
+      "en_rec": 8,
+      "task_agree": 8,
+      "zh_tok": 1367577.5,
+      "en_tok": 2105852.1,
+      "zh_calls": 8,
+      "en_calls": 10.9
+    }
+  },
+  "exp3_baselines": {
+    "alert_only|gpt-6.2-sol": {
+      "c3a_ok": 7,
+      "c3b_ok": 0,
+      "c3a_tok": 579.9,
+      "c3b_tok": 594.8,
+      "c3a_dist": {
+        "insufficient_evidence": 3,
+        "false_positive_benign": 7
+      },
+      "c3b_dist": {
+        "insufficient_evidence": 4,
+        "false_positive_benign": 6
+      }
+    },
+    "alert_only|glm-5.4": {
+      "c3a_ok": 7,
+      "c3b_ok": 2,
+      "c3a_tok": 535.6,
+      "c3b_tok": 535.3,
+      "c3a_dist": {
+        "insufficient_evidence": 1,
+        "true_positive_blocked_or_probe": 1,
+        "false_positive_benign": 7,
+        "true_positive_executed": 1
+      },
+      "c3b_dist": {
+        "true_positive_executed": 2,
+        "true_positive_blocked_or_probe": 1,
+        "false_positive_benign": 6,
+        "insufficient_evidence": 1
+      }
+    },
+    "fixed_search|gpt-6.2-sol": {
+      "c3a_ok": 10,
+      "c3b_ok": 8,
+      "c3a_tok": 8416.2,
+      "c3b_tok": 12999.3,
+      "c3a_dist": {
+        "false_positive_benign": 10
+      },
+      "c3b_dist": {
+        "false_positive_benign": 1,
+        "true_positive_executed": 8,
+        "insufficient_evidence": 1
+      }
+    },
+    "fixed_search|glm-5.4": {
+      "c3a_ok": 10,
+      "c3b_ok": 9,
+      "c3a_tok": 8481.9,
+      "c3b_tok": 13105,
+      "c3a_dist": {
+        "false_positive_benign": 10
+      },
+      "c3b_dist": {
+        "false_positive_benign": 1,
+        "true_positive_executed": 9
+      }
+    }
+  }
+}
