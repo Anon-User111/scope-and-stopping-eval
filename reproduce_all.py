@@ -13,15 +13,16 @@ REPO_ROOT = Path(__file__).resolve().parent
 ANALYSIS = REPO_ROOT / "analysis"
 
 STEPS = [
-    ("1/9  Strict replay & failure-mode closure (Table 2, Sec 5.2)", ANALYSIS / "acl2027_strict_closure_v2.py"),
-    ("2/9  Search-space coverage & correlations (Table 1, Sec 4.2-4.3)", ANALYSIS / "analyze_search_space_coverage.py"),
-    ("3/9  Master metric & statistical closure (Tables 1-3, App A)", ANALYSIS / "acl2027_complete_metric_closure.py"),
-    ("4/9  K=5 evidence-overlap deterministic replay (Sec 5.1, App B)", ANALYSIS / "analyze_k5_evidence_overlap.py"),
-    ("5/9  Exploratory HO-5 2x2 ablation analysis (Table 4, Sec 6.4)", ANALYSIS / "analyze_ablation_2x2.py"),
-    ("6/9  DualSchema output-schema control analysis (Table 3, Sec 6.1)", ANALYSIS / "analyze_dual_schema.py"),
-    ("7/9  Export consolidated paper data JSON", ANALYSIS / "export_paper_data.py"),
-    ("8/9  Dual-perspective alert/host rescoring (Table 1, Sec 4.1)", ANALYSIS / "export_dual_verdict_rescore.py"),
-    ("9/9  Inter-rater reliability audit (Cohen's kappa = 1.00) & Figures 1-4", None),
+    ("1/10 Strict replay & failure-mode closure (Table 4, Sec 5.2)", ANALYSIS / "acl2027_strict_closure_v2.py"),
+    ("2/10 Search-space coverage & correlations (Table 3, Sec 4.2)", ANALYSIS / "analyze_search_space_coverage.py"),
+    ("3/10 Master archive metric & statistical closure (App A)", ANALYSIS / "acl2027_complete_metric_closure.py"),
+    ("4/10 K=5 evidence-overlap deterministic replay (Sec 5.1, App B)", ANALYSIS / "analyze_k5_evidence_overlap.py"),
+    ("5/10 HO-5 2x2 ablation analysis (App A.7)", ANALYSIS / "analyze_ablation_2x2.py"),
+    ("6/10 DualSchema C3 control analysis (Table 5, Sec 6.1)", ANALYSIS / "analyze_dual_schema.py"),
+    ("7/10 Export consolidated paper data JSON", ANALYSIS / "export_paper_data.py"),
+    ("8/10 Dual-perspective alert/host rescoring (Table 3, Sec 4.1)", ANALYSIS / "export_dual_verdict_rescore.py"),
+    ("9/10 Unified 1,153-run end-to-end closure, witness audit & Gate-8 check", ANALYSIS / "reproduce_1153_closure.py"),
+    ("10/10 Inter-rater reliability audit (Cohen's kappa = 1.00) & Figures 1-4", None),
 ]
 
 

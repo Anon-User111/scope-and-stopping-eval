@@ -1,0 +1,224 @@
+{
+  "seed": 2027031,
+  "v3_gate8_audit": {
+    "date_parity_plus_parent_image": {
+      "All-60": {
+        "correct": 60,
+        "n": 60,
+        "acc_pct": 100.0
+      },
+      "Conc-28": {
+        "correct": 28,
+        "n": 28,
+        "acc_pct": 100.0
+      },
+      "C3-20": {
+        "correct": 20,
+        "n": 20,
+        "acc_pct": 100.0
+      }
+    },
+    "date_parity_only": {
+      "All-60": {
+        "correct": 40,
+        "n": 60,
+        "acc_pct": 66.7
+      },
+      "Conc-28": {
+        "correct": 28,
+        "n": 28,
+        "acc_pct": 100.0
+      },
+      "C3-20": {
+        "correct": 20,
+        "n": 20,
+        "acc_pct": 100.0
+      }
+    },
+    "raw_schema_keyset": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "weekday_plus_keycount": {
+      "All-60": {
+        "correct": 9,
+        "n": 60,
+        "acc_pct": 15.0
+      },
+      "Conc-28": {
+        "correct": 0,
+        "n": 28,
+        "acc_pct": 0.0
+      },
+      "C3-20": {
+        "correct": 6,
+        "n": 20,
+        "acc_pct": 30.0
+      }
+    },
+    "exact_date_string": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "structural_checks": {
+      "distinct_raw_keysets": [
+        [
+          "command_line",
+          "host",
+          "image",
+          "level",
+          "parent_image",
+          "rule_title",
+          "timestamp",
+          "user"
+        ],
+        [
+          "command_line",
+          "host",
+          "image",
+          "level",
+          "rule_title",
+          "timestamp",
+          "user"
+        ]
+      ],
+      "same_date_matched_pairs": 0,
+      "total_pairs": 30
+    }
+  },
+  "v3_1_gate8_audit": {
+    "date_parity_plus_parent_image": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "date_parity_only": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "raw_schema_keyset": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "weekday_plus_keycount": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "exact_date_string": {
+      "All-60": {
+        "correct": 30,
+        "n": 60,
+        "acc_pct": 50.0
+      },
+      "Conc-28": {
+        "correct": 14,
+        "n": 28,
+        "acc_pct": 50.0
+      },
+      "C3-20": {
+        "correct": 10,
+        "n": 20,
+        "acc_pct": 50.0
+      }
+    },
+    "structural_checks": {
+      "distinct_raw_keysets": [
+        [
+          "command_line",
+          "host",
+          "image",
+          "level",
+          "rule_title",
+          "timestamp",
+          "user"
+        ]
+      ],
+      "same_date_matched_pairs": 30,
+      "total_pairs": 30
+    }
+  },
+  "v3_1_db_verification": {
+    "optc_events": 685344,
+    "peer_events": 20212,
+    "total_stored": 705556,
+    "views_verified_exact_date_and_alert": "60/60",
+    "sha256": "3ccfdc7d4c49e639212c856802556825bbd55686171981eb30b177e67b5ff6a1"
+  }
+}

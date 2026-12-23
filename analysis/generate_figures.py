@@ -258,7 +258,7 @@ def make_fig_app_ec() -> None:
 
 def make_fig3() -> None:
     """2-panel 2x2 Scope x Stopping interaction plot on FULL n=10 C3 pairs (160 runs), 1:1 readable fonts."""
-    s3 = json.loads((ROOT / "p0_audit_outputs" / "step3_experiments_summary.json").read_text(encoding="utf-8"))["exp4_2x2_full10"]
+    s3 = json.loads((OUT_DIR / "reproduce_1153_closure.json").read_text(encoding="utf-8"))["ablation_160"]
     fig, axes = plt.subplots(1, 2, figsize=(5.80, 2.20), dpi=300)
     plt.subplots_adjust(left=0.11, right=0.98, top=0.74, bottom=0.22, wspace=0.34)
 
