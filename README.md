@@ -6,10 +6,10 @@ Anonymous code and reproducibility artifact for the submission *"Scope and Stopp
 
 This repository provides:
 1. **Read-only telemetry sandbox & evaluation drivers** (`harness/`): pure-JSON ReAct investigation loop, deterministic SQLite telemetry views, token accounting, and all experimental condition runners (`Default`, `Default-CM` count-masked interface control, `Default-EN`, `K=5`, `SCN`, `SOP`, `Pure-Neutral`, `SC-CGS`, full `n=10` `2x2` Scope × Stopping probe, `SingleHostScope`, `DualSchema`, and single-turn `AlertOnly`/`FixedSearch` diagnostics).
-2. **Deterministic replay & statistical closure suite** (`analysis/`, `audit_summaries/`): single-source scripts and machine-exported JSON summaries reproducing every table, exact paired sign test, Holm–Bonferroni adjustment, `SharedHostGraph` sensitivity check, full-10 symmetric `K=5` evidence-overlap replay, count-masked parity check, and vector PDF figures (`Figures 1–4`) from the frozen **1,093-trajectory** corpus.
+2. **Deterministic replay & statistical closure suite** (`analysis/`, `audit_summaries/`): single-source scripts and machine-exported JSON summaries reproducing every table, exact paired sign test, Holm–Bonferroni adjustment, `SharedHostGraph` sensitivity check, full-10 symmetric `K=5` evidence-overlap replay, count-masked parity check, and vector PDF figures (`Figures 1–4`) from the frozen **1,153-trajectory** corpus.
 3. **Verbatim prompts & blind coding audit** (`prompts/`, `irr_audit/`): full system/user prompt specifications across all conditions, the 28-run bilingual blind inter-rater reliability (IRR) audit (`Cohen's kappa = 1.00`), and the 8-run blind `DualSchema` residual-miss sheet.
 
-The read-only telemetry SQLite database (`453.3 MB`, `705,556` stored rows across 60 task views), 60 task manifests/gold annotations, and all **1,093 sanitized JSON trajectories** are hosted separately on an anonymous Hugging Face dataset repository:
+The read-only telemetry SQLite database (`453.3 MB`, `705,556` stored rows across 60 task views), 60 task manifests/gold annotations, and all **1,153 sanitized JSON trajectories** are hosted separately on an anonymous Hugging Face dataset repository:
 
 - **Anonymous Dataset**: `https://huggingface.co/datasets/Anon-User1/scope-stopping-telemetry-eval`
 
@@ -23,7 +23,7 @@ pip install -r requirements.txt
 
 *(Python 3.10+ recommended; all core replay and statistical checks rely only on the Python standard library, `numpy`, and `matplotlib`.)*
 
-### 2. Download the frozen dataset and 1,093 trajectories
+### 2. Download the frozen dataset and 1,153 trajectories
 
 ```bash
 python download_data.py --repo-id Anon-User1/scope-stopping-telemetry-eval --local-dir ./data
@@ -47,10 +47,10 @@ This generates all audit reports and JSON summaries under `outputs/` and all fou
 | Sec. 4.3 & App. E.3 (Shortcut, volume-matched, `Default-CM` count-masked, `Default-EN`) | `harness/run_v3_count_masked.py`, `harness/run_v3_exp2_english_prompt.py` | `audit_summaries/count_masked_summary.json`, `audit_summaries/step2_experiments_summary.json` |
 | Table 2 & Sec. 5.1 (Full-10 symmetric `K=5` evidence-overlap replay) | `analysis/analyze_k5_evidence_overlap.py` | `outputs/k5_evidence_overlap.json`, `audit_summaries/glm54_full10_k5_overlap.json`, `audit_summaries/k5_per_task_curves.csv` |
 | Table 4 & Sec. 5.2 (Replay-reachable `StrictIOC` & `B1–B3b` failure audit) | `analysis/acl2027_strict_closure_v2.py`, `analysis/compute_irr_kappa.py` | `outputs/v3_acl2027_strict_closure_v2.txt` (`n=28`, $\kappa=1.00$) |
-| Table 5 & Sec. 6.1–6.2 (`SingleHostScope`, `DualSchema`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`) | `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `outputs/dual_schema_summary.json`, `audit_summaries/step2_experiments_summary.json`, `audit_summaries/step3_experiments_summary.json` |
+| Table 5 & Sec. 6.1–6.2 (`SingleHostScope`, `DualSchema`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`) | `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `outputs/dual_schema_summary.json`, `audit_summaries/dual_schema_c1_summary.json`, `audit_summaries/step2_experiments_summary.json`, `audit_summaries/step3_experiments_summary.json` |
 | Table 6 & Sec. 6.3 (Full `n=10` `2x2` Scope × Stopping probe) | `analysis/analyze_ablation_2x2.py`, `harness/run_v3_step3_tier2.py` | `outputs/ablation_2x2_summary.json`, `audit_summaries/step3_experiments_summary.json` |
 | Figures 1–4 (Main & Appendix vector PDFs) | `analysis/generate_figures.py` | `figures/fig1_k5_homogenization.pdf`, `fig2_cost_asymmetry.pdf`, `fig3_ablation_2x2.pdf`, `fig_app_expected_cost.pdf` |
-| Appendix A–E (1,093-run inventory, unrounded token sums, Tier A/B/C registry) | `analysis/acl2027_complete_metric_closure.py`, `analysis/export_paper_data.py` | `outputs/v3_acl2027_complete_metric_closure.txt`, `outputs/paper_data.json`, `audit_summaries/p0_token_and_structure.json` |
+| Appendix A–E (1,153-run inventory, unrounded token sums, Tier A/B/C registry) | `analysis/acl2027_complete_metric_closure.py`, `analysis/export_paper_data.py` | `outputs/v3_acl2027_complete_metric_closure.txt`, `outputs/paper_data.json`, `audit_summaries/p0_token_and_structure.json` |
 
 ## Running Live Model Evaluations (Optional)
 

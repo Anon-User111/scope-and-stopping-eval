@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the frozen benchmark database, task manifests, and 1,093 trajectories from Hugging Face."""
+"""Download the frozen benchmark database, task manifests, and 1,153 trajectories from Hugging Face."""
 from __future__ import annotations
 
 import argparse

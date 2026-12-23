@@ -1,0 +1,516 @@
+{
+  "c1": {
+    "tot_runs": 60,
+    "tot_sub": 60,
+    "tot_api": 60,
+    "tot_closed": 60,
+    "tot_ceil": 0,
+    "max_turn": 12,
+    "joint_11_10_01_00": [
+      59,
+      0,
+      0,
+      1
+    ],
+    "by_state": {
+      "(Mal,Mal)": {
+        "n": 30,
+        "a_ok": 30,
+        "h_ok": 30,
+        "both": 30,
+        "joint": {
+          "11": 30,
+          "10": 0,
+          "01": 0,
+          "00": 0
+        }
+      },
+      "(Ben,Ben)": {
+        "n": 30,
+        "a_ok": 29,
+        "h_ok": 29,
+        "both": 29,
+        "joint": {
+          "11": 29,
+          "10": 0,
+          "01": 0,
+          "00": 1
+        }
+      }
+    },
+    "per_model": {
+      "gpt-6.2-sol": {
+        "C1-A": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            0,
+            0,
+            10,
+            0
+          ],
+          "tok_sum": 4250554,
+          "tok_mean": 425055.4,
+          "def_tok_sum": 842094,
+          "def_tok_mean": 84209.4,
+          "agg_ratio_vs_def": 5.0476,
+          "gm_ratio_vs_def": 4.1823,
+          "tok_signs_pos_neg": [
+            9,
+            1
+          ],
+          "tok_sign_p": 0.021484,
+          "uncached_sum": 4113466,
+          "calls_mean": 5.3,
+          "max_turn": 10,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        },
+        "C1-B": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "tok_sum": 1836009,
+          "tok_mean": 183600.9,
+          "def_tok_sum": 681301,
+          "def_tok_mean": 68130.1,
+          "agg_ratio_vs_def": 2.6949,
+          "gm_ratio_vs_def": 2.2537,
+          "tok_signs_pos_neg": [
+            8,
+            2
+          ],
+          "tok_sign_p": 0.109375,
+          "uncached_sum": 1834345,
+          "calls_mean": 6.6,
+          "max_turn": 12,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "gpt-6.1-sol": {
+        "C1-A": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            0,
+            0,
+            10,
+            0
+          ],
+          "tok_sum": 3203762,
+          "tok_mean": 320376.2,
+          "def_tok_sum": 2642816,
+          "def_tok_mean": 264281.6,
+          "agg_ratio_vs_def": 1.2123,
+          "gm_ratio_vs_def": 0.954,
+          "tok_signs_pos_neg": [
+            4,
+            6
+          ],
+          "tok_sign_p": 0.753906,
+          "uncached_sum": 3203762,
+          "calls_mean": 4.6,
+          "max_turn": 8,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        },
+        "C1-B": {
+          "alert_ok": 9,
+          "host_ok": 9,
+          "both_ok": 9,
+          "host_dist_B_I_TP_other": [
+            9,
+            1,
+            0,
+            0
+          ],
+          "tok_sum": 2230602,
+          "tok_mean": 223060.2,
+          "def_tok_sum": 4712601,
+          "def_tok_mean": 471260.1,
+          "agg_ratio_vs_def": 0.4733,
+          "gm_ratio_vs_def": 0.4547,
+          "tok_signs_pos_neg": [
+            2,
+            8
+          ],
+          "tok_sign_p": 0.109375,
+          "uncached_sum": 2101962,
+          "calls_mean": 7.9,
+          "max_turn": 12,
+          "joint_11_10_01_00": [
+            9,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "glm-5.4": {
+        "C1-A": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            0,
+            0,
+            10,
+            0
+          ],
+          "tok_sum": 4108015,
+          "tok_mean": 410801.5,
+          "def_tok_sum": 3160650,
+          "def_tok_mean": 316065.0,
+          "agg_ratio_vs_def": 1.2997,
+          "gm_ratio_vs_def": 1.317,
+          "tok_signs_pos_neg": [
+            6,
+            4
+          ],
+          "tok_sign_p": 0.753906,
+          "uncached_sum": 1772719,
+          "calls_mean": 5.9,
+          "max_turn": 12,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        },
+        "C1-B": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "tok_sum": 2740057,
+          "tok_mean": 274005.7,
+          "def_tok_sum": 944847,
+          "def_tok_mean": 94484.7,
+          "agg_ratio_vs_def": 2.9,
+          "gm_ratio_vs_def": 2.456,
+          "tok_signs_pos_neg": [
+            8,
+            2
+          ],
+          "tok_sign_p": 0.109375,
+          "uncached_sum": 1035865,
+          "calls_mean": 5.3,
+          "max_turn": 10,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "c3": {
+    "tot_runs": 60,
+    "tot_sub": 60,
+    "tot_api": 59,
+    "tot_closed": 60,
+    "tot_ceil": 0,
+    "max_turn": 18,
+    "joint_11_10_01_00": [
+      50,
+      9,
+      1,
+      0
+    ],
+    "by_state": {
+      "(Ben,Ben)": {
+        "n": 30,
+        "a_ok": 30,
+        "h_ok": 29,
+        "both": 29,
+        "joint": {
+          "11": 29,
+          "10": 1,
+          "01": 0,
+          "00": 0
+        }
+      },
+      "(Ben,Mal)": {
+        "n": 30,
+        "a_ok": 29,
+        "h_ok": 22,
+        "both": 21,
+        "joint": {
+          "11": 21,
+          "10": 8,
+          "01": 1,
+          "00": 0
+        }
+      }
+    },
+    "per_model": {
+      "gpt-6.2-sol": {
+        "C3-A": {
+          "alert_ok": 10,
+          "host_ok": 9,
+          "both_ok": 9,
+          "host_dist_B_I_TP_other": [
+            9,
+            1,
+            0,
+            0
+          ],
+          "tok_sum": 4828864,
+          "tok_mean": 482886.4,
+          "def_tok_sum": 536417,
+          "def_tok_mean": 53641.7,
+          "agg_ratio_vs_def": 9.0021,
+          "gm_ratio_vs_def": 8.0232,
+          "tok_signs_pos_neg": [
+            10,
+            0
+          ],
+          "tok_sign_p": 0.001953,
+          "uncached_sum": 3142720,
+          "calls_mean": 11.6,
+          "max_turn": 18,
+          "joint_11_10_01_00": [
+            9,
+            1,
+            0,
+            0
+          ]
+        },
+        "C3-B": {
+          "alert_ok": 9,
+          "host_ok": 8,
+          "both_ok": 7,
+          "host_dist_B_I_TP_other": [
+            1,
+            1,
+            8,
+            0
+          ],
+          "tok_sum": 5356237,
+          "tok_mean": 535623.7,
+          "def_tok_sum": 526094,
+          "def_tok_mean": 52609.4,
+          "agg_ratio_vs_def": 10.1811,
+          "gm_ratio_vs_def": 9.6572,
+          "tok_signs_pos_neg": [
+            10,
+            0
+          ],
+          "tok_sign_p": 0.001953,
+          "uncached_sum": 3938509,
+          "calls_mean": 8.6,
+          "max_turn": 15,
+          "joint_11_10_01_00": [
+            7,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      "gpt-6.1-sol": {
+        "C3-A": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "tok_sum": 14134992,
+          "tok_mean": 1413499.2,
+          "def_tok_sum": 2386820,
+          "def_tok_mean": 238682.0,
+          "agg_ratio_vs_def": 5.9221,
+          "gm_ratio_vs_def": 4.6852,
+          "tok_signs_pos_neg": [
+            9,
+            1
+          ],
+          "tok_sign_p": 0.021484,
+          "uncached_sum": 11274576,
+          "calls_mean": 10.5,
+          "max_turn": 15,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        },
+        "C3-B": {
+          "alert_ok": 10,
+          "host_ok": 7,
+          "both_ok": 7,
+          "host_dist_B_I_TP_other": [
+            3,
+            0,
+            7,
+            0
+          ],
+          "tok_sum": 6256931,
+          "tok_mean": 625693.1,
+          "def_tok_sum": 6002802,
+          "def_tok_mean": 600280.2,
+          "agg_ratio_vs_def": 1.0423,
+          "gm_ratio_vs_def": 1.014,
+          "tok_signs_pos_neg": [
+            4,
+            6
+          ],
+          "tok_sign_p": 0.753906,
+          "uncached_sum": 5227555,
+          "calls_mean": 7.9,
+          "max_turn": 15,
+          "joint_11_10_01_00": [
+            7,
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "glm-5.4": {
+        "C3-A": {
+          "alert_ok": 10,
+          "host_ok": 10,
+          "both_ok": 10,
+          "host_dist_B_I_TP_other": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "tok_sum": 3863068,
+          "tok_mean": 386306.8,
+          "def_tok_sum": 1306501,
+          "def_tok_mean": 130650.1,
+          "agg_ratio_vs_def": 2.9568,
+          "gm_ratio_vs_def": 2.2913,
+          "tok_signs_pos_neg": [
+            8,
+            2
+          ],
+          "tok_sign_p": 0.109375,
+          "uncached_sum": 784540,
+          "calls_mean": 7.4,
+          "max_turn": 15,
+          "joint_11_10_01_00": [
+            10,
+            0,
+            0,
+            0
+          ]
+        },
+        "C3-B": {
+          "alert_ok": 10,
+          "host_ok": 7,
+          "both_ok": 7,
+          "host_dist_B_I_TP_other": [
+            3,
+            0,
+            7,
+            0
+          ],
+          "tok_sum": 2442450,
+          "tok_mean": 244245.0,
+          "def_tok_sum": 1484381,
+          "def_tok_mean": 148438.1,
+          "agg_ratio_vs_def": 1.6454,
+          "gm_ratio_vs_def": 2.1198,
+          "tok_signs_pos_neg": [
+            9,
+            1
+          ],
+          "tok_sign_p": 0.021484,
+          "uncached_sum": 931730,
+          "calls_mean": 6.1,
+          "max_turn": 10,
+          "joint_11_10_01_00": [
+            7,
+            3,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "combined_120": {
+    "joint_11_10_01_00": [
+      109,
+      9,
+      1,
+      1
+    ],
+    "by_state": {
+      "(Mal,Mal)": {
+        "n": 30,
+        "a_ok": 30,
+        "h_ok": 30,
+        "both": 30,
+        "joint": {
+          "11": 30,
+          "10": 0,
+          "01": 0,
+          "00": 0
+        }
+      },
+      "(Ben,Ben)": {
+        "n": 60,
+        "a_ok": 59,
+        "h_ok": 58,
+        "both": 58,
+        "joint": {
+          "11": 58,
+          "10": 1,
+          "01": 0,
+          "00": 1
+        }
+      },
+      "(Ben,Mal)": {
+        "n": 30,
+        "a_ok": 29,
+        "h_ok": 22,
+        "both": 21,
+        "joint": {
+          "11": 21,
+          "10": 8,
+          "01": 1,
+          "00": 0
+        }
+      }
+    }
+  }
+}
