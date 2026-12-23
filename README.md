@@ -1,6 +1,6 @@
 # Scope and Stopping in Tool-Using Language Models
 
-Anonymous code and reproducibility artifact for the submission *"Scope and Stopping in Tool-Using Language Models: A Deterministic Replay Protocol for Investigative Evaluation"*.
+Anonymous code and reproducibility artifact for the submission *"Scope and Stopping in Tool-Using Language Models: Evidence Coverage, Verdict Concentration, and Verification Cost"*.
 
 ## Overview
 
