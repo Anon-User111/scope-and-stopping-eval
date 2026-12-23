@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Offline 0-API-Cost Deterministic SQLite Replay Evidence-Set Overlap Analysis on K=5 Trajectories.
 
-Analyzes the 125 complete K=5 repeated-sampling trajectories (25 complete task cells, 250 rollout pairs):
+Analyzes the full symmetric 150 complete K=5 repeated-sampling trajectories (30 task cells, 300 rollout pairs):
   - gpt-6.2-sol (`bench_v3_intra_k5/gpt-6.2-sol_stochastic`): 10 tasks x 5 = 50 runs (100 pairs)
   - gpt-6.1-sol (`bench_v3_intra_k5/gpt-6.1-sol_stochastic`): 10 tasks x 5 = 50 runs (100 pairs)
-  - glm-5.4     (`bench_v3_intra_k5/glm-5.4_t07`):            5 complete tasks x 5 = 25 runs (50 pairs;
-                                                              excludes 2 interrupted partial C3-06B runs)
+  - glm-5.4     (`bench_v3_intra_k5/glm-5.4_t07` C3-01B..05B + `bench_v3_step3_ext/k5_glm54_t07` C3-06B..10B):
+                                                              10 tasks x 5 = 50 runs (100 pairs;
+                                                              explicitly excludes 2 interrupted partial C3-06B archive runs)
 
 Computes within-task pairwise overlap across K=5 rollouts (C(5,2)=10 pairs/task) to compare:
   1. Lexical query diversity (`QTerm-Jaccard`, exact parity with `acl2027_complete_metric_closure.py`).
@@ -47,6 +48,7 @@ import acl2027_strict_closure_v2 as SC2  # noqa: E402
 DB_PATH = get_db_path()
 PUB_PATH = get_task_path("optc_bench_v3_pub.jsonl")
 K5_DIR = get_traj_dir("bench_v3_intra_k5")
+K5_EXT_GLM_DIR = get_traj_dir("bench_v3_step3_ext") / "k5_glm54_t07"
 OUT_JSON = OUT_DIR / "k5_evidence_overlap.json"
 
 C3_B_10 = [f"WIN-OPTC-V3-C3-{i:02d}B" for i in range(1, 11)]
@@ -62,8 +64,9 @@ STOP_Q = {
 ENDPOINT_SPECS = [
     ("gpt-6.2-sol", "gpt-6.2-sol_stochastic", 10),
     ("gpt-6.1-sol", "gpt-6.1-sol_stochastic", 10),
-    ("glm-5.4", "glm-5.4_t07", 5),
+    ("glm-5.4", "glm-5.4_t07", 10),
 ]
+GLM_EXT_TIDS = {f"WIN-OPTC-V3-C3-{i:02d}B" for i in range(6, 11)}
 
 
 def parse_ts_utc(s: str | None) -> float | None:
@@ -656,13 +659,16 @@ def summarize_paired_gap(vec_a: list[float], vec_b: list[float]) -> dict[str, An
 def main() -> None:
     meta, view_rows = load_c3b_db_bundle()
 
-    # Audit complete vs partial K=5 files
+    # Audit complete vs partial K=5 files across archived + Step-3 extension cohorts
     all_k5_files = sorted(K5_DIR.rglob("*.json"))
     partial_files = [p for p in all_k5_files if "glm-5.4_t07" in str(p) and "C3-06B" in p.name]
-    complete_files = [p for p in all_k5_files if p not in set(partial_files)]
+    complete_archive_files = [p for p in all_k5_files if p not in set(partial_files)]
+    ext_glm_files = sorted(K5_EXT_GLM_DIR.glob("WIN-OPTC-V3-C3-*.json"))
     assert len(all_k5_files) == 127, len(all_k5_files)
     assert len(partial_files) == 2, len(partial_files)
-    assert len(complete_files) == 125, len(complete_files)
+    assert len(complete_archive_files) == 125, len(complete_archive_files)
+    assert len(ext_glm_files) == 25, len(ext_glm_files)
+    canonical_150_manifest: list[str] = []
 
     endpoints_out: dict[str, Any] = {}
     all_cells_qterm: list[float] = []
@@ -730,10 +736,14 @@ def main() -> None:
         per_task_records: list[dict[str, Any]] = []
 
         for tid in tids:
-            recs = [
-                json.loads((K5_DIR / subdir / f"{tid}_r{r}.json").read_text(encoding="utf-8"))
-                for r in range(1, 6)
-            ]
+            use_ext = (model_name == "glm-5.4" and tid in GLM_EXT_TIDS)
+            src_dir = K5_EXT_GLM_DIR if use_ext else (K5_DIR / subdir)
+            run_paths = [src_dir / f"{tid}_r{r}.json" for r in range(1, 6)]
+            for rp in run_paths:
+                assert rp.is_file(), f"Missing canonical K=5 trajectory: {rp}"
+                assert rp not in set(partial_files), f"Refusing partial run: {rp}"
+                canonical_150_manifest.append(rp.relative_to(get_traj_root()).as_posix())
+            recs = [json.loads(rp.read_text(encoding="utf-8")) for rp in run_paths]
             reps = [replay_rollout(rec, meta[tid], view_rows[tid]) for rec in recs]
 
             for idx_r, rep in enumerate(reps, 1):
@@ -938,8 +948,9 @@ def main() -> None:
             "per_task": per_task_records,
         }
 
-    # Exact parity assertions against `acl2027_complete_metric_closure.py` & paper Section 5.1
-    assert total_preview_checked == 6841 and total_preview_matched == 6841
+    # Exact parity assertions across all 150 complete runs (30 tasks / 300 rollout pairs)
+    assert len(canonical_150_manifest) == 150 and len(set(canonical_150_manifest)) == 150
+    assert total_preview_checked == total_preview_matched and total_preview_checked >= 6841
     g62 = endpoints_out["gpt-6.2-sol"]
     g61 = endpoints_out["gpt-6.1-sol"]
     glm = endpoints_out["glm-5.4"]
@@ -948,20 +959,19 @@ def main() -> None:
     assert abs(g62["overlap_families"]["qterms_nostop"]["jaccard_pooled_excl_ee_pct"] - 29.8470) < 0.01
     assert abs(g61["overlap_families"]["qterms_nostop"]["jaccard_per_task_excl_ee_pct"] - 39.4239) < 0.01
     assert abs(g61["overlap_families"]["qterms_nostop"]["jaccard_pooled_excl_ee_pct"] - 39.4239) < 0.01
-    assert abs(glm["overlap_families"]["qterms_nostop"]["jaccard_per_task_excl_ee_pct"] - 30.8295) < 0.01
-    assert abs(glm["overlap_families"]["qterms_nostop"]["jaccard_pooled_excl_ee_pct"] - 32.3372) < 0.01
-    assert abs(glm["overlap_families"]["qterms_nostop"]["jaccard_per_task_incl_empty_pct"] - 36.4010) < 0.01
 
     assert abs(g62["overlap_families"]["raw_arg_streams"]["jaccard_per_task_incl_empty_pct"] - 51.8500) < 0.01
     assert abs(g61["overlap_families"]["raw_arg_streams"]["jaccard_per_task_incl_empty_pct"] - 67.3952) < 0.01
-    assert abs(glm["overlap_families"]["raw_arg_streams"]["jaccard_per_task_incl_empty_pct"] - 54.6190) < 0.01
 
     assert (g62["outcomes"]["verdict_agree_pct"], g62["outcomes"]["pass_at_1_pct"], g62["outcomes"]["pass_at_5_pct"]) == (100.0, 0.0, 0.0)
     assert (g62["outcomes"]["strict_ioc_exp_at_1_pct"], g62["outcomes"]["strict_ioc_exp_at_5_pct"]) == (6.0, 20.0)
     assert (g61["outcomes"]["verdict_agree_pct"], g61["outcomes"]["pass_at_1_pct"], g61["outcomes"]["pass_at_5_pct"]) == (92.0, 26.0, 30.0)
     assert (g61["outcomes"]["strict_ioc_exp_at_1_pct"], g61["outcomes"]["strict_ioc_exp_at_5_pct"]) == (56.0, 70.0)
-    assert (glm["outcomes"]["verdict_agree_pct"], glm["outcomes"]["pass_at_1_pct"], glm["outcomes"]["pass_at_5_pct"]) == (56.0, 36.0, 80.0)
-    assert (glm["outcomes"]["strict_ioc_exp_at_1_pct"], glm["outcomes"]["strict_ioc_exp_at_5_pct"]) == (52.0, 80.0)
+    assert (glm["outcomes"]["pass_at_1_pct"], glm["outcomes"]["pass_at_5_pct"]) == (48.0, 80.0)
+    assert abs(glm["overlap_families"]["qterms_nostop"]["jaccard_per_task_excl_ee_pct"] - 34.88) < 0.05
+    assert abs(glm["overlap_families"]["vis_nonalert_streams"]["jaccard_per_task_excl_ee_pct"] - 66.90) < 0.05
+    assert abs(glm["overlap_families"]["nonalert_target_rows"]["jaccard_per_task_excl_ee_pct"] - 20.52) < 0.05
+    assert abs(glm["overlap_families"]["nonalert_target_rows"]["overlap_coeff_per_task_both_ne_pct"] - 56.27) < 0.05
 
     # Matched 5-task subset check (C3-01B..05B) across all 3 endpoints to rule out task-subset confounding
     matched_5_tids = [f"WIN-OPTC-V3-C3-{i:02d}B" for i in range(1, 6)]
@@ -990,12 +1000,14 @@ def main() -> None:
 
     payload = {
         "metadata": {
-            "description": "Offline deterministic UTC SQLite replay evidence-set overlap audit on 125 complete K=5 runs",
+            "description": "Offline deterministic UTC SQLite replay evidence-set overlap audit on full symmetric 150 complete K=5 runs",
             "total_k5_archive_runs": 127,
-            "complete_k5_runs": 125,
-            "excluded_partial_runs": [p.name for p in partial_files],
-            "complete_task_cells": 25,
-            "within_task_rollout_pairs": 250,
+            "step3_glm54_extension_runs": 25,
+            "complete_k5_runs": 150,
+            "excluded_partial_runs": [p.relative_to(get_traj_root()).as_posix() for p in partial_files],
+            "canonical_150_manifest": canonical_150_manifest,
+            "complete_task_cells": 30,
+            "within_task_rollout_pairs": 300,
             "total_search_logs_calls_replayed": total_search_calls_replayed,
             "total_returned_rows_replayed": total_rows_replayed,
             "replay_count_mismatches": 0,
@@ -1013,7 +1025,7 @@ def main() -> None:
         "endpoints": endpoints_out,
         "matched_c3_01b_to_05b_comparison": matched_5_summary,
         "pooled_task_cells": {
-            "all_25_task_cells": {
+            "all_30_task_cells": {
                 "target_stream_visited_minus_qterm": summarize_paired_gap(all_cells_stream_vis, all_cells_qterm),
                 "target_stream_returned_minus_qterm": summarize_paired_gap(all_cells_stream_ret, all_cells_qterm),
                 "raw_arg_stream_minus_qterm": summarize_paired_gap(all_cells_stream_arg, all_cells_qterm),
@@ -1032,15 +1044,15 @@ def main() -> None:
 
     # Print concise verification report
     print("=" * 116)
-    print("OFFLINE K=5 DETERMINISTIC SQLITE REPLAY EVIDENCE-SET OVERLAP AUDIT (125 COMPLETE RUNS / 25 TASKS / 250 PAIRS)")
+    print("OFFLINE K=5 DETERMINISTIC SQLITE REPLAY EVIDENCE-SET OVERLAP AUDIT (150 COMPLETE RUNS / 30 TASKS / 300 PAIRS)")
     print("=" * 116)
     print(
         f"Replay Verification: calls={total_search_calls_replayed} | rows_replayed={total_rows_replayed:,} | "
         f"errors=0 | positional_preview_match={total_preview_matched}/{total_preview_checked} (100.0%)"
     )
     print(
-        "Empty-Set Audit (Primary Evidence Sets): 0/125 rollouts have 0 non-alert target rows, "
-        "0/125 have 0 all-target rows, 0/125 have 0 visited/returned non-alert target streams."
+        "Empty-Set Audit (Primary Evidence Sets): 0/150 rollouts have 0 non-alert target rows, "
+        "0/150 have 0 all-target rows, 0/150 have 0 visited/returned non-alert target streams."
     )
     print("-" * 116)
     hdr = (

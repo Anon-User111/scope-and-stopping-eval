@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Unified 1,153-run end-to-end deterministic reproduction & assertion suite.
+"""Unified 1,193-run end-to-end deterministic reproduction & assertion suite.
 
-Computes EVERY main-text and appendix headline metric directly from the raw
-1,153 trajectory JSON files, frozen SQLite benchmark v3, and task manifests
-WITHOUT reading any precomputed summary JSONs.
+Computes primary verdict, coverage, token-cost, witness, and metadata-audit
+metrics directly from the raw 1,193 trajectory JSON files (1,153 on the frozen
+archival SQLite benchmark + 40 on the metadata-debiased release) and task
+manifests WITHOUT reading any precomputed summary JSONs.
 
 Covers:
-  1. Full 1,153-run corpus inventory & API-native token accounting (1,151/1,153 = 99.83%).
+  1. Full 1,193-run corpus inventory & API-native token accounting (1,191/1,193 = 99.83%).
   2. Default (300 runs): Alert vs. counterfactual Host accuracy, 8/9 ranking reversal, rho=-0.872.
-  3. Default-EN (30 runs) and Default-CM count-masked interface control (40 runs, incl. 12.76x cost shift).
-  4. Symmetric full-10 K=5 repeated sampling (150 complete runs; 113 = 50+37+26 misses) & 28/146 CIs.
+  3. Default-EN (30 runs), Default-CM count-masked interface control (40 runs, incl. 12.76x cost shift),
+     and metadata-debiased behavioral validation (40 runs: 0/10 vs. 8/10, 37/40 verdict parity).
+  4. Symmetric full-10 K=5 repeated sampling (150 complete canonical runs; 113 = 50+37+26 misses) & 28/146 CIs.
   5. SingleHostScope (60 runs) & full 120-run DualSchema (C3 60 + C1 60): 3-state joint contingency,
-     SHS->Dual transition matrix, and witness-supported groundedness matrix across all conditions.
+     SHS->Dual transition matrix, witness-supported groundedness matrix, and exploratory paired tests.
   6. Full 5-model SOP (100 runs), SCN (76 runs), AlertOnly/FixedSearch (80 runs).
   7. Full n=10 2x2 Scope x Stopping probe (160 runs = HO-5 + Dev-5): benign cuts, exact sign tests,
-     95% task-clustered bootstrap CIs, and witness-supported recall under T0 vs. T1.
-  8. Gate-8 metadata-only shortcut audit comparing frozen v3 vs. debiased v3.1.
+     95% paired bootstrap CIs (per-model seed=2027), and exploratory witness recall under T0 vs. T1.
+  8. Gate-8 metadata-only shortcut audit comparing archived vs. metadata-debiased releases.
 """
 from __future__ import annotations
 
@@ -119,9 +121,9 @@ def main() -> int:
             if u.get("source") == "api":
                 api_native += 1
 
-    assert len(all_jsons) == 1153, f"Expected 1,153 trajectories, found {len(all_jsons)}"
-    assert multi_turn == 1073 and single_turn == 80
-    assert tok_closed == 1153 and api_native == 1151
+    assert len(all_jsons) == 1193, f"Expected 1,193 trajectories, found {len(all_jsons)}"
+    assert multi_turn == 1113 and single_turn == 80
+    assert tok_closed == 1193 and api_native == 1191
 
     # Verify SQLite row counts (705,556 = 685,344 + 20,212)
     conn = sqlite3.connect(str(get_db_path(data_dir)))
@@ -177,15 +179,26 @@ def main() -> int:
                 task_stats[tid]["misses"] += 1
 
     k5_misses_total = 0
+    k5_canonical_manifest: list[str] = []
+    glm_ext_tids = set(C3B[5:])
     for m, sub_m in (("gpt-6.2-sol", "gpt-6.2-sol_stochastic"), ("gpt-6.1-sol", "gpt-6.1-sol_stochastic"), ("glm-5.4", "glm-5.4_t07")):
         hits = misses = pass5 = maj5 = 0
         agree_pairs = 0
         for tid in C3B:
             vs = []
+            use_ext = (m == "glm-5.4" and tid in glm_ext_tids)
             for r in range(1, 6):
                 p1 = traj_root / "bench_v3_intra_k5" / sub_m / f"{tid}_r{r}.json"
                 p2 = traj_root / "bench_v3_step3_ext" / "k5_glm54_t07" / f"{tid}_r{r}.json"
-                d = load_json(p1 if p1.exists() else p2)
+                path = p2 if use_ext else p1
+                assert path.is_file(), f"Missing canonical K=5 trajectory: {path}"
+                rel_p = path.relative_to(traj_root).as_posix()
+                assert rel_p not in (
+                    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-06B_r1.json",
+                    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-06B_r2.json",
+                ), f"Excluded partial trajectory selected: {rel_p}"
+                k5_canonical_manifest.append(rel_p)
+                d = load_json(path)
                 v = (d.get("submission") or {}).get("verdict")
                 vs.append(v)
                 if v == pri[tid]["verdict"]:
@@ -201,6 +214,7 @@ def main() -> int:
                     agree_pairs += int(vs[i] == vs[j])
         k5_misses_total += misses
         k5_summary[m] = {"hits": hits, "misses": misses, "pass5": pass5, "maj5": maj5, "verdict_agree_pct": round(100.0 * agree_pairs / 100.0, 1)}
+    assert len(k5_canonical_manifest) == 150 and len(set(k5_canonical_manifest)) == 150
     assert k5_misses_total == 113 and sum(v["misses"] for v in task_stats.values()) == 146
 
     for item in load_json(IRR_DIR / "coder1_labels.json"):
@@ -287,9 +301,35 @@ def main() -> int:
 
     # 6. Full n=10 2x2 Scope x Stopping (160 runs) + bootstrap CIs + witness-supported recall
     ablation_160 = {}
-    rng_ab = random.Random(2027)
+    exploratory_witness_tests = {"c1a_default_to_dual": {}, "ablation_s1_t0_to_t1": {}}
+    # C1-A Default -> DualSchema paired task-clustered witness test
+    c1a_cells = [0, 0, 0, 0]  # both, lost, gained, neither
+    c1a_task_neg = c1a_task_pos = c1a_task_tie = 0
+    for tid in C1A:
+        d_def_t = d_dual_t = 0
+        for m in LOW_3:
+            w0 = wv_of(load_json(traj_root / "bench_v3_runs" / m / f"{tid}.json"))
+            w1 = wv_of(load_json(traj_root / "bench_v3_dual_schema_c1" / m / f"{tid}.json"))
+            d_def_t += int(w0)
+            d_dual_t += int(w1)
+            if w0 and w1: c1a_cells[0] += 1
+            elif w0 and not w1: c1a_cells[1] += 1
+            elif not w0 and w1: c1a_cells[2] += 1
+            else: c1a_cells[3] += 1
+        if d_dual_t < d_def_t: c1a_task_neg += 1
+        elif d_dual_t > d_def_t: c1a_task_pos += 1
+        else: c1a_task_tie += 1
+    assert c1a_cells == [19, 9, 2, 0] and (c1a_task_neg, c1a_task_pos, c1a_task_tie) == (5, 0, 5)
+    exploratory_witness_tests["c1a_default_to_dual"] = {
+        "cells_30_both_lost_gained_neither": c1a_cells,
+        "task_clustered_10_neg_pos_tie": [c1a_task_neg, c1a_task_pos, c1a_task_tie],
+        "task_clustered_sign_p": round(exact_sign_test_p(c1a_task_pos, c1a_task_neg), 6),
+    }
+
     for m in ("gpt-6.2-sol", "glm-5.4"):
         cells = {}
+        s1_t0_wv = {}
+        s1_t1_wv = {}
         for cell in ("S0_T0", "S0_T1", "S1_T0", "S1_T1"):
             h_ok = hw_ok = a_tok = b_tok = 0
             a_list = []
@@ -298,8 +338,11 @@ def main() -> int:
                 p2 = traj_root / "bench_v3_step3_ext" / "ablation_2x2_dev5" / m / cell / f"{tid}.json"
                 d = load_json(p1 if p1.exists() else p2)
                 ho = (d.get("submission") or {}).get("verdict") == pri[tid]["verdict"]
+                hw_flag = ho and wv_of(d)
                 h_ok += int(ho)
-                hw_ok += int(ho and wv_of(d))
+                hw_ok += int(hw_flag)
+                if cell == "S1_T0": s1_t0_wv[tid] = hw_flag
+                if cell == "S1_T1": s1_t1_wv[tid] = hw_flag
                 b_tok += int(d["metrics"]["total_tokens"])
             for tid in C3A:
                 p1 = traj_root / "bench_v3_ablation_2x2" / m / cell / f"{tid}.json"
@@ -309,12 +352,20 @@ def main() -> int:
                 a_tok += tval
                 a_list.append(tval)
             cells[cell] = {"c3b_host": h_ok, "c3b_host_wv": hw_ok, "c3a_tok_sum": a_tok, "c3a_list": a_list}
+        s1_trans = [
+            sum(1 for t in C3B if s1_t0_wv[t] and s1_t1_wv[t]),
+            sum(1 for t in C3B if s1_t0_wv[t] and not s1_t1_wv[t]),
+            sum(1 for t in C3B if not s1_t0_wv[t] and s1_t1_wv[t]),
+            sum(1 for t in C3B if not s1_t0_wv[t] and not s1_t1_wv[t]),
+        ]
+        exploratory_witness_tests["ablation_s1_t0_to_t1"][m] = {
+            "both_lost_gained_neither": s1_trans,
+            "two_sided_sign_p": round(exact_sign_test_p(s1_trans[2], s1_trans[1]), 6),
+        }
         pairs = list(zip(cells["S1_T0"]["c3a_list"], cells["S1_T1"]["c3a_list"]))
         pos = sum(1 for a, b in pairs if b < a)
         neg = sum(1 for a, b in pairs if b > a)
         cut = 1.0 - sum(b for _, b in pairs) / sum(a for a, _ in pairs)
-        boots = sorted(1.0 - sum(pairs[rng_ab.randrange(10)][1] for _ in range(10)) / sum(pairs[rng_ab.randrange(10)][0] for _ in range(10)) for _ in range(10000))
-        # Use paired resampling properly
         rng_p = random.Random(2027)
         boots = []
         for _ in range(10000):
@@ -337,35 +388,66 @@ def main() -> int:
     assert ablation_160["glm-5.4"]["S1_T0_recall_and_wv"] == [7, 7]
     assert ablation_160["glm-5.4"]["S1_T1_recall_and_wv"] == [7, 5]
 
-    # 7. Gate-8 metadata-only shortcut audit (v3 vs. v3.1 if tasks_v3_1/ present)
-    gate8 = {"v3": run_gate8_audit(pub_rows, pri)}
+    # 7. Gate-8 metadata-only shortcut audit + 40-run debiased-release behavioral validation
+    gate8 = {"archived": run_gate8_audit(pub_rows, pri)}
     v3_1_pub_p = data_dir / "tasks_v3_1" / "optc_bench_v3_1_pub.jsonl"
     if v3_1_pub_p.exists():
-        gate8["v3_1"] = run_gate8_audit(load_jsonl(v3_1_pub_p), pri)
-        assert gate8["v3_1"]["date_parity_plus_parent_image"]["All-60"]["acc_pct"] == 50.0
+        gate8["debiased"] = run_gate8_audit(load_jsonl(v3_1_pub_p), pri)
+        assert gate8["debiased"]["date_parity_plus_parent_image"]["All-60"]["acc_pct"] == 50.0
+
+    debiased_agree = 0
+    debiased_stats = {}
+    for m in ("gpt-6.2-sol", "deepseek-v4.1-flash"):
+        for side, tids in (("C3-A", C3A), ("C3-B", C3B)):
+            ok_d = ok_a = wv_d = tok_d = tok_a = 0
+            for tid in tids:
+                dd = load_json(traj_root / "bench_v3_1_validation" / m / f"{tid}.json")
+                da = load_json(traj_root / "bench_v3_runs" / m / f"{tid}.json")
+                vd = (dd.get("submission") or {}).get("verdict")
+                va = (da.get("submission") or {}).get("verdict")
+                if vd == va:
+                    debiased_agree += 1
+                hd = (vd == pri[tid]["verdict"])
+                ok_d += int(hd)
+                wv_d += int(hd and wv_of(dd))
+                ok_a += int(va == pri[tid]["verdict"])
+                tok_d += int(dd["metrics"]["total_tokens"])
+                tok_a += int(da["metrics"]["total_tokens"])
+            debiased_stats[f"{m}_{side}"] = {
+                "debiased_ok": ok_d, "debiased_wv": wv_d, "archived_ok": ok_a,
+                "debiased_mean_tok": round(tok_d / 10, 1), "archived_mean_tok": round(tok_a / 10, 1),
+                "ratio": round(tok_d / tok_a, 2),
+            }
+    assert debiased_agree == 37
+    assert debiased_stats["gpt-6.2-sol_C3-A"]["debiased_ok"] == 10 and debiased_stats["gpt-6.2-sol_C3-B"]["debiased_ok"] == 0
+    assert debiased_stats["deepseek-v4.1-flash_C3-A"]["debiased_ok"] == 9 and debiased_stats["deepseek-v4.1-flash_C3-B"]["debiased_ok"] == 8
 
     report = {
         "corpus": {"total_runs": len(all_jsons), "multi_turn": multi_turn, "single_turn": single_turn, "api_native": api_native, "tok_closed": tok_closed, "dirs": dir_counts},
-        "sqlite_v3": {"optc_events": n_optc, "peer_events": n_peer, "total_stored": n_optc + n_peer},
+        "sqlite_archived": {"optc_events": n_optc, "peer_events": n_peer, "total_stored": n_optc + n_peer},
         "default_300": {"alert": def_alert, "host": def_host, "spearman_rho": round(rho_def, 4)},
         "default_cm_40": {"exact_verdict_parity": f"{cm_agree}/40", "cells": cm_stats},
+        "debiased_validation_40": {"exact_verdict_parity": f"{debiased_agree}/40", "cells": debiased_stats},
         "k5_150": k5_summary,
+        "k5_canonical_150_manifest": k5_canonical_manifest,
         "early_stop_146_ci": ci_146,
         "dual_schema_120": {"joint_11_10_01_00": dual_joint, "joint_ok_and_witness_valid": dual_joint_wv, "shs_to_dual_c3b_11_01_10_00": shs_to_dual},
         "witness_matrix": witness_matrix,
+        "exploratory_paired_witness_tests": exploratory_witness_tests,
         "ablation_160": ablation_160,
         "gate8": gate8,
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_file = OUT_DIR / "reproduce_1153_closure.json"
+    out_file = OUT_DIR / "reproduce_full_closure.json"
     out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"ALL 1,153-RUN CLOSURE ASSERTIONS PASSED! Saved -> {out_file}")
+    print(f"ALL 1,193-RUN CLOSURE ASSERTIONS PASSED! Saved -> {out_file}")
     print(f"  Corpus: {len(all_jsons)} runs ({api_native}/{len(all_jsons)} API-native, {tok_closed}/{len(all_jsons)} tok-closed)")
     print(f"  Default: alert=267/300, host=257/300, rho={rho_def:.4f}")
+    print(f"  Debiased C3 validation: {debiased_agree}/40 parity (gpt-6.2 0/10, deepseek 8/10)")
     print(f"  DualSchema 120: joint={dual_joint}, witness-valid={dual_joint_wv}/120, SHS->Dual={shs_to_dual}")
     print(f"  2x2 S1 witness: gpt-6.2 {ablation_160['gpt-6.2-sol']['S1_T0_recall_and_wv']}->{ablation_160['gpt-6.2-sol']['S1_T1_recall_and_wv']}, glm-5.4 {ablation_160['glm-5.4']['S1_T0_recall_and_wv']}->{ablation_160['glm-5.4']['S1_T1_recall_and_wv']}")
-    if "v3_1" in gate8:
-        print(f"  Gate 8 LOPO (date_parity+parent_image): v3={gate8['v3']['date_parity_plus_parent_image']['All-60']['acc_pct']}% -> v3.1={gate8['v3_1']['date_parity_plus_parent_image']['All-60']['acc_pct']}%")
+    if "debiased" in gate8:
+        print(f"  Gate 8 LOPO (date_parity+parent_image): archived={gate8['archived']['date_parity_plus_parent_image']['All-60']['acc_pct']}% -> debiased={gate8['debiased']['date_parity_plus_parent_image']['All-60']['acc_pct']}%")
     return 0
 
 

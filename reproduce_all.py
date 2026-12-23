@@ -21,7 +21,7 @@ STEPS = [
     ("6/10 DualSchema C3 control analysis (Table 5, Sec 6.1)", ANALYSIS / "analyze_dual_schema.py"),
     ("7/10 Export consolidated paper data JSON", ANALYSIS / "export_paper_data.py"),
     ("8/10 Dual-perspective alert/host rescoring (Table 3, Sec 4.1)", ANALYSIS / "export_dual_verdict_rescore.py"),
-    ("9/10 Unified 1,153-run end-to-end closure, witness audit & Gate-8 check", ANALYSIS / "reproduce_1153_closure.py"),
+    ("9/10 Unified 1,193-run end-to-end closure, witness audit & Gate-8 check", ANALYSIS / "reproduce_full_closure.py"),
     ("10/10 Inter-rater reliability audit (Cohen's kappa = 1.00) & Figures 1-4", None),
 ]
 
