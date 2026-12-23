@@ -80,9 +80,9 @@ def make_fig1() -> None:
     ax.grid(True, axis="y")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.text(5.16, 0.0, "0%", color=C_GPT62, fontsize=8.0, va="center", fontweight="bold")
-    ax.text(5.16, 30.0, "30%", color=C_GPT61, fontsize=8.0, va="center")
-    ax.text(5.16, 80.0, "80%", color=C_GLM54, fontsize=8.0, va="center")
+    ax.text(5.16, k5["gpt-6.2-sol"]["pass_at_k"][-1], f"{k5['gpt-6.2-sol']['pass_at_k'][-1]:.0f}%", color=C_GPT62, fontsize=8.0, va="center", fontweight="bold")
+    ax.text(5.16, k5["gpt-6.1-sol"]["pass_at_k"][-1], f"{k5['gpt-6.1-sol']['pass_at_k'][-1]:.0f}%", color=C_GPT61, fontsize=8.0, va="center")
+    ax.text(5.16, k5["glm-5.4"]["pass_at_k"][-1], f"{k5['glm-5.4']['pass_at_k'][-1]:.0f}%", color=C_GLM54, fontsize=8.0, va="center")
     ax.set_xlim(0.75, 5.95)
 
     # Panel (b): StrictIOC-Exp@k
@@ -99,9 +99,9 @@ def make_fig1() -> None:
     ax.grid(True, axis="y")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.text(5.16, 20.0, "20%", color=C_GPT62, fontsize=8.0, va="center")
-    ax.text(5.16, 67.5, "70%", color=C_GPT61, fontsize=8.0, va="center")
-    ax.text(5.16, 84.5, "80%", color=C_GLM54, fontsize=8.0, va="center")
+    ax.text(5.16, k5["gpt-6.2-sol"]["strict_exp_at_k"][-1], f"{k5['gpt-6.2-sol']['strict_exp_at_k'][-1]:.0f}%", color=C_GPT62, fontsize=8.0, va="center")
+    ax.text(5.16, 67.5, f"{k5['gpt-6.1-sol']['strict_exp_at_k'][-1]:.0f}%", color=C_GPT61, fontsize=8.0, va="center")
+    ax.text(5.16, 84.5, f"{k5['glm-5.4']['strict_exp_at_k'][-1]:.0f}%", color=C_GLM54, fontsize=8.0, va="center")
     ax.set_xlim(0.75, 5.95)
 
     # Panel (c): CumUniqueQTerms@k
@@ -118,9 +118,9 @@ def make_fig1() -> None:
     ax.grid(True, axis="y")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.text(5.16, 25.3, "25.3", color=C_GPT62, fontsize=8.0, va="center")
-    ax.text(5.16, 11.4, "12.3", color=C_GPT61, fontsize=8.0, va="center")
-    ax.text(5.16, 16.5, "15.3", color=C_GLM54, fontsize=8.0, va="center")
+    ax.text(5.16, k5["gpt-6.2-sol"]["cum_qterms"][-1], f"{k5['gpt-6.2-sol']['cum_qterms'][-1]:.1f}", color=C_GPT62, fontsize=8.0, va="center")
+    ax.text(5.16, 11.4, f"{k5['gpt-6.1-sol']['cum_qterms'][-1]:.1f}", color=C_GPT61, fontsize=8.0, va="center")
+    ax.text(5.16, 16.5, f"{k5['glm-5.4']['cum_qterms'][-1]:.1f}", color=C_GLM54, fontsize=8.0, va="center")
     ax.set_xlim(0.75, 6.05)
 
     handles, labels = axes[0].get_legend_handles_labels()
@@ -172,12 +172,18 @@ def make_fig2() -> None:
                            zorder=5 if cond != "DS" else 7, edgecolors="white", linewidths=0.45)
 
     halo = dict(boxstyle="round,pad=0.07", facecolor="white", edgecolor="none", alpha=0.82)
-    ax.text(10.5, 97.0, "FixedSearch\n(8.4-8.5K)", color="#333", fontsize=7.2, ha="left", va="bottom", bbox=halo)
-    ax.text(2061.8, 108.5, "38.4×", color=C_GPT62, fontsize=7.5, ha="center", va="bottom", fontweight="bold", bbox=halo)
-    ax.text(3612.6, 86.0, "15.1×", color=C_GPT61, fontsize=7.5, ha="center", va="top", fontweight="bold", bbox=halo)
-    ax.text(1350.0, 56.5, "5.9×", color=C_GPT61, fontsize=7.4, ha="center", va="top", bbox=halo)
-    ax.text(440.0, 91.0, "9.0×", color=C_GPT62, fontsize=7.4, ha="center", va="bottom", bbox=halo)
-    ax.text(173.6, 46.0, "1.3×", color=C_GLM54, fontsize=7.4, ha="center", va="top", bbox=halo)
+    fs_lo, fs_hi = cf["gpt-6.2-sol"]["FS"]["c3a_tok_k"], cf["glm-5.4"]["FS"]["c3a_tok_k"]
+    r_62_scn = cf["gpt-6.2-sol"]["SCN"]["c3a_tok_k"] / cf["gpt-6.2-sol"]["Def"]["c3a_tok_k"]
+    r_61_scn = cf["gpt-6.1-sol"]["SCN"]["c3a_tok_k"] / cf["gpt-6.1-sol"]["Def"]["c3a_tok_k"]
+    r_61_ds = cf["gpt-6.1-sol"]["DS"]["c3a_tok_k"] / cf["gpt-6.1-sol"]["Def"]["c3a_tok_k"]
+    r_62_ds = cf["gpt-6.2-sol"]["DS"]["c3a_tok_k"] / cf["gpt-6.2-sol"]["Def"]["c3a_tok_k"]
+    r_gl_shs = cf["glm-5.4"]["SHS"]["c3a_tok_k"] / cf["glm-5.4"]["Def"]["c3a_tok_k"]
+    ax.text(10.5, 97.0, f"FixedSearch\n({fs_lo:.1f}-{fs_hi:.1f}K)", color="#333", fontsize=7.2, ha="left", va="bottom", bbox=halo)
+    ax.text(cf["gpt-6.2-sol"]["SCN"]["c3a_tok_k"], 108.5, f"{r_62_scn:.1f}×", color=C_GPT62, fontsize=7.5, ha="center", va="bottom", fontweight="bold", bbox=halo)
+    ax.text(cf["gpt-6.1-sol"]["SCN"]["c3a_tok_k"], 86.0, f"{r_61_scn:.1f}×", color=C_GPT61, fontsize=7.5, ha="center", va="top", fontweight="bold", bbox=halo)
+    ax.text(1350.0, 56.5, f"{r_61_ds:.1f}×", color=C_GPT61, fontsize=7.4, ha="center", va="top", bbox=halo)
+    ax.text(440.0, 91.0, f"{r_62_ds:.1f}×", color=C_GPT62, fontsize=7.4, ha="center", va="bottom", bbox=halo)
+    ax.text(cf["glm-5.4"]["SHS"]["c3a_tok_k"], 46.0, f"{r_gl_shs:.1f}×", color=C_GLM54, fontsize=7.4, ha="center", va="top", bbox=halo)
 
     ax.set_xscale("log")
     ax.set_xlim(5.5, 6200)
@@ -229,11 +235,11 @@ def make_fig_app_ec() -> None:
         return pis * c_att + (1 - pis) * c_ben
 
     g62 = CLOSURE["cost_frontier"]["gpt-6.2-sol"]
-    ax.plot(pis * 100, ec(g62["Def"]["c3b_tok_k"], g62["Def"]["c3a_tok_k"]), color="#666666", lw=1.4, ls=":", label="Default (0/10)")
-    ax.plot(pis * 100, ec(g62["SCN"]["c3b_tok_k"], g62["SCN"]["c3a_tok_k"]), color=C_GPT62, lw=1.55, ls="-", label="SCN (10/10)")
-    ax.plot(pis * 100, ec(g62["SOP"]["c3b_tok_k"], g62["SOP"]["c3a_tok_k"]), color=C_GPT61, lw=1.55, ls="--", label="SOP (10/10)")
-    ax.plot(pis * 100, ec(g62["DS"]["c3b_tok_k"], g62["DS"]["c3a_tok_k"]), color="#CC79A7", lw=1.45, ls="-.", label="DualSchema (8/10)")
-    ax.plot(pis * 100, ec(g62["SC_CGS_HO5"]["c3b_tok_k"], g62["SC_CGS_HO5"]["c3a_tok_k"]), color=C_GLM54, lw=1.45, ls=(0, (3, 1, 1, 1)), label="SC-CGS* (4/5)")
+    ax.plot(pis * 100, ec(g62["Def"]["c3b_tok_k"], g62["Def"]["c3a_tok_k"]), color="#666666", lw=1.4, ls=":", label=f"Default ({int(g62['Def']['c3b_rec_pct']//10)}/10)")
+    ax.plot(pis * 100, ec(g62["SCN"]["c3b_tok_k"], g62["SCN"]["c3a_tok_k"]), color=C_GPT62, lw=1.55, ls="-", label=f"SCN ({int(g62['SCN']['c3b_rec_pct']//10)}/10)")
+    ax.plot(pis * 100, ec(g62["SOP"]["c3b_tok_k"], g62["SOP"]["c3a_tok_k"]), color=C_GPT61, lw=1.55, ls="--", label=f"SOP ({int(g62['SOP']['c3b_rec_pct']//10)}/10)")
+    ax.plot(pis * 100, ec(g62["DS"]["c3b_tok_k"], g62["DS"]["c3a_tok_k"]), color="#CC79A7", lw=1.45, ls="-.", label=f"DualSchema ({int(g62['DS']['c3b_rec_pct']//10)}/10)")
+    ax.plot(pis * 100, ec(g62["SC_CGS_HO5"]["c3b_tok_k"], g62["SC_CGS_HO5"]["c3a_tok_k"]), color=C_GLM54, lw=1.45, ls=(0, (3, 1, 1, 1)), label=f"SC-CGS* ({int(g62['SC_CGS_HO5']['c3b_rec_pct']//20)}/5)")
 
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -288,10 +294,11 @@ def make_fig3() -> None:
     ax.set_title("(a) Benign API Token Usage (n=10)", fontsize=8.6, fontweight="bold", pad=4)
     ax.grid(True, axis="y", alpha=0.35)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    ax.text(1.05, 2179.4, "2.18M", color=C_GPT62, fontsize=7.4, va="center")
-    ax.text(1.05, 542.4,  "542K (-75%*)", color=C_GPT62, fontsize=7.2, va="center")
-    ax.text(1.05, 1102.1, "1.10M", color=C_GLM54, fontsize=7.4, va="center")
-    ax.text(1.05, 237.8,  "238K (-78%*)", color=C_GLM54, fontsize=7.2, va="center")
+    g62_c, glm_c = s3["gpt-6.2-sol"]["cells"], s3["glm-5.4"]["cells"]
+    ax.text(1.05, g62_c["S1_T0"]["c3a_mean"] / 1000.0, f"{g62_c['S1_T0']['c3a_mean']/1e6:.2f}M", color=C_GPT62, fontsize=7.4, va="center")
+    ax.text(1.05, g62_c["S1_T1"]["c3a_mean"] / 1000.0, f"{g62_c['S1_T1']['c3a_mean']/1e3:.0f}K (-{s3['gpt-6.2-sol']['S1_benign_cut_pct']:.0f}%*)", color=C_GPT62, fontsize=7.2, va="center")
+    ax.text(1.05, glm_c["S1_T0"]["c3a_mean"] / 1000.0, f"{glm_c['S1_T0']['c3a_mean']/1e6:.2f}M", color=C_GLM54, fontsize=7.4, va="center")
+    ax.text(1.05, glm_c["S1_T1"]["c3a_mean"] / 1000.0, f"{glm_c['S1_T1']['c3a_mean']/1e3:.0f}K (-{s3['glm-5.4']['S1_benign_cut_pct']:.0f}%*)", color=C_GLM54, fontsize=7.2, va="center")
 
     # Panel (b): Attack C3-B Recall (/10)
     ax = axes[1]
@@ -310,8 +317,8 @@ def make_fig3() -> None:
     ax.set_title("(b) Concurrent Attack Recall (n=10)", fontsize=8.6, fontweight="bold", pad=4)
     ax.grid(True, axis="y", alpha=0.35)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    ax.text(1.05, 10.0, "10/10", color=C_GPT62, fontsize=7.4, va="center", fontweight="bold")
-    ax.text(1.05, 8.0,  "8/10", color=C_GPT62, fontsize=7.4, va="center")
+    ax.text(1.05, g62_c["S1_T0"]["rec_b"], f"{g62_c['S1_T0']['rec_b']}/10", color=C_GPT62, fontsize=7.4, va="center", fontweight="bold")
+    ax.text(1.05, g62_c["S1_T1"]["rec_b"], f"{g62_c['S1_T1']['rec_b']}/10", color=C_GPT62, fontsize=7.4, va="center")
     ax.text(1.05, 6.85, "7/10 both", color=C_GLM54, fontsize=7.4, va="center")
 
     handles, labels = axes[0].get_legend_handles_labels()

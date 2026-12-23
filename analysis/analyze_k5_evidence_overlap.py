@@ -729,6 +729,10 @@ def main() -> None:
         pass_k_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
         sexp_k_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
         cum_qk_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
+        cum_fams: dict[str, dict[int, list[float]]] = {
+            fk: {k: [] for k in range(1, 6)}
+            for fk in ("qterms_raw", "qterms_nostop", "vis_nonalert_streams", "nonalert_target_rows", "raw_core_rows", "strict_ioc_rows")
+        }
         rollout_na_row_counts: list[int] = []
         rollout_anc_row_shares: list[float] = []
         rollout_ortho_row_shares: list[float] = []
@@ -795,6 +799,11 @@ def main() -> None:
             for k_val in range(1, 6):
                 combs = list(combinations(raw_qsets, k_val))
                 cum_qk_lists[k_val].append(statistics.mean(len(set().union(*c)) for c in combs))
+            for fk in cum_fams:
+                fsets = [rep[fk] for rep in reps]
+                for k_val in range(1, 6):
+                    combs = list(combinations(fsets, k_val))
+                    cum_fams[fk][k_val].append(statistics.mean(len(set().union(*c)) for c in combs))
 
             # Anchor share inside pairwise non-alert row intersections
             pair_anc_sh = []
@@ -934,6 +943,15 @@ def main() -> None:
                 "pass_at_k_curve": [round(100.0 * statistics.mean(pass_k_lists[k]), 2) for k in range(1, 6)],
                 "strict_ioc_exp_at_k_curve": [round(100.0 * statistics.mean(sexp_k_lists[k]), 2) for k in range(1, 6)],
                 "cum_unique_qterms_at_k_curve": [round(statistics.mean(cum_qk_lists[k]), 2) for k in range(1, 6)],
+                "symmetric_cumulative_growth": {
+                    fk: {
+                        "curve": [round(statistics.mean(cum_fams[fk][k]), 2) for k in range(1, 6)],
+                        "at_1": round(statistics.mean(cum_fams[fk][1]), 2),
+                        "at_5": round(statistics.mean(cum_fams[fk][5]), 2),
+                        "growth_x": round(statistics.mean(cum_fams[fk][5]) / max(1e-9, statistics.mean(cum_fams[fk][1])), 2),
+                    }
+                    for fk in cum_fams
+                },
             },
             "rollout_evidence_profile": {
                 "mean_nonalert_target_rows_per_run": round(statistics.mean(rollout_na_row_counts), 2),
