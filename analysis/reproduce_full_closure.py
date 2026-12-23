@@ -265,6 +265,69 @@ def main() -> int:
     witness_matrix["SingleHostScope_C3B"] = count_hw("bench_v3_single_host_scope", C3B)
     witness_matrix["DualSchema_C3B"] = count_hw("bench_v3_dual_schema", C3B, dual=True)
     witness_matrix["SCN_C3B"] = count_hw("bench_v3_scn", C3B)
+    # SOP C3-B witness groundedness across Low-3
+    sop_h = sop_hw = 0
+    for m in LOW_3:
+        for tid in C3B:
+            p = (traj_root / "bench_v3_step3_ext" / "sop" / m / f"{tid}.json") if m == "gpt-6.1-sol" else (traj_root / "bench_v3_c3_sop" / m / f"{tid}.json")
+            d = load_json(p)
+            ho = (d.get("submission") or {}).get("verdict") == pri[tid]["verdict"]
+            sop_h += int(ho)
+            sop_hw += int(ho and wv_of(d))
+    witness_matrix["SOP_C3B"] = {"host_ok": sop_h, "host_and_witness": sop_hw, "n": 30}
+    assert sop_h == 27 and sop_hw == 23
+
+    # Task-level paired sign tests: SHS vs Default (9+/0-/1t, p=0.003906) and Dual vs SHS (3+/3-/4t, p=1.00)
+    shs_def_pos = shs_def_neg = shs_def_tie = 0
+    dual_shs_pos = dual_shs_neg = dual_shs_tie = 0
+    for tid in C3B:
+        hd = sum(int((load_json(traj_root / "bench_v3_runs" / m / f"{tid}.json").get("submission") or {}).get("verdict") == pri[tid]["verdict"]) for m in LOW_3)
+        hs = sum(int((load_json(traj_root / "bench_v3_single_host_scope" / m / f"{tid}.json").get("submission") or {}).get("verdict") == pri[tid]["verdict"]) for m in LOW_3)
+        hu = sum(int((load_json(traj_root / "bench_v3_dual_schema" / m / f"{tid}.json").get("submission") or {}).get("host_verdict") == pri[tid]["verdict"]) for m in LOW_3)
+        if hs > hd: shs_def_pos += 1
+        elif hs < hd: shs_def_neg += 1
+        else: shs_def_tie += 1
+        if hu > hs: dual_shs_pos += 1
+        elif hu < hs: dual_shs_neg += 1
+        else: dual_shs_tie += 1
+    assert (shs_def_pos, shs_def_neg, shs_def_tie) == (9, 0, 1)
+    assert (dual_shs_pos, dual_shs_neg, dual_shs_tie) == (3, 3, 4)
+    shs_task_tests = {
+        "shs_minus_default": {"pos": shs_def_pos, "neg": shs_def_neg, "tie": shs_def_tie, "p_two_sided": round(exact_sign_test_p(shs_def_pos, shs_def_neg), 6)},
+        "dual_minus_shs": {"pos": dual_shs_pos, "neg": dual_shs_neg, "tie": dual_shs_tie, "p_two_sided": round(exact_sign_test_p(dual_shs_pos, dual_shs_neg), 6)},
+    }
+
+    # Cost frontier (recomputed directly from raw trajectories for generate_figures.py — zero hardcoded arrays)
+    cost_frontier: dict[str, dict[str, dict[str, float]]] = {}
+    for m in LOW_3:
+        cost_frontier[m] = {}
+        cond_specs = [
+            ("Def", lambda tid, _m=m: traj_root / "bench_v3_runs" / _m / f"{tid}.json", False),
+            ("SHS", lambda tid, _m=m: traj_root / "bench_v3_single_host_scope" / _m / f"{tid}.json", False),
+            ("DS", lambda tid, _m=m: traj_root / "bench_v3_dual_schema" / _m / f"{tid}.json", True),
+            ("SOP", lambda tid, _m=m: (traj_root / "bench_v3_step3_ext" / "sop" / _m / f"{tid}.json") if _m == "gpt-6.1-sol" else (traj_root / "bench_v3_c3_sop" / _m / f"{tid}.json"), False),
+            ("SCN", lambda tid, _m=m: traj_root / "bench_v3_scn" / _m / f"{tid}.json", False),
+        ]
+        for cname, pfn, is_dual in cond_specs:
+            a_tok = sum(int(load_json(pfn(t))["metrics"]["total_tokens"]) for t in C3A) / 10.0
+            b_tok = sum(int(load_json(pfn(t))["metrics"]["total_tokens"]) for t in C3B) / 10.0
+            b_rec = sum(int(((load_json(pfn(t)).get("submission") or {}).get("host_verdict" if is_dual else "verdict")) == pri[t]["verdict"]) for t in C3B) * 10.0
+            cost_frontier[m][cname] = {"c3a_tok_k": round(a_tok / 1000.0, 2), "c3b_tok_k": round(b_tok / 1000.0, 2), "c3b_rec_pct": b_rec}
+        if m in ("gpt-6.2-sol", "glm-5.4"):
+            fs_dir = traj_root / "bench_v3_exp3_baselines" / "fixed_search" / m
+            a_tok = sum(int(load_json(fs_dir / f"{t}.json")["usage"]["total_tokens"]) for t in C3A) / 10.0
+            b_tok = sum(int(load_json(fs_dir / f"{t}.json")["usage"]["total_tokens"]) for t in C3B) / 10.0
+            b_rec = sum(int(load_json(fs_dir / f"{t}.json").get("predicted_verdict") == pri[t]["verdict"]) for t in C3B) * 10.0
+            cost_frontier[m]["FS"] = {"c3a_tok_k": round(a_tok / 1000.0, 2), "c3b_tok_k": round(b_tok / 1000.0, 2), "c3b_rec_pct": b_rec}
+    # HO-5 SC-CGS pilot for Appendix D E[C] curve
+    ho5_a = [f"WIN-OPTC-V3-C3-{i:02d}A" for i in (4, 6, 8, 9, 10)]
+    ho5_b = [f"WIN-OPTC-V3-C3-{i:02d}B" for i in (4, 6, 8, 9, 10)]
+    cgs_dir = traj_root / "bench_v3_sc_cgs_heldout" / "gpt-6.2-sol"
+    cost_frontier["gpt-6.2-sol"]["SC_CGS_HO5"] = {
+        "c3a_tok_k": round(sum(int(load_json(cgs_dir / f"{t}.json")["metrics"]["total_tokens"]) for t in ho5_a) / 5000.0, 2),
+        "c3b_tok_k": round(sum(int(load_json(cgs_dir / f"{t}.json")["metrics"]["total_tokens"]) for t in ho5_b) / 5000.0, 2),
+        "c3b_rec_pct": sum(int((load_json(cgs_dir / f"{t}.json").get("submission") or {}).get("verdict") == pri[t]["verdict"]) for t in ho5_b) * 20.0,
+    }
 
     for folder, tids, a_fn in (
         ("bench_v3_dual_schema_c1", C1A + C1B, lambda t: pri[t]["verdict"]),
@@ -431,7 +494,10 @@ def main() -> int:
         "k5_150": k5_summary,
         "k5_canonical_150_manifest": k5_canonical_manifest,
         "early_stop_146_ci": ci_146,
+        "equal_task_macro_ioc_pct": round(100.0 * sum(v["ioc"] / v["misses"] for v in task_stats.values()) / len(task_stats), 2),
         "dual_schema_120": {"joint_11_10_01_00": dual_joint, "joint_ok_and_witness_valid": dual_joint_wv, "shs_to_dual_c3b_11_01_10_00": shs_to_dual},
+        "shs_task_paired_tests": shs_task_tests,
+        "cost_frontier": cost_frontier,
         "witness_matrix": witness_matrix,
         "exploratory_paired_witness_tests": exploratory_witness_tests,
         "ablation_160": ablation_160,

@@ -188,6 +188,16 @@ def build_v3_1(data_dir: Path, build_db: bool = True, seed: int = 2027031) -> di
         save_jsonl(out_tasks / out_name, new_rows)
         if fname == "optc_bench_v3_pub.jsonl":
             v3_1_pub_default = new_rows
+            # Emit strictly agent-facing manifest (sorted by opaque prompt_task_id, zero pair_role/case_type/A-B IDs)
+            agent_keys = (
+                "schema_version", "prompt_task_id", "title", "question",
+                "initial_alert", "submission_schema", "benchmark_version",
+            )
+            agent_rows = sorted(
+                ({k: r2[k] for k in agent_keys if k in r2} for r2 in new_rows),
+                key=lambda x: str(x["prompt_task_id"]),
+            )
+            save_jsonl(out_tasks / "optc_bench_v3_1_agent_public.jsonl", agent_rows)
 
     # Save private gold file (unchanged labels/proofs, updated version tag)
     pri_v3_1 = []

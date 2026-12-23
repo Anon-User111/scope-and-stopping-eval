@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate publication-grade vector PDF figures directly from paper_data.json.
+"""Generate publication-grade vector PDF figures directly from reproduced JSON outputs
+(`k5_evidence_overlap.json` and `reproduce_full_closure.json` — zero hardcoded arrays).
 All canvases are sized 1:1 to ACL column/text widths so matplotlib pt sizes
 match final PDF pt sizes (>= 7.5-9.0 pt across all labels and ticks).
 """
@@ -17,7 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 from paths import OUT_DIR, FIG_DIR  # noqa: E402
-DATA = json.loads((OUT_DIR / "paper_data.json").read_text(encoding="utf-8"))
+K5_DATA = json.loads((OUT_DIR / "k5_evidence_overlap.json").read_text(encoding="utf-8"))["endpoints"]
+CLOSURE = json.loads((OUT_DIR / "reproduce_full_closure.json").read_text(encoding="utf-8"))
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication-grade ACL typography & Okabe-Ito colorblind-safe palette (1:1 pt)
@@ -47,18 +49,18 @@ C_GRAY  = "#555555"
 def make_fig1() -> None:
     """2-column 1:1 width (6.30 in) compact height (1.76 in) so every label is >= 8.0 pt."""
     ks = np.arange(1, 6)
-    k5 = DATA["k5_curves"]
-
     series = [
-        ("gpt-6.2-sol_stochastic", "gpt-6.2-sol (n=10)",      C_GPT62, "o", "-"),
-        ("gpt-6.1-sol_stochastic", "gpt-6.1-sol (n=10)",      C_GPT61, "s", "--"),
-        ("glm-5.4_t07_full10",     "glm-5.4, T=0.7 (n=10)",   C_GLM54, "^", "-."),
+        ("gpt-6.2-sol", "gpt-6.2-sol (n=10)",      C_GPT62, "o", "-"),
+        ("gpt-6.1-sol", "gpt-6.1-sol (n=10)",      C_GPT61, "s", "--"),
+        ("glm-5.4",     "glm-5.4, T=0.7 (n=10)",   C_GLM54, "^", "-."),
     ]
-    k5 = dict(k5)
-    k5["glm-5.4_t07_full10"] = {
-        "pass_at_k": [48.0, 63.0, 71.0, 76.0, 80.0],
-        "strict_exp_at_k": [56.0, 70.0, 75.0, 78.0, 80.0],
-        "cum_qterms": [4.92, 8.19, 10.90, 13.24, 15.30],
+    k5 = {
+        m: {
+            "pass_at_k": K5_DATA[m]["outcomes"]["pass_at_k_curve"],
+            "strict_exp_at_k": K5_DATA[m]["outcomes"]["strict_ioc_exp_at_k_curve"],
+            "cum_qterms": K5_DATA[m]["outcomes"]["cum_unique_qterms_at_k_curve"],
+        }
+        for m in ("gpt-6.2-sol", "gpt-6.1-sol", "glm-5.4")
     }
 
     fig, axes = plt.subplots(1, 3, figsize=(6.30, 1.76), dpi=300)
@@ -143,10 +145,11 @@ def make_fig2() -> None:
     fig, ax = plt.subplots(figsize=(3.03, 2.08), dpi=300)
     plt.subplots_adjust(left=0.175, right=0.975, top=0.77, bottom=0.20)
 
-    # (x = mean C3-A tokens/run in K, y = C3-B recall %, cond)
-    pts_62 = [(8.4, 80.0, "FS"), (53.6, 0.0, "Def"), (524.3, 80.0, "SHS"), (482.9, 80.0, "DS"), (719.8, 100.0, "SOP"), (2061.8, 100.0, "SCN")]
-    pts_61 = [(238.7, 20.0, "Def"), (716.2, 70.0, "SHS"), (1413.5, 70.0, "DS"), (2034.2, 90.0, "SOP"), (3612.6, 100.0, "SCN")]
-    pts_gl = [(8.5, 90.0, "FS"), (130.7, 30.0, "Def"), (173.6, 60.0, "SHS"), (386.3, 70.0, "DS"), (361.9, 80.0, "SOP"), (557.4, 80.0, "SCN")]
+    # Dynamically loaded from reproduce_full_closure.json["cost_frontier"] (zero hardcoded arrays)
+    cf = CLOSURE["cost_frontier"]
+    pts_62 = [(cf["gpt-6.2-sol"][c]["c3a_tok_k"], cf["gpt-6.2-sol"][c]["c3b_rec_pct"], c) for c in ("FS", "Def", "SHS", "DS", "SOP", "SCN")]
+    pts_61 = [(cf["gpt-6.1-sol"][c]["c3a_tok_k"], cf["gpt-6.1-sol"][c]["c3b_rec_pct"], c) for c in ("Def", "SHS", "DS", "SOP", "SCN")]
+    pts_gl = [(cf["glm-5.4"][c]["c3a_tok_k"], cf["glm-5.4"][c]["c3b_rec_pct"], c) for c in ("FS", "Def", "SHS", "DS", "SOP", "SCN")]
 
     mk_map = {"Def": "o", "SHS": "P", "DS": "*", "SCN": "s", "SOP": "^", "FS": "D"}
     sz_map = {"Def": 32, "SHS": 42, "DS": 68, "SCN": 34, "SOP": 40, "FS": 34}
@@ -225,11 +228,12 @@ def make_fig_app_ec() -> None:
     def ec(c_att, c_ben):
         return pis * c_att + (1 - pis) * c_ben
 
-    ax.plot(pis * 100, ec(52.6, 53.6), color="#666666", lw=1.4, ls=":", label="Default (0/10)")
-    ax.plot(pis * 100, ec(219.7, 2061.8), color=C_GPT62, lw=1.55, ls="-", label="SCN (10/10)")
-    ax.plot(pis * 100, ec(358.6, 719.8), color=C_GPT61, lw=1.55, ls="--", label="SOP (10/10)")
-    ax.plot(pis * 100, ec(535.6, 482.9), color="#CC79A7", lw=1.45, ls="-.", label="DualSchema (8/10)")
-    ax.plot(pis * 100, ec(170.3, 205.7), color=C_GLM54, lw=1.45, ls=(0, (3, 1, 1, 1)), label="SC-CGS* (4/5)")
+    g62 = CLOSURE["cost_frontier"]["gpt-6.2-sol"]
+    ax.plot(pis * 100, ec(g62["Def"]["c3b_tok_k"], g62["Def"]["c3a_tok_k"]), color="#666666", lw=1.4, ls=":", label="Default (0/10)")
+    ax.plot(pis * 100, ec(g62["SCN"]["c3b_tok_k"], g62["SCN"]["c3a_tok_k"]), color=C_GPT62, lw=1.55, ls="-", label="SCN (10/10)")
+    ax.plot(pis * 100, ec(g62["SOP"]["c3b_tok_k"], g62["SOP"]["c3a_tok_k"]), color=C_GPT61, lw=1.55, ls="--", label="SOP (10/10)")
+    ax.plot(pis * 100, ec(g62["DS"]["c3b_tok_k"], g62["DS"]["c3a_tok_k"]), color="#CC79A7", lw=1.45, ls="-.", label="DualSchema (8/10)")
+    ax.plot(pis * 100, ec(g62["SC_CGS_HO5"]["c3b_tok_k"], g62["SC_CGS_HO5"]["c3a_tok_k"]), color=C_GLM54, lw=1.45, ls=(0, (3, 1, 1, 1)), label="SC-CGS* (4/5)")
 
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -258,7 +262,7 @@ def make_fig_app_ec() -> None:
 
 def make_fig3() -> None:
     """2-panel 2x2 Scope x Stopping interaction plot on FULL n=10 C3 pairs (160 runs), 1:1 readable fonts."""
-    s3 = json.loads((OUT_DIR / "reproduce_full_closure.json").read_text(encoding="utf-8"))["ablation_160"]
+    s3 = CLOSURE["ablation_160"]
     fig, axes = plt.subplots(1, 2, figsize=(5.80, 2.20), dpi=300)
     plt.subplots_adjust(left=0.11, right=0.98, top=0.74, bottom=0.22, wspace=0.34)
 

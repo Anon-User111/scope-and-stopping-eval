@@ -16,7 +16,7 @@ import statistics
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -125,7 +125,7 @@ def load_db_meta() -> dict[str, dict[str, Any]]:
     for tid, pub in pubs.items():
         alert_raw = json.loads(pub["initial_alert"]["raw"])
         host = alert_raw["host"]
-        img = os.path.basename(alert_raw.get("image") or "").lower().replace(".exe", "")
+        img = PureWindowsPath(str(alert_raw.get("image") or "")).stem.lower()
         rows = grouped.get(tid, [])
         host_streams: dict[str, dict[str, Any]] = {}
         t_mins, t_maxs = [], []
@@ -133,7 +133,7 @@ def load_db_meta() -> dict[str, dict[str, Any]]:
             if sf.endswith("SigmaAlerts.jsonl"):
                 continue
             host_streams[sf] = {
-                "base": os.path.basename(sf),
+                "base": sf.rsplit("/", 1)[-1],
                 "rows": cnt,
                 "core_rows": core_cnt or 0,
                 "min_ts": mn,
@@ -291,7 +291,7 @@ def analyze_run(rec: dict[str, Any], tm: dict[str, Any]) -> dict[str, Any]:
         "ortho_cov": ortho_cov,
         "core_stream_cov": core_stream_hit,
         "any_core_stream_hit": any_core_stream_hit,
-        "visited_streams": sorted(os.path.basename(s) for s in visited_streams),
+        "visited_streams": sorted(s.rsplit("/", 1)[-1] for s in visited_streams),
         "peer_streams_n": len(visited_peer_streams),
         "row_cov_capped": row_cov_capped,
         "total_returned_rows": total_returned_rows,
@@ -328,7 +328,7 @@ def format_case_study(tid: str, meta: dict[str, Any]) -> list[str]:
     out = [
         f"\n{'=' * 100}",
         f"CASE STUDY: {tid} (Host={tm['host']}, DecoyAnchor={tm['anchor_img']}.exe, "
-        f"HostStreams={len(tm['host_streams'])}, CoreStreams={[os.path.basename(s) for s in sorted(tm['core_streams'])]}, "
+        f"HostStreams={len(tm['host_streams'])}, CoreStreams={[s.rsplit('/', 1)[-1] for s in sorted(tm['core_streams'])]}, "
         f"TotalHostRows={tm['total_host_rows']:,})",
         f"{'=' * 100}",
     ]

@@ -33,7 +33,7 @@ import statistics
 import sys
 from datetime import datetime, timezone
 from itertools import combinations
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -248,7 +248,7 @@ def load_c3b_db_bundle() -> tuple[dict[str, dict[str, Any]], dict[str, list[tupl
         pub = pubs[tid]
         alert_raw = json.loads(pub["initial_alert"]["raw"])
         host = str(alert_raw["host"])
-        anchor_img = os.path.basename(str(alert_raw.get("image") or "")).lower().replace(".exe", "")
+        anchor_img = PureWindowsPath(str(alert_raw.get("image") or "")).stem.lower()
         alert_stream = f"{host}/Agent/SigmaAlerts.jsonl"
 
         host_streams: dict[str, dict[str, Any]] = {}
@@ -263,10 +263,10 @@ def load_c3b_db_bundle() -> tuple[dict[str, dict[str, Any]], dict[str, list[tupl
                 alert_stream_rows += int(cnt)
                 continue
             host_streams[sf_s] = {
-                "base": os.path.basename(sf_s),
+                "base": sf_s.rsplit("/", 1)[-1],
                 "rows": int(cnt),
                 "core_rows": int(core_cnt or 0),
-                "is_ortho": os.path.basename(sf_s) in ORTHOGONAL_TYPES,
+                "is_ortho": sf_s.rsplit("/", 1)[-1] in ORTHOGONAL_TYPES,
             }
 
         meta[tid] = {
@@ -726,6 +726,9 @@ def main() -> None:
         pass_1_list, pass_5_list = [], []
         sexp_1_list, sexp_5_list = [], []
         cum_q1_list, cum_q5_list = [], []
+        pass_k_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
+        sexp_k_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
+        cum_qk_lists: dict[int, list[float]] = {k: [] for k in range(1, 6)}
         rollout_na_row_counts: list[int] = []
         rollout_anc_row_shares: list[float] = []
         rollout_ortho_row_shares: list[float] = []
@@ -782,10 +785,16 @@ def main() -> None:
             pass_5_list.append(unbiased_pass_at_k(5, c_pass, 5))
             sexp_1_list.append(unbiased_pass_at_k(5, c_sexp, 1))
             sexp_5_list.append(unbiased_pass_at_k(5, c_sexp, 5))
+            for k_val in range(1, 6):
+                pass_k_lists[k_val].append(unbiased_pass_at_k(5, c_pass, k_val))
+                sexp_k_lists[k_val].append(unbiased_pass_at_k(5, c_sexp, k_val))
 
             raw_qsets = [rep["qterms_raw"] for rep in reps]
             cum_q1_list.append(statistics.mean(len(s) for s in raw_qsets))
             cum_q5_list.append(float(len(set().union(*raw_qsets))))
+            for k_val in range(1, 6):
+                combs = list(combinations(raw_qsets, k_val))
+                cum_qk_lists[k_val].append(statistics.mean(len(set().union(*c)) for c in combs))
 
             # Anchor share inside pairwise non-alert row intersections
             pair_anc_sh = []
@@ -922,6 +931,9 @@ def main() -> None:
                 "cum_unique_qterms_at_1": round(qm1, 4),
                 "cum_unique_qterms_at_5": round(qm5, 4),
                 "cum_unique_qterms_growth_x": round(qm5 / max(1e-9, qm1), 4),
+                "pass_at_k_curve": [round(100.0 * statistics.mean(pass_k_lists[k]), 2) for k in range(1, 6)],
+                "strict_ioc_exp_at_k_curve": [round(100.0 * statistics.mean(sexp_k_lists[k]), 2) for k in range(1, 6)],
+                "cum_unique_qterms_at_k_curve": [round(statistics.mean(cum_qk_lists[k]), 2) for k in range(1, 6)],
             },
             "rollout_evidence_profile": {
                 "mean_nonalert_target_rows_per_run": round(statistics.mean(rollout_na_row_counts), 2),
