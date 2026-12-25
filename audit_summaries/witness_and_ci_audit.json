@@ -1,5 +1,5 @@
 {
-  "schema_note": "Validated final witness groundedness and paired bootstrap CI audit (reconciled to single-source reproduce_1153_closure.py per-model seed=2027).",
+  "schema_note": "Validated final witness groundedness and paired bootstrap CI audit (reconciled to single-source reproduce_full_closure.py per-model seed=2027).",
   "validated_cat_counts_25": {
     "4_incomplete_premise_retrieval_partial_core": 16,
     "1_all_premises_ok_but_handle_typo": 4,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Low-Prior Generic Raw-Log Read-Only Sandbox v2 for Dynamic SOC Investigation.
 
-Strict zero-prior hardening (audited against every point of mentor/senior feedback):
+Strict zero-prior hardening:
   1. Only 2 minimal generic read-only tools:
        - `list_log_streams(start_ts, end_ts, stream_filter=None, limit=50, offset=0)`
            Pure log-source catalog listing (NO raw-text `query` backdoor; alphabetical ordering).

@@ -104,7 +104,7 @@ def score_dual_submission(private_task: Mapping[str, Any], submission: Mapping[s
     # On C3-A and C3-B, initial triggering alert is ALWAYS benign decoy (false_positive_benign)
     # On C1/C2 alert-linked tasks, alert_gold == host_gold; on C2-07..10B / C3-01..10B, alert_gold == false_positive_benign
     tid = str(private_task.get("task_id") or "")
-    if tid.endswith("A") or ("-C3-" in tid) or any(tid.endswith(f"C2-0{k}B") for k in (7, 8, 9)) or tid.endswith("C2-10B"):
+    if ("-C3-" in tid) or any(tid.endswith(f"C2-0{k}B") for k in (7, 8, 9)) or tid.endswith("C2-10B"):
         alert_gold = "false_positive_benign"
     else:
         alert_gold = str(private_task.get("verdict") or "")

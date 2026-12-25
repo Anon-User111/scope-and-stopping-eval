@@ -28,7 +28,7 @@ def summarize_side(fps: list[Path]) -> dict:
     sub_ok = sum(1 for r in recs if r.get("submission_status") == "submitted")
     verdicts = Counter((r.get("submission") or {}).get("verdict") for r in recs)
     toks = [int(r["metrics"]["total_tokens"]) for r in recs]
-    calls = [len(r.get("call_log") or []) for r in recs]
+    calls = [int(r["metrics"]["calls"]) for r in recs]
     turns = [len(r.get("turns") or []) for r in recs]
     sum_tok = sum(toks)
     mean_tok = sum_tok / n if n else 0.0

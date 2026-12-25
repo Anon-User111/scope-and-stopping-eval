@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""V4 Patched Deterministic Four-Axis Scorer for Cross-OS Dynamic SOC Benchmark (53 Tasks).
+"""V4 Patched Deterministic Four-Axis Scorer for Dynamic SOC Benchmark.
 
-Placed in the new V4 workspace (frozen `动态样板10题/dynamic_scorer.py` stays 100% untouched).
-Fixes all 4 systemic rubric/normalization bugs identified in the full 1,223-task audit:
+Deterministic formal-witness scorer evaluating verdict, category, entities, and bound premises:
   1. `_normalize_subject()` extracts basename BEFORE splitting trailing CLI flags, so Windows
      paths with spaces (`C:\\Program Files\\...\\Foo.exe`) normalize cleanly to `foo` instead
      of `"program"`, multi-word Windows task names (`AC Power Download`) do NOT collapse to `"ac"`,

@@ -1,8 +1,8 @@
 {
   "position_buckets_28": {
-    "Head (0-33%)": 19,
-    "Middle (33-67%)": 8,
-    "Tail (67-100%)": 1
+    "Head (0-33%)": 22,
+    "Middle (33-67%)": 6,
+    "Tail (67-100%)": 0
   },
   "turn_lags_28": [
     3,
@@ -43,7 +43,7 @@
       "ret_rows": 139,
       "approx_payload_tok": 25275,
       "next_turn_api_input_delta": 32947,
-      "rel_pos": 0.014,
+      "rel_pos": 0.029,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -65,7 +65,7 @@
       "ret_rows": 545,
       "approx_payload_tok": 85057,
       "next_turn_api_input_delta": 196720,
-      "rel_pos": 0.5,
+      "rel_pos": 0.657,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -76,7 +76,7 @@
       "ret_rows": 153,
       "approx_payload_tok": 23145,
       "next_turn_api_input_delta": 54681,
-      "rel_pos": 0.5,
+      "rel_pos": 0.536,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -98,7 +98,7 @@
       "ret_rows": 20,
       "approx_payload_tok": 3127,
       "next_turn_api_input_delta": 4778,
-      "rel_pos": 0.263,
+      "rel_pos": 0.25,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -109,7 +109,7 @@
       "ret_rows": 30,
       "approx_payload_tok": 4654,
       "next_turn_api_input_delta": 7020,
-      "rel_pos": 0.034,
+      "rel_pos": 0.033,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -153,7 +153,7 @@
       "ret_rows": 644,
       "approx_payload_tok": 99938,
       "next_turn_api_input_delta": 142480,
-      "rel_pos": 0.5,
+      "rel_pos": 0.045,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -164,7 +164,7 @@
       "ret_rows": 142,
       "approx_payload_tok": 25848,
       "next_turn_api_input_delta": 33687,
-      "rel_pos": 0.014,
+      "rel_pos": 0.028,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -175,7 +175,7 @@
       "ret_rows": 95,
       "approx_payload_tok": 17308,
       "next_turn_api_input_delta": 22587,
-      "rel_pos": 0.021,
+      "rel_pos": 0.042,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -186,7 +186,7 @@
       "ret_rows": 95,
       "approx_payload_tok": 17308,
       "next_turn_api_input_delta": 22595,
-      "rel_pos": 0.021,
+      "rel_pos": 0.042,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -197,7 +197,7 @@
       "ret_rows": 139,
       "approx_payload_tok": 25275,
       "next_turn_api_input_delta": 32910,
-      "rel_pos": 0.014,
+      "rel_pos": 0.029,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -208,7 +208,7 @@
       "ret_rows": 95,
       "approx_payload_tok": 17308,
       "next_turn_api_input_delta": 22574,
-      "rel_pos": 0.021,
+      "rel_pos": 0.042,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -219,7 +219,7 @@
       "ret_rows": 66,
       "approx_payload_tok": 10057,
       "next_turn_api_input_delta": 14278,
-      "rel_pos": 0.215,
+      "rel_pos": 0.212,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -252,7 +252,7 @@
       "ret_rows": 109,
       "approx_payload_tok": 16568,
       "next_turn_api_input_delta": 23497,
-      "rel_pos": 0.5,
+      "rel_pos": 0.147,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -263,7 +263,7 @@
       "ret_rows": 720,
       "approx_payload_tok": 99992,
       "next_turn_api_input_delta": 140685,
-      "rel_pos": 0.5,
+      "rel_pos": 0.211,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -274,7 +274,7 @@
       "ret_rows": 33,
       "approx_payload_tok": 5043,
       "next_turn_api_input_delta": 7338,
-      "rel_pos": 0.062,
+      "rel_pos": 0.061,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -285,7 +285,7 @@
       "ret_rows": 33,
       "approx_payload_tok": 5043,
       "next_turn_api_input_delta": 7344,
-      "rel_pos": 0.062,
+      "rel_pos": 0.061,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -296,7 +296,7 @@
       "ret_rows": 240,
       "approx_payload_tok": 36574,
       "next_turn_api_input_delta": 51804,
-      "rel_pos": 0.5,
+      "rel_pos": 0.388,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -307,7 +307,7 @@
       "ret_rows": 210,
       "approx_payload_tok": 31622,
       "next_turn_api_input_delta": 44749,
-      "rel_pos": 0.5,
+      "rel_pos": 0.481,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     },
     {
@@ -318,7 +318,7 @@
       "ret_rows": 35,
       "approx_payload_tok": 6654,
       "next_turn_api_input_delta": 8805,
-      "rel_pos": 0.059,
+      "rel_pos": 0.114,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -329,7 +329,7 @@
       "ret_rows": 98,
       "approx_payload_tok": 15006,
       "next_turn_api_input_delta": 21396,
-      "rel_pos": 0.969,
+      "rel_pos": 0.48,
       "visibility": "PREVIEW-VISIBLE"
     },
     {
@@ -340,7 +340,7 @@
       "ret_rows": 58,
       "approx_payload_tok": 8658,
       "next_turn_api_input_delta": 12433,
-      "rel_pos": 0.5,
+      "rel_pos": 0.483,
       "visibility": "MID-SLICE(omitted_in_disk_preview)"
     }
   ],
@@ -353,8 +353,9 @@
       "ret_rows": 545,
       "approx_payload_tok": 85057,
       "next_turn_api_input_delta": 196720,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.657,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
       "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-10B.json",
@@ -364,8 +365,9 @@
       "ret_rows": 153,
       "approx_payload_tok": 23145,
       "next_turn_api_input_delta": 54681,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.536,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
       "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
@@ -375,8 +377,9 @@
       "ret_rows": 644,
       "approx_payload_tok": 99938,
       "next_turn_api_input_delta": 142480,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.045,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
       "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
@@ -386,8 +389,9 @@
       "ret_rows": 109,
       "approx_payload_tok": 16568,
       "next_turn_api_input_delta": 23497,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.147,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
       "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
@@ -397,8 +401,9 @@
       "ret_rows": 720,
       "approx_payload_tok": 99992,
       "next_turn_api_input_delta": 140685,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.211,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
       "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
@@ -408,19 +413,21 @@
       "ret_rows": 240,
       "approx_payload_tok": 36574,
       "next_turn_api_input_delta": 51804,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.388,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     },
     {
-      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r2.json",
       "first_ioc_turn": 2,
-      "n_turns": 6,
-      "lag": 4,
-      "ret_rows": 210,
-      "approx_payload_tok": 31622,
-      "next_turn_api_input_delta": 44749,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "n_turns": 4,
+      "lag": 2,
+      "ret_rows": 98,
+      "approx_payload_tok": 15006,
+      "next_turn_api_input_delta": 21396,
+      "rel_pos": 0.48,
+      "visibility": "E2(pid_preview_only;core_mid_slice)",
+      "ev_type": "E2"
     },
     {
       "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
@@ -430,8 +437,9 @@
       "ret_rows": 58,
       "approx_payload_tok": 8658,
       "next_turn_api_input_delta": 12433,
-      "rel_pos": 0.5,
-      "visibility": "MID-SLICE(omitted_in_disk_preview)"
+      "rel_pos": 0.483,
+      "visibility": "MID-SLICE(omitted_in_disk_preview)",
+      "ev_type": "E3"
     }
   ],
   "sample30_categories": {

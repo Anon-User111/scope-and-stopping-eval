@@ -347,7 +347,7 @@ def main() -> int:
 
     provider = RV3.load_provider()
     cfg = SandboxV3Config(open_params=True, require_log_stream=False, exact_stream_when_specified=True, max_calls=None, max_return_tokens=100_000)
-    out_root = BASE / f"bench_v3_{args.mode}"
+    out_root = get_traj_dir(f"bench_v3_{args.mode}")
     out_root.mkdir(parents=True, exist_ok=True)
 
     for m in [x.strip() for x in args.models.split(",") if x.strip()]:

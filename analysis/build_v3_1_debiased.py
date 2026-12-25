@@ -6,7 +6,7 @@ completely untouched so all 1,153 recorded trajectories replay with 100% exact m
 
 Generates debiased Benchmark v3.1 (tasks_v3_1/ and optional db_v3_1/optc_bench_v3_1.sqlite3):
   1. Pair-shared randomized calendar dates (seed=2027031): both tasks in each of the
-     30 matched pairs share the exact same pseudo-random date in 2025-10-02..2025-12-20,
+     30 matched pairs share the exact same pseudo-random date in 2025-10-02..2025-12-19,
      giving 0 mutual information between calendar date / ordinal parity and A/B role or label.
   2. Unified 7-key initial_alert.raw JSON schema across all 60 tasks (C1, C2, C3):
      removes the case-specific optional `parent_image` key from initial_alert.raw and
@@ -55,7 +55,7 @@ def save_jsonl(path: Path, rows: list[dict]) -> None:
 
 
 def build_pair_date_map(pub_rows: list[dict], seed: int = 2027031) -> dict[str, str]:
-    """Assign each of the 30 matched pairs a shared pseudo-random date in 2025-10-02..2025-12-20."""
+    """Assign each of the 30 matched pairs a shared pseudo-random date in 2025-10-02..2025-12-19."""
     pairs = sorted({r["pair_id"] for r in pub_rows})
     rng = random.Random(seed)
     pool = [BASE_PEER_DATE + dt.timedelta(days=d) for d in range(1, 80)]

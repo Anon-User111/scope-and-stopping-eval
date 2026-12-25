@@ -13,16 +13,16 @@ REPO_ROOT = Path(__file__).resolve().parent
 ANALYSIS = REPO_ROOT / "analysis"
 
 STEPS = [
-    ("1/10 Strict replay & failure-mode closure (Table 4, Sec 5.2)", ANALYSIS / "acl2027_strict_closure_v2.py"),
+    ("1/10 Strict replay & failure-mode closure (Table 5, Sec 5.2)", ANALYSIS / "acl2027_strict_closure_v2.py"),
     ("2/10 Search-space coverage & correlations (Table 3, Sec 4.2)", ANALYSIS / "analyze_search_space_coverage.py"),
     ("3/10 Master archive metric & statistical closure (App A)", ANALYSIS / "acl2027_complete_metric_closure.py"),
-    ("4/10 K=5 evidence-overlap deterministic replay (Sec 5.1, App B)", ANALYSIS / "analyze_k5_evidence_overlap.py"),
+    ("4/10 K=5 evidence-overlap, RemCovGain & funnel replay (Tables 4 & 18-21, Sec 5.1, App B)", ANALYSIS / "analyze_k5_evidence_overlap.py"),
     ("5/10 HO-5 2x2 ablation analysis (App A.7)", ANALYSIS / "analyze_ablation_2x2.py"),
-    ("6/10 DualSchema C3 control analysis (Table 5, Sec 6.1)", ANALYSIS / "analyze_dual_schema.py"),
+    ("6/10 DualSchema C3 control analysis (Table 6, Sec 6.1)", ANALYSIS / "analyze_dual_schema.py"),
     ("7/10 Export consolidated paper data JSON", ANALYSIS / "export_paper_data.py"),
     ("8/10 Dual-perspective alert/host rescoring (Table 3, Sec 4.1)", ANALYSIS / "export_dual_verdict_rescore.py"),
     ("9/10 Unified 1,193-run end-to-end closure, witness audit & Gate-8 check", ANALYSIS / "reproduce_full_closure.py"),
-    ("10/10 Inter-rater reliability audit (Cohen's kappa = 1.00) & Figures 1-4", None),
+    ("10/10 Inter-rater reliability audit (Cohen's kappa = 1.00) & Figures 2-5", None),
 ]
 
 
@@ -53,7 +53,7 @@ def main() -> None:
     db_file = data_dir / "db" / "optc_bench_v3.sqlite3"
     if not db_file.exists() and not (data_dir / "optc_bench_v3.sqlite3").exists():
         raise SystemExit(
-            f"Database not found under {data_dir}. Run `python download_data.py --repo-id <ANON_HF_REPO>` first."
+            f"Database not found under {data_dir}. Run `python download_data.py --repo-id Anon-User1/scope-stopping-telemetry-eval` first."
         )
 
     (REPO_ROOT / "outputs").mkdir(exist_ok=True)

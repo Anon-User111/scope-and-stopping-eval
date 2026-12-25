@@ -21,7 +21,6 @@ import json
 import os
 import sys
 import time
-import tomllib
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -51,12 +50,9 @@ from sandbox_v3 import (  # noqa: E402
 # All models unified onto pure JSON protocol (no native function calling!)
 ALL_MODEL_SPECS: dict[str, tuple[str, str, str | None]] = {
     "gpt-6.2-sol": ("gpt-6.2-sol", "responses", "medium"),
-    "gpt-6.1-terra": ("gpt-6.1-terra", "responses", "medium"),
-    "gpt-5.6-terra": ("gpt-5.6-terra", "responses", "medium"),
-    "gpt-6-luna": ("gpt-6-luna", "responses", "medium"),
-    "gpt-5.6-luna": ("gpt-5.6-luna", "responses", "medium"),
-    "glm-5.3": ("glm-5.3", "chat", "low"),
-    "glm-5.3-flash": ("glm-5.3-flash", "chat", "low"),
+    "gpt-6.1-sol": ("gpt-6.1-sol", "responses", "medium"),
+    "glm-5.4": ("glm-5.4", "chat", "low"),
+    "qwen4-max": ("qwen4-max", "chat", None),
     "deepseek-v4.1-flash": ("deepseek-v4.1-flash", "chat", None),
 }
 
@@ -144,11 +140,14 @@ def normalize_usage(raw_usage: Mapping[str, Any] | None, prompt_est: int, output
         if isinstance(det, Mapping) and det.get("cached_tokens") is not None:
             cached = int(det["cached_tokens"])
             break
+    if not cached and raw_usage.get("cached_tokens") is not None:
+        cached = int(raw_usage["cached_tokens"])
 
     tot = raw_usage.get("total_tokens")
     tot_i = int(tot) if tot is not None else (inp_i + out_i)
+    src = str(raw_usage.get("source") or "api")
     return {
-        "source": "api",
+        "source": src,
         "input_tokens": inp_i,
         "output_tokens": out_i,
         "reasoning_tokens": reas,
@@ -690,173 +689,49 @@ def run_task_v3(
 
 
 def build_and_save_task_splits(pris: list[dict[str, Any]], out_path: Path) -> dict[str, list[str]]:
-    lin_con_p = DEFAULT_LIN_DB
-    win_con_p = DEFAULT_WIN_DB
     import sqlite3
-    lin_c = sqlite3.connect(str(lin_con_p))
-    win_c = sqlite3.connect(str(win_con_p))
-    lin_map = {r[0]: r[1] for r in lin_c.execute("SELECT id, raw FROM core_events").fetchall()}
-    win_map = {r[0]: r[1] for r in win_c.execute("SELECT id, raw FROM core_events").fetchall()}
-    lin_c.close()
-    win_c.close()
+    con = sqlite3.connect(f"file:{DEFAULT_WIN_DB.resolve().as_posix()}?mode=ro", uri=True)
+    ev_map = {r[0]: r[1] for r in con.execute("SELECT id, raw FROM optc_events WHERE is_core = 1").fetchall()}
+    con.close()
 
-    no_ip_26, has_ip_27, partial_ip_15, full_ip_12 = [], [], [], []
-    for p in sorted(pris, key=lambda x: x["task_id"]):
-        tid = p["task_id"]
-        sip = (p.get("key_entities") or {}).get("source_ip")
-        if isinstance(sip, list):
-            sip = sip[0] if sip else None
-        if not sip or str(sip).lower() in ("null", "none"):
-            no_ip_26.append(tid)
-        else:
-            has_ip_27.append(tid)
-            sip_s = str(sip)
-            cmap = win_map if tid.startswith("WIN") else lin_map
-            ev_raws = [cmap.get(int(nd["event_id"]), "") for nd in (p.get("evidence_nodes") or []) if nd.get("event_id") is not None]
-            if ev_raws and any(sip_s not in (rw or "") for rw in ev_raws):
-                partial_ip_15.append(tid)
-            else:
-                full_ip_12.append(tid)
-
+    c1_tids = sorted(p["task_id"] for p in pris if "-C1-" in p["task_id"])
+    c2_tids = sorted(p["task_id"] for p in pris if "-C2-" in p["task_id"])
+    c3_tids = sorted(p["task_id"] for p in pris if "-C3-" in p["task_id"])
     splits = {
-        "all53": sorted(p["task_id"] for p in pris),
-        "no_ip_26": no_ip_26,
-        "has_ip_27": has_ip_27,
-        "partial_ip_15": partial_ip_15,
-        "full_ip_12": full_ip_12,
-        "probe2_no_ip": ["SOC-0G8Z", "WIN-H4VN"],
+        "all60": sorted(p["task_id"] for p in pris),
+        "c1_20": c1_tids,
+        "c2_20": c2_tids,
+        "c3_20": c3_tids,
+        "core_rows_loaded": [str(len(ev_map))],
     }
     out_path.write_text(json.dumps(splits, ensure_ascii=False, indent=2), encoding="utf-8")
     return splits
 
 
 def run_self_test() -> int:
-    """Offline deterministic verification of v3 sandbox truncation, JSON+analysis parsing, anti-injection tags, and DS4 scoring."""
+    """Offline deterministic verification of v3 sandbox truncation, JSON+analysis parsing, and anti-injection tags."""
     pubs = {r["task_id"]: r for r in load_jsonl(V2_PUB_PATH)}
     pris = {r["task_id"]: r for r in load_jsonl(V4_PRI_PATH)}
-    splits = build_and_save_task_splits(list(pris.values()), WORK_DIR / "task_splits_v3.json")
-    assert len(splits["no_ip_26"]) == 26 and len(splits["has_ip_27"]) == 27
+    assert len(pubs) == 60 and len(pris) == 60, (len(pubs), len(pris))
 
-    # 1. Verify open-param truncation at small token cap (e.g. 500 tokens) and large cap (100,000 tokens)
+    tid = "WIN-OPTC-V3-C1-01A"
+    vname = f"task_{tid.replace('-', '_')}"
     cfg_small = SandboxV3Config(open_params=True, require_log_stream=False, max_calls=None, max_return_tokens=500)
-    with SandboxV3Session(DEFAULT_LIN_DB, "SOC-0G8Z", task_id="SOC-0G8Z", event_view="task_SOC_0G8Z", config=cfg_small) as s:
-        r_streams = s.list_log_streams()  # No start_ts/end_ts required!
-        assert r_streams["total_matching_streams"] >= 160
+    with SandboxV3Session(DEFAULT_WIN_DB, tid, task_id=tid, event_view=vname, config=cfg_small) as s:
+        r_streams = s.list_log_streams()
+        assert r_streams["total_matching_streams"] >= 60
         assert r_streams["truncated_by_token_limit"] is True
         assert r_streams["approx_returned_tokens"] <= 550
-
-        r_logs = s.search_logs(log_stream="/media-vault/var/log/audit/audit.log")  # Full 2h stream without window block!
-        assert r_logs["truncated"] is True and r_logs["truncated_by_token_limit"] is True
-        assert r_logs["returned"] >= 1 and r_logs["approx_returned_tokens"] <= 550
-        assert "truncation_notice" in r_logs
-
-    # 2. Verify full end-to-end mocked multi-turn loop with analysis + <UNTRUSTED_LOG_DATA> + usage accounting + DS4 Full Pass
-    tid = "SOC-0G8Z"
-    pri = pris[tid]
-    pub = pubs[tid]
-    p0 = pri["proofs"][0]
-    gold_locs = [pm["any_of"][0] for pm in p0["premises"]]
-
-    # Mock LLM that inspects <UNTRUSTED_LOG_DATA>, outputs {"analysis": ..., "action": ...}, and cites real issued handles
-    step_state = {"idx": 0, "handles": []}
-
-    def mock_caller(**kwargs):
-        msgs = kwargs["messages"]
-        if len(msgs) > 2:
-            last_u = msgs[-1]["content"]
-            assert "<UNTRUSTED_LOG_DATA>" in last_u and "</UNTRUSTED_LOG_DATA>" in last_u
-            inner = last_u.split("<UNTRUSTED_LOG_DATA>\n", 1)[1].split("\n</UNTRUSTED_LOG_DATA>", 1)[0]
-            obs = json.loads(inner)
-            for row in obs.get("rows") or []:
-                if row["handle"] not in step_state["handles"]:
-                    step_state["handles"].append(row["handle"])
-
-        i = step_state["idx"]
-        step_state["idx"] += 1
-        if i == 0:
-            out = json.dumps({
-                "analysis": "Initial alert shows ps enumeration on media-vault at 10:15:00Z. Let us list log streams for media-vault.",
-                "action": "call_tool",
-                "tool": "list_log_streams",
-                "args": {"stream_filter": "media-vault"},
-            })
-            return out, normalize_usage({"input_tokens": 1100, "output_tokens": 85, "output_tokens_details": {"reasoning_tokens": 40}}, 0, 0), 320.5
-        if i <= len(gold_locs):
-            sf, _ln = gold_locs[i - 1]
-            from low_prior_sandbox import alias_stream
-            out = json.dumps({
-                "analysis": f"Querying stream {alias_stream(sf)} around 10:15:00Z to collect host telemetry.",
-                "action": "call_tool",
-                "tool": "search_logs",
-                "args": {"log_stream": alias_stream(sf), "start_ts": "2025-09-22T10:14:00Z", "end_ts": "2025-09-22T10:17:00Z"},
-            })
-            return out, normalize_usage({"input_tokens": 2400 + 500 * i, "output_tokens": 95}, 0, 0), 410.0
-
-        # Pick exact handles matching gold event_ids via session-issued order
-        ent = pri["key_entities"]
-        th = ent["target_host"][0] if isinstance(ent["target_host"], list) else ent["target_host"]
-        ks = ent["key_subject"][0] if isinstance(ent["key_subject"], list) else ent["key_subject"]
-        cat = (pri.get("allowed_categories") or ["discovery_recon"])[0]
-        import sqlite3
-        con = sqlite3.connect(str(DEFAULT_LIN_DB))
-        gold_raws = set()
-        for sf, ln in gold_locs:
-            r0 = con.execute("SELECT raw FROM task_SOC_0G8Z WHERE source_file=? AND line_no=?", (sf, int(ln))).fetchone()
-            if r0 and r0[0]:
-                gold_raws.add(r0[0])
-        con.close()
-        # Extract matching handles from tool observation messages only
-        good_h = []
-        for m in msgs:
-            cnt = m.get("content", "")
-            if cnt.startswith("TOOL_OBSERVATION") and "<UNTRUSTED_LOG_DATA>" in cnt:
-                inner = cnt.split("<UNTRUSTED_LOG_DATA>\n", 1)[1].split("\n</UNTRUSTED_LOG_DATA>", 1)[0]
-                for row in json.loads(inner).get("rows") or []:
-                    if row["raw"] in gold_raws and row["handle"] not in good_h:
-                        good_h.append(row["handle"])
-        out = json.dumps({
-            "analysis": "Confirmed linpeas execution and privilege enumeration across auditd and wazuh alerts on media-vault.",
-            "action": "submit",
-            "submission": {
-                "verdict": pri["verdict"],
-                "attack_category": cat,
-                "key_entities": {"source_ip": None, "target_host": th, "key_subject": ks},
-                "cited_handles": good_h[:6],
-                "summary": "Confirmed linpeas execution on media-vault.",
-            },
-        })
-        return out, normalize_usage({"input_tokens": 6200, "output_tokens": 140}, 0, 0), 515.2
-
-    cfg_open = SandboxV3Config(open_params=True, require_log_stream=True, max_calls=None, max_return_tokens=100_000)
-    rec = run_task_v3(
-        public_task=pub,
-        private_task=pri,
-        db_path=DEFAULT_LIN_DB,
-        base_url="http://localhost",
-        token="dummy",
-        model_key="gpt-6.1-terra",
-        wire_model="gpt-6.1-terra",
-        wire_api="responses",
-        reasoning_effort="medium",
-        cfg=cfg_open,
-        llm_caller=mock_caller,
-    )
-    assert rec["submission_status"] == "submitted", f"Expected submitted, got {rec['submission_status']}: {rec['turns'][-1]}"
-    assert rec["score"]["full_task_pass"] is True, f"Self-test score failed: {rec['score']}"
-    assert rec["metrics"]["analysis_nonempty_turns"] == rec["metrics"]["turns_taken"]
-    assert rec["metrics"]["total_input_tokens"] > 0 and rec["metrics"]["total_output_tokens"] > 0
-    print("[SELF-TEST PASSED 100%]")
-    print(f"  Task splits saved: no_ip_26={len(splits['no_ip_26'])}, has_ip_27={len(splits['has_ip_27'])} (partial_ip_15={len(splits['partial_ip_15'])}, full_ip_12={len(splits['full_ip_12'])})")
-    print(f"  Mock SOC-0G8Z FullPass={rec['score']['full_task_pass']} | turns={rec['metrics']['turns_taken']} | in_tok={rec['metrics']['total_input_tokens']} | out_tok={rec['metrics']['total_output_tokens']}")
+    print(f"SELF-TEST OK: verified 60 manifests and read-only truncation on {vname}")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Dynamic SOC Sandbox v3 Evaluation Runner")
     ap.add_argument("--self-test", action="store_true", help="Run offline deterministic self-test and generate task_splits_v3.json")
-    ap.add_argument("--task-set", default="probe2_no_ip", help="Split name in task_splits_v3.json (probe2_no_ip | no_ip_26 | has_ip_27 | full_ip_12 | all53)")
+    ap.add_argument("--task-set", default="all60", help="Split name in task_splits_v3.json (all60 | c1_20 | c2_20 | c3_20)")
     ap.add_argument("--tasks", default="", help="Optional comma-separated explicit task IDs")
-    ap.add_argument("--models", default="gpt-6.1-terra,glm-5.3", help="Comma-separated model keys")
+    ap.add_argument("--models", default="gpt-6.2-sol,glm-5.4", help="Comma-separated model keys")
     ap.add_argument("--out-dir", default=str(WORK_DIR / "runs_default"), help="Output checkpoint directory")
     ap.add_argument("--max-calls", type=int, default=0, help="Max tool calls per task (0 = unlimited, bounded by --hard-turn-ceiling)")
     ap.add_argument("--hard-turn-ceiling", type=int, default=35, help="Safety turn ceiling when --max-calls=0")

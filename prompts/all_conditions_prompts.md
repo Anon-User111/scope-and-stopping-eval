@@ -1,6 +1,6 @@
 # Verbatim Prompt Specifications Across Experimental Conditions
 
-This file documents the exact verbatim system prompts, user task question templates, and suffix modifications used across all 1,153 trajectories.
+This file documents the exact verbatim system prompts, user task question templates, and suffix modifications used across all 1,193 trajectories.
 
 ---
 

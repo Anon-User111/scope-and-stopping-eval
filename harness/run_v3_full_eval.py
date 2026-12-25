@@ -122,7 +122,7 @@ def summarize_model(suite_name: str, model_key: str, mdir: Path, tids: list[str]
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite", choices=["default", "c3_sop", "c23_sop"], default="default")
-    ap.add_argument("--models", default="gpt-6.2-sol,gpt-5.6-terra,gpt-6.1-terra,deepseek-v4.1-flash,glm-5.3")
+    ap.add_argument("--models", default="gpt-6.2-sol,gpt-6.1-sol,glm-5.4,qwen4-max,deepseek-v4.1-flash")
     ap.add_argument("--max-workers", type=int, default=5)
     ap.add_argument("--case", default="", help="Optional filter: C1, C2, or C3")
     ap.add_argument("--task-ids", default="", help="Optional comma-separated exact task IDs")
@@ -133,7 +133,7 @@ def main() -> int:
     args = ap.parse_args()
 
     pub_file = Path(args.pub_file) if args.pub_file else (PUB_PATH if args.suite == "default" else SOP_PATH)
-    out_root = Path(args.out_dir) if args.out_dir else (BASE / ("bench_v3_runs" if args.suite == "default" else f"bench_v3_{args.suite}"))
+    out_root = Path(args.out_dir) if args.out_dir else get_traj_dir("bench_v3_runs" if args.suite == "default" else f"bench_v3_{args.suite}")
     pubs_list = RV3.load_jsonl(pub_file)
     pubs = {r["task_id"]: r for r in pubs_list}
     pris = {r["task_id"]: r for r in RV3.load_jsonl(PRI_PATH)}

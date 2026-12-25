@@ -9,9 +9,9 @@ This repository provides:
 2. **Deterministic 1,193-run replay, witness groundedness & metadata-debiased benchmark suite** (`analysis/`, `audit_summaries/`): cross-platform (Windows/Linux/macOS via `PureWindowsPath`) reproduction scripts (`reproduce_all.py`, `analysis/reproduce_full_closure.py`, `analysis/analyze_k5_evidence_overlap.py`) verifying all **1,193** trajectories (1,153 archival + 40 metadata-debiased behavioral validations) directly from JSON trajectories, SQLite views, and task manifests:
    - *Live SQLite replay*: search-space coverage (`StreamCov`, `OrthoCov`, `CoreStr`, `RowCov`, `OffAnc`), full-10 symmetric 150-run `K=5` evidence-overlap, `$k=1..5$` curves & symmetric cumulative growth (`CumUniqueQTerms@k`, `CumUniqueStreams@k`, `CumUniqueRows@k`, `CumUniqueCoreRows@k`), and `StrictIOC` reachability;
    - *Raw-trajectory recomputation*: alert vs. counterfactual host rescoring, `Default-EN`/`Default-CM`/debiased parity, `SingleHostScope`/`DualSchema` `C1+C3`, full `n=10` `2x2` CIs, Gate-8 metadata probes, and dynamic vector PDF figures (`Figures 2–3` + Appendix Figs. 4–5);
-   - *Archived scorer & human-audit verification*: formal `metrics.witness_valid` aggregations (`Table 16`, incl. `SOP C3-B`) and blinded dual-coder failure labels (`irr_audit/`, $\kappa = 1.00$).
+   - *Archived scorer & human-audit verification*: formal `metrics.witness_valid` aggregations (`Table 17`, incl. `SOP C3-B`) and blinded dual-coder failure labels (`irr_audit/`, $\kappa = 1.00$).
    Plus `analysis/build_v3_1_debiased.py`, which builds the Gate-8 metadata-debiased benchmark (`tasks_v3_1/`, including the strictly agent-facing `optc_bench_v3_1_agent_public.jsonl` with all pair/role metadata stripped, and `db_v3_1/optc_bench_v3_1.sqlite3`) while keeping the archived SQLite DB verbatim for 100% replay fidelity.
-3. **Verbatim prompts & blind coding audit** (`prompts/`, `irr_audit/`): full system/user prompt specifications across all conditions (matching exact runner prompts verbatim), the 28-run bilingual blind inter-rater reliability (IRR) audit (`Cohen's kappa = 1.00`), and the 8-run blind `DualSchema` residual-miss sheet (`kappa = 1.00`).
+3. **Verbatim prompts & blind coding audit** (`prompts/`, `irr_audit/`, `audit_summaries/`): full system/user prompt specifications across all conditions (matching exact runner prompts verbatim), the 28-run bilingual blind inter-rater reliability (IRR) audit (`irr_audit/`, `Cohen's kappa = 1.00`), and the 8-run blind `DualSchema` residual-miss sheet (`audit_summaries/blind_8_dualschema_misses.csv`, `kappa = 1.00`).
 
 The frozen archival SQLite database (`453.3 MB`, `705,556` stored rows across 60 task views) required for 100% replay of the 1,153 archival trajectories, the companion metadata-debiased database & manifests (`db_v3_1/`, `tasks_v3_1/`, constructive 50.0% chance guarantee across all five Gate-8 metadata probes, plus strictly agent-facing `optc_bench_v3_1_agent_public.jsonl`), all **1,193 sanitized JSON trajectories**, and a full **1,206-file** `SHA256SUMS.txt` manifest are hosted on an anonymous Hugging Face dataset repository:
 
@@ -49,11 +49,11 @@ This generates all audit reports and JSON summaries under `outputs/` and all fou
 |---|---|---|
 | Table 3 & Sec. 4.1–4.2 (Alert vs. Host rescoring, coverage, correlations) | `analysis/export_dual_verdict_rescore.py`, `analysis/analyze_search_space_coverage.py` | `outputs/dual_verdict_rescore.json`, `outputs/v3_search_space_coverage_and_casestudy.txt` |
 | Sec. 4.2 & App. E.4 (Shortcut, volume-matched, `Default-CM`, `Default-EN`, Gate-8 & 40-run debiased validation) | `analysis/build_v3_1_debiased.py`, `harness/run_v3_debiased_validation.py`, `harness/run_v3_count_masked.py`, `harness/run_v3_exp2_english_prompt.py` | `audit_summaries/v3_1_gate8_audit.json`, `audit_summaries/debiased_validation_summary.json`, `audit_summaries/count_masked_summary.json` |
-| Fig. 2, Table 17 & Sec. 5.1 (Full-10 symmetric 150-run `K=5` evidence-overlap replay) | `analysis/analyze_k5_evidence_overlap.py` | `outputs/k5_evidence_overlap.json` (150 canonical runs + `$k=1..5$` curves), `audit_summaries/k5_per_task_curves.csv` |
-| Table 4 & Sec. 5.2 (Full symmetric `28/146` `StrictIOC` & `B1–B3b` failure audit + CIs) | `analysis/reproduce_full_closure.py`, `analysis/acl2027_strict_closure_v2.py`, `analysis/compute_irr_kappa.py` | `outputs/reproduce_full_closure.json`, `outputs/v3_acl2027_strict_closure_v2.txt` (`n=28`, $\kappa=1.00$) |
-| Table 5, Fig. 3 & Sec. 6.1–6.2 (`SingleHostScope`, `DualSchema` `C1+C3`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`) | `analysis/reproduce_full_closure.py`, `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `outputs/reproduce_full_closure.json`, `audit_summaries/dual_schema_c1_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
-| Table 6, Fig. 4 & Sec. 6.3 (Full `n=10` `2x2` Scope × Stopping probe + paired CIs & witness groundedness) | `analysis/reproduce_full_closure.py`, `analysis/analyze_ablation_2x2.py`, `harness/run_v3_step3_tier2.py` | `outputs/reproduce_full_closure.json`, `outputs/ablation_2x2_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
-| Main Figs. 2–3 & App. Figs. 4–5 (vector PDFs; Fig. 1 is TikZ in LaTeX) | `analysis/generate_figures.py` | `figures/fig1_k5_homogenization.pdf`, `fig2_cost_asymmetry.pdf`, `fig3_ablation_2x2.pdf`, `fig_app_expected_cost.pdf` |
+| Fig. 2, Tables 4 & 18–21, Sec. 5.1 (Full-10 symmetric 150-run `K=5` evidence-overlap replay, `RemCovGain@k`, conversion funnel) | `analysis/analyze_k5_evidence_overlap.py` | `outputs/k5_evidence_overlap.json` (150 canonical runs + `$k=1..5$` curves), `audit_summaries/k5_per_task_curves.csv` |
+| Table 5 & Sec. 5.2 (Full symmetric `28/146` `StrictIOC` & `B1–B3b` failure audit + CIs) | `analysis/reproduce_full_closure.py`, `analysis/acl2027_strict_closure_v2.py`, `analysis/compute_irr_kappa.py` | `outputs/reproduce_full_closure.json`, `outputs/v3_acl2027_strict_closure_v2.txt` (`n=28`, $\kappa=1.00$) |
+| Table 6, Fig. 3 & Sec. 6.1–6.2 (`SingleHostScope`, `DualSchema` `C1+C3`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`) | `analysis/reproduce_full_closure.py`, `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `outputs/reproduce_full_closure.json`, `audit_summaries/dual_schema_c1_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
+| Table 7, Fig. 4 & Sec. 6.3 (Full `n=10` `2x2` Scope × Stopping probe + paired CIs & witness groundedness) | `analysis/reproduce_full_closure.py`, `analysis/analyze_ablation_2x2.py`, `harness/run_v3_step3_tier2.py` | `outputs/reproduce_full_closure.json`, `outputs/ablation_2x2_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
+| Main Figs. 2–3 & App. Figs. 4–5 (vector PDFs; Fig. 1 is a static vector overview PDF) | `analysis/generate_figures.py` | `figures/fig1_k5_homogenization.pdf`, `fig2_cost_asymmetry.pdf`, `fig3_ablation_2x2.pdf`, `fig_app_expected_cost.pdf` |
 | Appendix A–E (1,193-run raw closure, unrounded token sums, witness groundedness, Tier A/B/C registry) | `analysis/reproduce_full_closure.py`, `analysis/acl2027_complete_metric_closure.py`, `analysis/export_paper_data.py` | `outputs/reproduce_full_closure.json`, `outputs/v3_acl2027_complete_metric_closure.txt`, `outputs/paper_data.json` |
 
 ## Running Live Model Evaluations (Optional)
@@ -69,7 +69,7 @@ export SCOPE_STOPPING_DATA_DIR="./data"
 python harness/run_v3_full_eval.py --suite default --models gpt-6.2-sol
 
 # Example: Default-CM count-masked tool-interface control (C3 10 pairs)
-python harness/run_v3_count_masked.py --models gpt-6.2-sol deepseek-v4.1-flash
+python harness/run_v3_count_masked.py --models gpt-6.2-sol,deepseek-v4.1-flash
 
 # Example: SingleHostScope vs. DualSchema controls (C3 10 pairs)
 python harness/run_v3_exp1_single_host_scope.py
@@ -100,4 +100,4 @@ See `prompts/all_conditions_prompts.md` for the exact verbatim system and user p
 
 ## License & Provenance
 
-Code in this repository is released under the MIT License (`LICENSE`). Underlying security telemetry in the companion dataset is derived from public **DARPA OpTC** logs and **SigmaHQ** detection rules with host/account aliasing, payload redaction, and RFC 5737 documentation IP addresses.
+Code in this repository is released under the MIT License (`LICENSE`). Underlying security telemetry in the companion dataset is derived from public-domain **DARPA OpTC** logs and **SigmaHQ** detection rules (DRL 1.1) with host/account aliasing, benchmark-identifier stripping, Turn-0 `parent_image` removal on Case 1 tasks, and adversary RFC 5737 documentation IP addresses.

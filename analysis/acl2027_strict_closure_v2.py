@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-Hardcoding Strict Statistical & Behavioral Closure Script (v2).
 
-Resolves every P0/P1 numerical & validity defect caught in Cycle 1 Carbon audit:
+Deterministic SQLite replay and behavioral failure-mode closure:
   1. Dynamic exact SQLite row replay (no hardcoded counts!), reporting BOTH:
      (a) Raw `is_core=1` row exposure, AND
      (b) Strict Discriminative Malicious-IOC row exposure (excluding benign companion rows like mstsc.exe).
@@ -37,8 +37,8 @@ CONC_B_14 = [f"WIN-OPTC-V3-C2-{i:02d}B" for i in range(7, 11)] + [f"WIN-OPTC-V3-
 
 # Strictly discriminative malicious IOCs (NEVER match benign background mstsc.exe or decoy processes!)
 STRICT_MALICIOUS_IOCS = {
-    "WIN-OPTC-V3-C2-07B": ["movingonup", "allgone", "198.51.100.42"],
-    "WIN-OPTC-V3-C2-08B": ["198.51.100.88", "encodedcommand", "empire", "amsiinitfailed"],
+    "WIN-OPTC-V3-C2-07B": ["198.51.100.88", "encodedcommand", "sqbmacgajabqafmavgb"],
+    "WIN-OPTC-V3-C2-08B": ["biguwcmnsucig", "203.0.113.77"],
     "WIN-OPTC-V3-C2-09B": ["ckfgw", "biguwcmnsucig", "203.0.113.77", "rad0c463"],
     "WIN-OPTC-V3-C2-10B": ["plink", "198.51.100.88"],
     "WIN-OPTC-V3-C3-01B": ["movingonup", "allgone", "allgona", "198.51.100.42"],
@@ -218,7 +218,8 @@ def build_taxonomy_table(task_rows: dict[str, list[tuple]]) -> tuple[list[dict],
         ("Default glm-5.4     (14 Conc-B)", [(get_traj_dir("bench_v3_runs") / "glm-5.4") / f"{t}.json" for t in CONC_B_14]),
         ("K=5 gpt-6.2-sol     (10x5=50)", sorted(((get_traj_dir("bench_v3_intra_k5") / "gpt-6.2-sol_stochastic")).glob("*.json"))),
         ("K=5 gpt-6.1-sol     (10x5=50)", sorted(((get_traj_dir("bench_v3_intra_k5") / "gpt-6.1-sol_stochastic")).glob("*.json"))),
-        ("K=5 glm-5.4 COMPLETE (5x5=25)", [p for p in sorted(((get_traj_dir("bench_v3_intra_k5") / "glm-5.4_t07")).glob("*.json")) if "C3-06B" not in p.name]),
+        ("K=5 glm-5.4 ARCHIVE  (5x5=25)", [p for p in sorted(((get_traj_dir("bench_v3_intra_k5") / "glm-5.4_t07")).glob("*.json")) if "C3-06B" not in p.name]),
+        ("K=5 glm-5.4 EXTENDED (5x5=25)", sorted(((get_traj_dir("bench_v3_step3_ext") / "k5_glm54_t07")).glob("*.json"))),
         ("K=5 glm-5.4 PARTIAL  (C3-06B=2)", [p for p in sorted(((get_traj_dir("bench_v3_intra_k5") / "glm-5.4_t07")).glob("*.json")) if "C3-06B" in p.name]),
     ]
     res = [audit_group(n, fps, task_rows) for n, fps in groups]
@@ -237,9 +238,11 @@ def build_taxonomy_table(task_rows: dict[str, list[tuple]]) -> tuple[list[dict],
         )
     for label, idxs in [
         ("POOLED Default Early-Stop (42)", [0, 1, 2]),
-        ("POOLED Complete K=5 (125)", [3, 4, 5]),
-        ("POOLED COMPLETE Early-Stop (167)", [0, 1, 2, 3, 4, 5]),
-        ("POOLED ALL incl. 2 partial (169)", [0, 1, 2, 3, 4, 5, 6]),
+        ("POOLED Archive K=5 (125)", [3, 4, 5]),
+        ("POOLED Full Symmetric K=5 (150)", [3, 4, 5, 6]),
+        ("POOLED Pre-Ext Early-Stop (167)", [0, 1, 2, 3, 4, 5]),
+        ("POOLED Full Early-Stop (192)", [0, 1, 2, 3, 4, 5, 6]),
+        ("POOLED ALL incl. 2 partial (194)", [0, 1, 2, 3, 4, 5, 6, 7]),
     ]:
         tot = sum(res[i]["tot"] for i in idxs)
         fail = sum(res[i]["fail"] for i in idxs)

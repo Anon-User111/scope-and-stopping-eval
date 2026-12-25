@@ -142,8 +142,8 @@ def make_fig2() -> None:
     """1-column 1:1 width (3.03 in) Recall vs. Benign C3-A Tokens/Run (log scale),
     including SingleHostScope (SHS), DualSchema, full 3-model SOP, SCN, and FixedSearch, all text >= 7.5 pt.
     """
-    fig, ax = plt.subplots(figsize=(3.03, 2.08), dpi=300)
-    plt.subplots_adjust(left=0.175, right=0.975, top=0.77, bottom=0.20)
+    fig, ax = plt.subplots(figsize=(3.35, 2.28), dpi=300)
+    plt.subplots_adjust(left=0.165, right=0.975, top=0.77, bottom=0.19)
 
     # Dynamically loaded from reproduce_full_closure.json["cost_frontier"] (zero hardcoded arrays)
     cf = CLOSURE["cost_frontier"]
@@ -152,42 +152,51 @@ def make_fig2() -> None:
     pts_gl = [(cf["glm-5.4"][c]["c3a_tok_k"], cf["glm-5.4"][c]["c3b_rec_pct"], c) for c in ("FS", "Def", "SHS", "DS", "SOP", "SCN")]
 
     mk_map = {"Def": "o", "SHS": "P", "DS": "*", "SCN": "s", "SOP": "^", "FS": "D"}
-    sz_map = {"Def": 32, "SHS": 42, "DS": 68, "SCN": 34, "SOP": 40, "FS": 34}
+    sz_map = {"Def": 22, "SHS": 15, "DS": 18, "SCN": 12, "SOP": 24, "FS": 16}
 
     # Subtle trajectory arrows from Default -> SCN (main cost shift)
-    ax.annotate("", xy=(1920, 99.0), xytext=(59, 3.0),
-                arrowprops=dict(arrowstyle="->", color=C_GPT62, lw=0.90, alpha=0.40))
+    ax.annotate("", xy=(1880, 98.5), xytext=(59, 3.0),
+                arrowprops=dict(arrowstyle="->", color=C_GPT62, lw=0.90, alpha=0.38))
     ax.annotate("", xy=(3450, 98.5), xytext=(255, 22.5),
-                arrowprops=dict(arrowstyle="->", color=C_GPT61, lw=0.90, alpha=0.40))
-    ax.annotate("", xy=(525, 78.5), xytext=(142, 32.5),
-                arrowprops=dict(arrowstyle="->", color=C_GLM54, lw=0.90, alpha=0.40))
+                arrowprops=dict(arrowstyle="->", color=C_GPT61, lw=0.90, alpha=0.38))
+    ax.annotate("", xy=(628, 82.8), xytext=(142, 29.5),
+                arrowprops=dict(arrowstyle="->", color=C_GLM54, lw=0.85, alpha=0.48,
+                                connectionstyle="arc3,rad=0.48", shrinkA=2, shrinkB=0))
 
-    for pts, col in [(pts_62, C_GPT62), (pts_61, C_GPT61), (pts_gl, C_GLM54)]:
+    # Slight vertical dodge strictly inside [76.6%, 84.0%] on the y=80% triad (483K-557K)
+    y_dodge = {
+        ("gpt-6.2-sol", "DS"): +4.0,
+        ("gpt-6.2-sol", "SHS"): -3.4,
+        ("glm-5.4", "SCN"): +2.4,
+    }
+    for m_name, pts, col in [("gpt-6.2-sol", pts_62, C_GPT62), ("gpt-6.1-sol", pts_61, C_GPT61), ("glm-5.4", pts_gl, C_GLM54)]:
         for x, y, cond in pts:
+            yp = y + y_dodge.get((m_name, cond), 0.0)
             if cond == "FS":
-                ax.scatter(x, y, facecolors="none", edgecolors=col, marker="D", s=sz_map[cond],
-                           linewidths=1.15, zorder=6)
+                ax.scatter(x, yp, facecolors="none", edgecolors=col, marker="D", s=sz_map[cond],
+                           linewidths=1.0, zorder=6)
             else:
-                ax.scatter(x, y, c=col, marker=mk_map[cond], s=sz_map[cond],
-                           zorder=5 if cond != "DS" else 7, edgecolors="white", linewidths=0.45)
+                z = 8 if cond == "DS" else (7 if cond == "SHS" else 6)
+                ax.scatter(x, yp, c=col, marker=mk_map[cond], s=sz_map[cond],
+                           zorder=z, edgecolors="white", linewidths=0.25)
 
-    halo = dict(boxstyle="round,pad=0.07", facecolor="white", edgecolor="none", alpha=0.82)
+    halo = dict(boxstyle="round,pad=0.07", facecolor="white", edgecolor="none", alpha=0.88)
     fs_lo, fs_hi = cf["gpt-6.2-sol"]["FS"]["c3a_tok_k"], cf["glm-5.4"]["FS"]["c3a_tok_k"]
     r_62_scn = cf["gpt-6.2-sol"]["SCN"]["c3a_tok_k"] / cf["gpt-6.2-sol"]["Def"]["c3a_tok_k"]
     r_61_scn = cf["gpt-6.1-sol"]["SCN"]["c3a_tok_k"] / cf["gpt-6.1-sol"]["Def"]["c3a_tok_k"]
     r_61_ds = cf["gpt-6.1-sol"]["DS"]["c3a_tok_k"] / cf["gpt-6.1-sol"]["Def"]["c3a_tok_k"]
     r_62_ds = cf["gpt-6.2-sol"]["DS"]["c3a_tok_k"] / cf["gpt-6.2-sol"]["Def"]["c3a_tok_k"]
     r_gl_shs = cf["glm-5.4"]["SHS"]["c3a_tok_k"] / cf["glm-5.4"]["Def"]["c3a_tok_k"]
-    ax.text(10.5, 97.0, f"FixedSearch\n({fs_lo:.1f}-{fs_hi:.1f}K)", color="#333", fontsize=7.2, ha="left", va="bottom", bbox=halo)
-    ax.text(cf["gpt-6.2-sol"]["SCN"]["c3a_tok_k"], 108.5, f"{r_62_scn:.1f}×", color=C_GPT62, fontsize=7.5, ha="center", va="bottom", fontweight="bold", bbox=halo)
-    ax.text(cf["gpt-6.1-sol"]["SCN"]["c3a_tok_k"], 86.0, f"{r_61_scn:.1f}×", color=C_GPT61, fontsize=7.5, ha="center", va="top", fontweight="bold", bbox=halo)
-    ax.text(1350.0, 56.5, f"{r_61_ds:.1f}×", color=C_GPT61, fontsize=7.4, ha="center", va="top", bbox=halo)
-    ax.text(440.0, 91.0, f"{r_62_ds:.1f}×", color=C_GPT62, fontsize=7.4, ha="center", va="bottom", bbox=halo)
-    ax.text(cf["glm-5.4"]["SHS"]["c3a_tok_k"], 46.0, f"{r_gl_shs:.1f}×", color=C_GLM54, fontsize=7.4, ha="center", va="top", bbox=halo)
+    ax.text(10.5, 97.5, f"FixedSearch\n({fs_lo:.1f}-{fs_hi:.1f}K)", color="#333", fontsize=7.2, ha="left", va="bottom", bbox=halo)
+    ax.text(cf["gpt-6.2-sol"]["SCN"]["c3a_tok_k"], 108.0, f"{r_62_scn:.1f}×", color=C_GPT62, fontsize=7.5, ha="center", va="bottom", fontweight="bold", bbox=halo)
+    ax.text(cf["gpt-6.1-sol"]["SCN"]["c3a_tok_k"], 86.5, f"{r_61_scn:.1f}×", color=C_GPT61, fontsize=7.5, ha="center", va="top", fontweight="bold", bbox=halo)
+    ax.text(1450.0, 56.5, f"{r_61_ds:.1f}×", color=C_GPT61, fontsize=7.4, ha="center", va="top", bbox=halo)
+    ax.text(390.0, 93.0, f"{r_62_ds:.1f}×", color=C_GPT62, fontsize=7.4, ha="center", va="bottom", bbox=halo)
+    ax.text(118.0, 66.0, f"{r_gl_shs:.1f}×", color=C_GLM54, fontsize=7.3, ha="right", va="center", bbox=halo)
 
     ax.set_xscale("log")
     ax.set_xlim(5.5, 6200)
-    ax.set_ylim(-10, 128)
+    ax.set_ylim(-8, 122)
     ax.set_xticks([10, 50, 200, 1000, 4000])
     ax.get_xaxis().set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v)}K" if v < 1000 else f"{int(v)//1000}M"))
     ax.xaxis.set_minor_formatter(mticker.NullFormatter())
@@ -211,11 +220,10 @@ def make_fig2() -> None:
         plt.Line2D([0], [0], marker="s", color="w", label="SCN", markerfacecolor="#444", markersize=4.4),
         plt.Line2D([0], [0], marker="D", color="w", label="FS", markerfacecolor="none", markeredgecolor="#444", markersize=4.4, markeredgewidth=1.1),
     ]
-    leg1 = fig.legend(handles=col_elems, loc="upper center", bbox_to_anchor=(0.56, 0.995),
-                      ncol=3, frameon=False, fontsize=7.6, handletextpad=0.18, columnspacing=0.95)
+    fig.legend(handles=col_elems, loc="upper center", bbox_to_anchor=(0.56, 0.995),
+               ncol=3, frameon=False, fontsize=7.6, handletextpad=0.18, columnspacing=0.95)
     fig.legend(handles=shp_elems, loc="upper center", bbox_to_anchor=(0.55, 0.895),
                ncol=6, frameon=False, fontsize=7.1, handletextpad=0.05, columnspacing=0.40)
-    fig.add_artist(leg1)
 
     out_pdf = FIG_DIR / "fig2_cost_asymmetry.pdf"
     out_png = FIG_DIR / "fig2_cost_asymmetry.png"
@@ -228,8 +236,8 @@ def make_fig2() -> None:
 def make_fig_app_ec() -> None:
     """Appendix D: Illustrative hypothetical expected token cost E[C] vs attack base rate pi."""
     pis = np.logspace(-3, -0.3, 200)  # 0.001 to 0.5
-    fig, ax = plt.subplots(figsize=(3.03, 2.10), dpi=300)
-    plt.subplots_adjust(left=0.20, right=0.96, top=0.87, bottom=0.21)
+    fig, ax = plt.subplots(figsize=(3.03, 2.42), dpi=300)
+    plt.subplots_adjust(left=0.20, right=0.96, top=0.69, bottom=0.18)
 
     def ec(c_att, c_ben):
         return pis * c_att + (1 - pis) * c_ben
@@ -251,12 +259,13 @@ def make_fig_app_ec() -> None:
     ax.get_yaxis().set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v)}K" if v < 1000 else f"{int(v)//1000}M"))
     ax.set_xlabel(r"Hypothetical prevalence $\pi$ (%)")
     ax.set_ylabel(r"Illustrative $E[C]$ (tok/run)")
-    ax.set_title("Expected Token Cost (gpt-6.2-sol)", fontsize=8.6, pad=5, fontweight="bold")
+    fig.suptitle("Expected Token Cost (gpt-6.2-sol)", fontsize=8.6, y=0.98, fontweight="bold")
     ax.grid(True, which="major", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="center left", bbox_to_anchor=(0.01, 0.56), ncol=2, frameon=True,
-              facecolor="white", edgecolor="#DDDDDD", fontsize=6.6, columnspacing=0.65, handlelength=1.5)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.54, 0.915), ncol=2, frameon=False,
+               fontsize=6.9, columnspacing=0.80, handlelength=2.4, handletextpad=0.35)
 
     out_pdf = FIG_DIR / "fig_app_expected_cost.pdf"
     out_png = FIG_DIR / "fig_app_expected_cost.png"
@@ -273,7 +282,7 @@ def make_fig3() -> None:
     plt.subplots_adjust(left=0.11, right=0.98, top=0.74, bottom=0.22, wspace=0.34)
 
     x = np.array([0, 1])  # S0, S1
-    xlabels = ["S0: Underspecified\nscope", "S1: Explicit host\nscope"]
+    xlabels = ["S0: Unspecified\nscope", "S1: Explicit host\nscope"]
 
     # Panel (a): Benign C3-A Mean Tokens/Run (log)
     ax = axes[0]
@@ -282,7 +291,7 @@ def make_fig3() -> None:
         y_t0 = [c["S0_T0"]["c3a_mean"] / 1000.0, c["S1_T0"]["c3a_mean"] / 1000.0]
         y_t1 = [c["S0_T1"]["c3a_mean"] / 1000.0, c["S1_T1"]["c3a_mean"] / 1000.0]
         short = "gpt-6.2" if "6.2" in m else "glm-5.4"
-        ax.plot(x, y_t0, color=col, marker=mk, ls="-", lw=1.6, ms=5.0, label=f"{short}, T0 (Unbounded)")
+        ax.plot(x, y_t0, color=col, marker=mk, ls="-", lw=1.6, ms=5.0, label=f"{short}, T0 (Free)")
         ax.plot(x, y_t1, color=col, marker=mk, ls="--", lw=1.5, ms=5.0, mfc="white", label=f"{short}, T1 (Bounded)")
     ax.set_yscale("log")
     ax.set_xticks(x); ax.set_xticklabels(xlabels, fontsize=8.0)
@@ -309,7 +318,7 @@ def make_fig3() -> None:
         ax.plot(x, y_t0, color=col, marker=mk, ls="-", lw=1.6, ms=5.0)
         ax.plot(x, y_t1, color=col, marker=mk, ls="--", lw=1.5, ms=5.0, mfc="white")
     ax.set_xticks(x); ax.set_xticklabels(xlabels, fontsize=8.0)
-    ax.set_xlim(-0.22, 1.38)
+    ax.set_xlim(-0.34, 1.38)
     ax.set_ylim(0.8, 11.2)
     ax.set_yticks([2, 4, 6, 8, 10])
     ax.set_yticklabels(["2/10", "4/10", "6/10", "8/10", "10/10"])
@@ -317,6 +326,8 @@ def make_fig3() -> None:
     ax.set_title("(b) Concurrent Attack Recall (n=10)", fontsize=8.6, fontweight="bold", pad=4)
     ax.grid(True, axis="y", alpha=0.35)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    ax.text(0.05, 1.45, "2/10 both", color=C_GPT62, fontsize=7.0, va="center", ha="left")
+    ax.text(-0.02, 5.15, "4/10 both", color=C_GLM54, fontsize=7.0, va="bottom", ha="center")
     ax.text(1.05, g62_c["S1_T0"]["rec_b"], f"{g62_c['S1_T0']['rec_b']}/10", color=C_GPT62, fontsize=7.4, va="center", fontweight="bold")
     ax.text(1.05, g62_c["S1_T1"]["rec_b"], f"{g62_c['S1_T1']['rec_b']}/10", color=C_GPT62, fontsize=7.4, va="center")
     ax.text(1.05, 6.85, "7/10 both", color=C_GLM54, fontsize=7.4, va="center")

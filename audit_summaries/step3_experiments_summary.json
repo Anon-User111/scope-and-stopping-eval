@@ -189,7 +189,7 @@
           "c3a_mean": 1102099.2,
           "c3b_sum": 4846527,
           "c3b_mean": 484652.7,
-          "c3a_calls": 12,
+          "c3a_calls": 12.1,
           "c3b_calls": 9.7,
           "missed_b": [
             "C3-01B",
@@ -207,7 +207,7 @@
           "c3a_mean": 237810.6,
           "c3b_sum": 2850907,
           "c3b_mean": 285090.7,
-          "c3a_calls": 8.4,
+          "c3a_calls": 8.5,
           "c3b_calls": 6.9,
           "missed_b": [
             "C3-01B",
@@ -376,8 +376,8 @@
     "majority_vote": 5,
     "verdict_agree": 0.7,
     "entropy_bits": 0.5079,
-    "qterm_jaccard": 0.3338,
-    "cum_growth_at5": 3.15
+    "qterm_jaccard": 0.3488,
+    "cum_growth_at5": 3.11
   },
   "exp5a_gpt61_sop": {
     "c3b_rec": 9,

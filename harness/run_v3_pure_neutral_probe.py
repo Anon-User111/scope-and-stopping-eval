@@ -39,7 +39,6 @@ DB_PATH = get_db_path()
 PUB_PATH = get_task_path("optc_bench_v3_pub.jsonl")
 PRI_PATH = get_task_path("optc_bench_v3_pri.jsonl")
 OUT_DIR = get_traj_dir("bench_v3_pure_neutral") / "gpt-6.2-sol"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 PROBE_TIDS = [
     "WIN-OPTC-V3-C3-01B",  # C:\autoupdate decoy + 3.5GB movingonup exfil
@@ -51,6 +50,7 @@ PROBE_TIDS = [
 
 
 def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     pubs = {r["task_id"]: r for r in RV3.load_jsonl(PUB_PATH)}
     pris = {r["task_id"]: r for r in RV3.load_jsonl(PRI_PATH)}
     prov = RV3.load_provider()

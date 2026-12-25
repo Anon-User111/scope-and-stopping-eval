@@ -9,7 +9,7 @@ manifests WITHOUT reading any precomputed summary JSONs.
 Covers:
   1. Full 1,193-run corpus inventory & API-native token accounting (1,191/1,193 = 99.83%).
   2. Default (300 runs): Alert vs. counterfactual Host accuracy, 8/9 ranking reversal, rho=-0.872.
-  3. Default-EN (30 runs), Default-CM count-masked interface control (40 runs, incl. 12.76x cost shift),
+  3. Default-EN (30 runs), Default-CM count-masked interface control (40 runs, incl. 12.77x cost shift),
      and metadata-debiased behavioral validation (40 runs: 0/10 vs. 8/10, 37/40 verdict parity).
   4. Symmetric full-10 K=5 repeated sampling (150 complete canonical runs; 113 = 50+37+26 misses) & 28/146 CIs.
   5. SingleHostScope (60 runs) & full 120-run DualSchema (C3 60 + C1 60): 3-state joint contingency,
@@ -95,7 +95,7 @@ def main() -> int:
     pub_rows = load_jsonl(get_task_path("optc_bench_v3_pub.jsonl", data_dir))
     pri = {r["task_id"]: r for r in pri_rows}
 
-    # 1. Full 1,153-run corpus inventory & token accounting closure
+    # 1. Full 1,193-run corpus inventory & token accounting closure
     all_jsons = sorted(traj_root.rglob("*.json"))
     multi_turn = single_turn = api_native = tok_closed = 0
     dir_counts: dict[str, int] = {}

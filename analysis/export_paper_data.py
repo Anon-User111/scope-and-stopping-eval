@@ -80,12 +80,14 @@ def main() -> None:
     for mdir, n_tasks_exp in [
         ("gpt-6.2-sol_stochastic", 10),
         ("gpt-6.1-sol_stochastic", 10),
-        ("glm-5.4_t07", 5),
+        ("glm-5.4_t07", 10),
     ]:
         by_task = defaultdict(list)
-        for fp in sorted((get_traj_dir("bench_v3_intra_k5") / mdir).glob("*.json")):
-            if mdir == "glm-5.4_t07" and "C3-06B" in fp.name:
-                continue
+        fps_all = sorted((get_traj_dir("bench_v3_intra_k5") / mdir).glob("*.json"))
+        if mdir == "glm-5.4_t07":
+            fps_all = [fp for fp in fps_all if "C3-06B" not in fp.name]
+            fps_all.extend(sorted((get_traj_dir("bench_v3_step3_ext") / "k5_glm54_t07").glob("*.json")))
+        for fp in fps_all:
             rec = json.loads(fp.read_text(encoding="utf-8"))
             by_task[rec["task_id"]].append(rec)
         assert len(by_task) == n_tasks_exp, (mdir, len(by_task))
@@ -117,7 +119,7 @@ def main() -> None:
             "calls": len(rec.get("call_log") or []),
             "turns": len(rec.get("turns") or []),
             "total_tokens": rec["metrics"]["total_tokens"],
-            "wall_s": round(rec["metrics"].get("wall_time_sec") or 0, 1),
+            "wall_s": round(rec["metrics"].get("total_elapsed_seconds") or rec.get("elapsed_seconds") or 0, 1),
             "summary": ((rec.get("submission") or {}).get("summary") or "")[:360],
             "call_seq": [
                 {

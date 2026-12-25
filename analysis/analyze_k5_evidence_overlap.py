@@ -32,7 +32,7 @@ import sqlite3
 import statistics
 import sys
 from datetime import datetime, timezone
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path, PureWindowsPath
 from typing import Any
 
@@ -739,6 +739,14 @@ def main() -> None:
         rollout_offanc_call_ratios: list[float] = []
         pair_inter_anc_shares_by_task: list[float] = []
         empty_qterm_run_ids: list[str] = []
+        remcov_by_task: dict[int, list[float]] = {k: [] for k in range(2, 6)}
+        k1_saturated_starts = 0
+        funnel_counts: dict[str, int] = {
+            "new_qterm": 0, "new_stream": 0, "new_core": 0,
+            "first_ioc_num": 0, "first_ioc_den": 0, "subseq_det_among_4a": 0,
+            "subseq_det_after_miss_num": 0, "subseq_det_after_miss_den": 0,
+            "tasks_ioc": 0, "tasks_det": 0, "tasks_all_miss_among_ioc": 0,
+        }
 
         per_task_records: list[dict[str, Any]] = []
 
@@ -785,6 +793,49 @@ def main() -> None:
             c_sexp = sum(1 for rep in reps if len(rep["strict_ioc_rows"]) > 0)
             if c_pass == 0:
                 unan_wrong += 1
+            if c_sexp > 0:
+                funnel_counts["tasks_ioc"] += 1
+                if c_pass == 0:
+                    funnel_counts["tasks_all_miss_among_ioc"] += 1
+            if c_pass > 0:
+                funnel_counts["tasks_det"] += 1
+
+            # Ceiling-normalized RemCovGain@2..5 over unsaturated starts (exact 5!=120 perms)
+            s_all = len(meta[tid]["host_streams"])
+            k1_saturated_starts += sum(1 for rep in reps if len(rep["vis_nonalert_streams"]) >= s_all)
+            unsat_vals: dict[int, list[float]] = {k_val: [] for k_val in range(2, 6)}
+            for perm in permutations(range(5)):
+                s1 = reps[perm[0]]["vis_nonalert_streams"]
+                if len(s1) >= s_all:
+                    continue
+                cur_s = set(s1)
+                denom_s = float(s_all - len(s1))
+                for k_val in range(2, 6):
+                    cur_s |= reps[perm[k_val - 1]]["vis_nonalert_streams"]
+                    unsat_vals[k_val].append((len(cur_s) - len(s1)) / denom_s)
+            for k_val in range(2, 6):
+                if unsat_vals[k_val]:
+                    remcov_by_task[k_val].append(statistics.mean(unsat_vals[k_val]))
+
+            # 50-start observational conversion funnel (Tables 4 & 21)
+            for r0 in range(5):
+                others = [r for r in range(5) if r != r0]
+                if set().union(*(reps[r]["qterms_raw"] for r in others)) - reps[r0]["qterms_raw"]:
+                    funnel_counts["new_qterm"] += 1
+                if set().union(*(reps[r]["vis_nonalert_streams"] for r in others)) - reps[r0]["vis_nonalert_streams"]:
+                    funnel_counts["new_stream"] += 1
+                if set().union(*(reps[r]["raw_core_rows"] for r in others)) - reps[r0]["raw_core_rows"]:
+                    funnel_counts["new_core"] += 1
+                if len(reps[r0]["strict_ioc_rows"]) == 0:
+                    funnel_counts["first_ioc_den"] += 1
+                    if any(len(reps[r]["strict_ioc_rows"]) > 0 for r in others):
+                        funnel_counts["first_ioc_num"] += 1
+                        if any(reps[r]["verdict_correct"] for r in others):
+                            funnel_counts["subseq_det_among_4a"] += 1
+                if not reps[r0]["verdict_correct"]:
+                    funnel_counts["subseq_det_after_miss_den"] += 1
+                    if any(reps[r]["verdict_correct"] for r in others):
+                        funnel_counts["subseq_det_after_miss_num"] += 1
             pass_1_list.append(unbiased_pass_at_k(5, c_pass, 1))
             pass_5_list.append(unbiased_pass_at_k(5, c_pass, 5))
             sexp_1_list.append(unbiased_pass_at_k(5, c_sexp, 1))
@@ -952,6 +1003,11 @@ def main() -> None:
                     }
                     for fk in cum_fams
                 },
+                "remcov_gain_pct": {
+                    f"at_{k_val}": round(100.0 * statistics.mean(remcov_by_task[k_val]), 2) for k_val in range(2, 6)
+                },
+                "k1_saturated_starts": k1_saturated_starts,
+                "conversion_funnel": funnel_counts,
             },
             "rollout_evidence_profile": {
                 "mean_nonalert_target_rows_per_run": round(statistics.mean(rollout_na_row_counts), 2),

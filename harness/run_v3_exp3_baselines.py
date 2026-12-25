@@ -179,7 +179,7 @@ def run_single_turn(
     messages = [{"role": "system", "content": sys_p}, {"role": "user", "content": user_p}]
 
     t0 = time.perf_counter()
-    text, raw_usage, _ = RV3._call_llm_stream_json(
+    text, usage, _ = RV3._call_llm_stream_json(
         base_url=prov["base_url"],
         token=prov["token"],
         model=wm,
@@ -191,8 +191,6 @@ def run_single_turn(
         timeout=180,
     )
     elapsed = round(time.perf_counter() - t0, 2)
-    prompt_est = estimate_tokens(sys_p) + estimate_tokens(user_p)
-    usage = RV3.normalize_usage(raw_usage, prompt_est, estimate_tokens(text))
 
     parsed = None
     parse_err = None
