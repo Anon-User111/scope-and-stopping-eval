@@ -1,8 +1,8 @@
-# Scope and Stopping in Tool-Using Language Models
+# Benign Alert, Compromised Host: Scope and Stopping in Tool-Using Language Models
 
-Anonymous code and reproducibility artifact for the submission *"Scope and Stopping in Tool-Using Language Models: Evidence Coverage, Verdict Concentration, and Verification Cost"*.
+Anonymous code and reproducibility artifact for the submission *"Benign Alert, Compromised Host: Scope and Stopping in Tool-Using Language Models"*.
 
-> **Complete Extended Appendix & Uncondensed Experimental Results Archive**: For the full, uncondensed experimental tables, statistical registries, replay audits, case studies, and benchmark verification tables across all **1,193** runs (Appendices A–E, Tables 8–30), see **[`docs/EXTENDED_APPENDIX_RESULTS.md`](docs/EXTENDED_APPENDIX_RESULTS.md)** and the pre-computed machine-exported JSON/CSV summaries under [`audit_summaries/`](audit_summaries/).
+> **Complete Appendix & Experimental Results Archive**: For the complete experimental tables, statistical registries, replay audits, case studies, and benchmark verification tables across all **1,193** runs (Appendices B–F, Tables 8–38), see **[`docs/EXTENDED_APPENDIX_RESULTS.md`](docs/EXTENDED_APPENDIX_RESULTS.md)** and the pre-computed machine-exported JSON/CSV summaries under [`audit_summaries/`](audit_summaries/).
 
 ## Overview
 
@@ -11,7 +11,7 @@ This repository provides:
 2. **Deterministic 1,193-run replay, witness groundedness & metadata-debiased benchmark suite** (`analysis/`, `audit_summaries/`): cross-platform (Windows/Linux/macOS via `PureWindowsPath`) reproduction scripts (`reproduce_all.py`, `analysis/reproduce_full_closure.py`, `analysis/analyze_k5_evidence_overlap.py`) verifying all **1,193** trajectories (1,153 archival + 40 metadata-debiased behavioral validations) directly from JSON trajectories, SQLite views, and task manifests:
    - *Live SQLite replay*: search-space coverage (`StreamCov`, `OrthoCov`, `CoreStr`, `RowCov`, `OffAnc`), full-10 symmetric 150-run `K=5` evidence-overlap, `$k=1..5$` curves & symmetric cumulative growth (`CumUniqueQTerms@k`, `CumUniqueStreams@k`, `CumUniqueRows@k`, `CumUniqueCoreRows@k`), and `StrictIOC` reachability;
    - *Raw-trajectory recomputation*: alert vs. counterfactual host rescoring, `Default-EN`/`Default-CM`/debiased parity, `SingleHostScope`/`DualSchema` `C1+C3`, full `n=10` `2x2` CIs, Gate-8 metadata probes, and dynamic vector PDF figures (`Figures 2–3` + Appendix Figs. 4–5);
-   - *Archived scorer & human-audit verification*: formal `metrics.witness_valid` aggregations (`Table 17`, incl. `SOP C3-B`) and blinded dual-coder failure labels (`irr_audit/`, $\kappa = 1.00$).
+   - *Archived scorer & human-audit verification*: formal `metrics.witness_valid` aggregations (`Table 35`, incl. `SOP C3-B`, and 25 failure reasons in `Table 36`) and blinded dual-coder failure labels (`irr_audit/`, $\kappa = 1.00$).
    Plus `analysis/build_v3_1_debiased.py`, which builds the Gate-8 metadata-debiased benchmark (`tasks_v3_1/`, including the strictly agent-facing `optc_bench_v3_1_agent_public.jsonl` with all pair/role metadata stripped, and `db_v3_1/optc_bench_v3_1.sqlite3`) while keeping the archived SQLite DB verbatim for 100% replay fidelity.
 3. **Verbatim prompts & blind coding audit** (`prompts/`, `irr_audit/`, `audit_summaries/`): full system/user prompt specifications across all conditions (matching exact runner prompts verbatim), the 28-run bilingual blind inter-rater reliability (IRR) audit (`irr_audit/`, `Cohen's kappa = 1.00`), and the 8-run blind `DualSchema` residual-miss sheet (`audit_summaries/blind_8_dualschema_misses.csv`, `kappa = 1.00`).
 
@@ -50,13 +50,13 @@ This generates all audit reports and JSON summaries under `outputs/` and all fou
 | Paper Component | Script / Summary Artifact | Pre-Computed / Reproduced Output |
 |---|---|---|
 | Table 3 & Sec. 4.1–4.2 (Alert vs. Host rescoring, coverage, correlations) | `analysis/export_dual_verdict_rescore.py`, `analysis/analyze_search_space_coverage.py` | `audit_summaries/dual_verdict_rescore.json`, `outputs/v3_search_space_coverage_and_casestudy.txt` |
-| Sec. 4.2 & App. E.4 (Shortcut, volume-matched, `Default-CM`, `Default-EN`, Gate-8 & 40-run debiased validation) | `analysis/build_v3_1_debiased.py`, `harness/run_v3_debiased_validation.py`, `harness/run_v3_count_masked.py`, `harness/run_v3_exp2_english_prompt.py` | `audit_summaries/v3_1_gate8_audit.json`, `audit_summaries/debiased_validation_summary.json`, `audit_summaries/count_masked_summary.json` |
-| Fig. 2, Tables 4 & 18–21, Sec. 5.1 (Full-10 symmetric 150-run `K=5` evidence-overlap replay, `RemCovGain@k`, conversion funnel) | `analysis/analyze_k5_evidence_overlap.py` | `audit_summaries/k5_evidence_overlap.json` (150 canonical runs + `$k=1..5$` curves), `audit_summaries/k5_per_task_curves.csv` |
-| Table 5 & Sec. 5.2 (Full symmetric `28/146` `StrictIOC` & `B1–B3b` failure audit + CIs) | `analysis/reproduce_full_closure.py`, `analysis/acl2027_strict_closure_v2.py`, `analysis/compute_irr_kappa.py` | `audit_summaries/reproduce_full_closure.json`, `outputs/v3_acl2027_strict_closure_v2.txt` (`n=28`, $\kappa=1.00$) |
-| Table 6, Fig. 3 & Sec. 6.1–6.2 (`SingleHostScope`, `DualSchema` `C1+C3`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`) | `analysis/reproduce_full_closure.py`, `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `audit_summaries/reproduce_full_closure.json`, `audit_summaries/dual_schema_summary.json`, `audit_summaries/dual_schema_c1_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
-| Table 7, Fig. 4 & Sec. 6.3 (Full `n=10` `2x2` Scope × Stopping probe + paired CIs & witness groundedness) | `analysis/reproduce_full_closure.py`, `analysis/analyze_ablation_2x2.py`, `harness/run_v3_step3_tier2.py` | `audit_summaries/reproduce_full_closure.json`, `audit_summaries/ablation_2x2_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
+| Sec. 4.2 & App. B.4–B.5 (Metadata probes Table 11, revised metadata & `Default-CM` Table 12, volume subsets Table 13, weight sensitivity Table 15) | `analysis/build_v3_1_debiased.py`, `harness/run_v3_debiased_validation.py`, `harness/run_v3_count_masked.py`, `harness/run_v3_exp2_english_prompt.py` | `audit_summaries/v3_1_gate8_audit.json`, `audit_summaries/debiased_validation_summary.json`, `audit_summaries/count_masked_summary.json` |
+| Fig. 2, Table 4 & Tables 21–25, Sec. 5.1, App. D.4–D.5 (Full-10 symmetric 150-run `K=5` evidence-overlap replay, `G_k` / `RemCovGain@k`, conversion funnel, 7 shared tasks) | `analysis/analyze_k5_evidence_overlap.py` | `audit_summaries/k5_evidence_overlap.json` (150 canonical runs + `$k=1..5$` curves), `audit_summaries/k5_per_task_curves.csv` |
+| Table 5, Table 26 & Sec. 5.2, App. D.1–D.3 (Full symmetric `28/146` `StrictIOC` & `B1–B3b` failure audit + CIs) | `analysis/reproduce_full_closure.py`, `analysis/acl2027_strict_closure_v2.py`, `analysis/compute_irr_kappa.py` | `audit_summaries/reproduce_full_closure.json`, `outputs/v3_acl2027_strict_closure_v2.txt` (`n=28`, $\kappa=1.00$) |
+| Table 6, Fig. 3, Tables 27–29 & 32–36, Sec. 6.1–6.2, App. E.1 & E.3–E.4 (`SingleHostScope`, `DualSchema` `C1+C3`, `SCN`, `SOP`, `AlertOnly`, `FixedSearch`, `witness_valid`) | `analysis/reproduce_full_closure.py`, `analysis/analyze_dual_schema.py`, `harness/run_v3_exp1_single_host_scope.py`, `harness/run_v3_exp3_baselines.py` | `audit_summaries/reproduce_full_closure.json`, `audit_summaries/dual_schema_summary.json`, `audit_summaries/dual_schema_c1_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
+| Table 7, Fig. 4, Tables 30–31, Sec. 6.3, App. E.2 (Full `n=10` `2x2` Scope × Stopping probe + paired CIs & witness groundedness) | `analysis/reproduce_full_closure.py`, `analysis/analyze_ablation_2x2.py`, `harness/run_v3_step3_tier2.py` | `audit_summaries/reproduce_full_closure.json`, `audit_summaries/ablation_2x2_summary.json`, `audit_summaries/witness_and_ci_audit.json` |
 | Main Figs. 2–3 & App. Figs. 4–5 (vector PDFs; Fig. 1 is a static vector overview PDF) | `analysis/generate_figures.py` | `figures/fig1_k5_homogenization.pdf`, `fig2_cost_asymmetry.pdf`, `fig3_ablation_2x2.pdf`, `fig_app_expected_cost.pdf` |
-| Complete Extended Appendix A–E (Tables 8–30, 1,193-run raw closure, unrounded token sums, witness groundedness, Tier A/B/C registry) | `docs/EXTENDED_APPENDIX_RESULTS.md`, `analysis/reproduce_full_closure.py`, `analysis/acl2027_complete_metric_closure.py`, `analysis/export_paper_data.py` | `docs/EXTENDED_APPENDIX_RESULTS.md`, `audit_summaries/reproduce_full_closure.json`, `audit_summaries/paper_data.json` |
+| Complete Appendices B–F (Tables 8–38, 1,193-run closure, unrounded token sums, statistical tests Tables 19–20, case studies Tables 37–38) | `docs/EXTENDED_APPENDIX_RESULTS.md`, `analysis/reproduce_full_closure.py`, `analysis/acl2027_complete_metric_closure.py`, `analysis/export_paper_data.py` | `docs/EXTENDED_APPENDIX_RESULTS.md`, `audit_summaries/reproduce_full_closure.json`, `audit_summaries/paper_data.json` |
 
 ## Running Live Model Evaluations (Optional)
 
@@ -93,7 +93,7 @@ See `prompts/all_conditions_prompts.md` for the exact verbatim system and user p
 ├── paths.py                   # Data-directory resolver (env var or ./data)
 ├── download_data.py           # Hugging Face dataset downloader
 ├── reproduce_all.py           # One-command reproduction pipeline
-├── docs/                      # Complete extended appendix tables archive (Appendices A–E, Tables 8–30)
+├── docs/                      # Complete appendix tables archive (Appendices B–F, Tables 8–38)
 ├── harness/                   # Read-only sandbox & all evaluation drivers
 ├── analysis/                  # Replay, statistics, closure, and figure scripts
 ├── audit_summaries/           # Pre-computed & sanitized machine-exported JSON/CSV audit summaries
