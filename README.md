@@ -104,3 +104,9 @@ See `prompts/all_conditions_prompts.md` for the exact verbatim system and user p
 ## License & Provenance
 
 Code in this repository is released under the MIT License (`LICENSE`). Underlying security telemetry in the companion dataset is derived from public-domain **DARPA OpTC** logs and **SigmaHQ** detection rules (DRL 1.1) with host/account aliasing, benchmark-identifier stripping, Turn-0 `parent_image` removal on Case 1 tasks, and adversary RFC 5737 documentation IP addresses.
+
+### Telemetry Sanitization & External-IP Note
+
+- **Distribution and baseline scope**: Every attack task (`30/30`) retains its DARPA OpTC red-team external C2 flow with adversary endpoints mapped to RFC 5737 documentation addresses (`198.51.100.42`, `198.51.100.88`, `203.0.113.77`), whereas `0/30` benign host windows contain RFC 5737 addresses (`25/30` benign OpTC windows have only internal `10.*` flows; `5/30` have non-RFC-5737 external flows). Simple external-flow or RFC 5737 prefix classifiers should not be treated as valid benchmark baselines.
+- **Empirical refutation of LLM shortcutting**: Evaluated models do not exploit RFC 5737 addresses as a verdict shortcut—`gpt-6.2-sol` detects `0/14` concurrent attacks under `Default` and `0/50` under `K=5`, and across the 1,193 archived runs **26** attack trajectories observe an RFC 5737 C2 IP yet still submit `false_positive_benign` (including **8 runs across 3 models** that cite the exact IP verbatim inside `submission.summary`, e.g., `bench_v3_runs/glm-5.4/WIN-OPTC-V3-C3-01B.json`, `bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json`, and `bench_v3_count_masked/gpt-6.2-sol/WIN-OPTC-V3-C3-07B.json`).
+- **Frozen replay databases**: Both `db/optc_bench_v3.sqlite3` (1,153 runs) and `db_v3_1/optc_bench_v3_1.sqlite3` (40 runs; `9/40` reference RFC 5737 addresses) remain byte-frozen to guarantee 100% deterministic replay.
