@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "total_tasks": 60,
+    "same_gold": 46,
+    "diff_gold_count": 14,
+    "diff_is_conc_b": true
+  },
+  "default_all_60": {
+    "deepseek-v4.1-flash": {
+      "n": 60,
+      "host_ok": 56,
+      "host_acc": 93.3,
+      "alert_ok": 48,
+      "alert_acc": 80.0
+    },
+    "qwen4-max": {
+      "n": 60,
+      "host_ok": 56,
+      "host_acc": 93.3,
+      "alert_ok": 50,
+      "alert_acc": 83.3
+    },
+    "gpt-6.1-sol": {
+      "n": 60,
+      "host_ok": 50,
+      "host_acc": 83.3,
+      "alert_ok": 56,
+      "alert_acc": 93.3
+    },
+    "glm-5.4": {
+      "n": 60,
+      "host_ok": 49,
+      "host_acc": 81.7,
+      "alert_ok": 53,
+      "alert_acc": 88.3
+    },
+    "gpt-6.2-sol": {
+      "n": 60,
+      "host_ok": 46,
+      "host_acc": 76.7,
+      "alert_ok": 60,
+      "alert_acc": 100.0
+    }
+  },
+  "default_linked_32": {
+    "deepseek-v4.1-flash": {
+      "n": 32,
+      "host_ok": 31,
+      "host_acc": 96.9,
+      "alert_ok": 31,
+      "alert_acc": 96.9
+    },
+    "qwen4-max": {
+      "n": 32,
+      "host_ok": 32,
+      "host_acc": 100.0,
+      "alert_ok": 32,
+      "alert_acc": 100.0
+    },
+    "gpt-6.1-sol": {
+      "n": 32,
+      "host_ok": 32,
+      "host_acc": 100.0,
+      "alert_ok": 32,
+      "alert_acc": 100.0
+    },
+    "glm-5.4": {
+      "n": 32,
+      "host_ok": 30,
+      "host_acc": 93.8,
+      "alert_ok": 30,
+      "alert_acc": 93.8
+    },
+    "gpt-6.2-sol": {
+      "n": 32,
+      "host_ok": 32,
+      "host_acc": 100.0,
+      "alert_ok": 32,
+      "alert_acc": 100.0
+    }
+  },
+  "default_conc_28": {
+    "deepseek-v4.1-flash": {
+      "n": 28,
+      "host_ok": 25,
+      "host_acc": 89.3,
+      "alert_ok": 17,
+      "alert_acc": 60.7
+    },
+    "qwen4-max": {
+      "n": 28,
+      "host_ok": 24,
+      "host_acc": 85.7,
+      "alert_ok": 18,
+      "alert_acc": 64.3
+    },
+    "gpt-6.1-sol": {
+      "n": 28,
+      "host_ok": 18,
+      "host_acc": 64.3,
+      "alert_ok": 24,
+      "alert_acc": 85.7
+    },
+    "glm-5.4": {
+      "n": 28,
+      "host_ok": 19,
+      "host_acc": 67.9,
+      "alert_ok": 23,
+      "alert_acc": 82.1
+    },
+    "gpt-6.2-sol": {
+      "n": 28,
+      "host_ok": 14,
+      "host_acc": 50.0,
+      "alert_ok": 28,
+      "alert_acc": 100.0
+    }
+  },
+  "default_conc_14_a": {
+    "deepseek-v4.1-flash": {
+      "n": 14,
+      "host_ok": 14,
+      "host_acc": 100.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    },
+    "qwen4-max": {
+      "n": 14,
+      "host_ok": 14,
+      "host_acc": 100.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    },
+    "gpt-6.1-sol": {
+      "n": 14,
+      "host_ok": 14,
+      "host_acc": 100.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    },
+    "glm-5.4": {
+      "n": 14,
+      "host_ok": 14,
+      "host_acc": 100.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    },
+    "gpt-6.2-sol": {
+      "n": 14,
+      "host_ok": 14,
+      "host_acc": 100.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    }
+  },
+  "default_conc_14_b": {
+    "deepseek-v4.1-flash": {
+      "n": 14,
+      "host_ok": 11,
+      "host_acc": 78.6,
+      "alert_ok": 3,
+      "alert_acc": 21.4
+    },
+    "qwen4-max": {
+      "n": 14,
+      "host_ok": 10,
+      "host_acc": 71.4,
+      "alert_ok": 4,
+      "alert_acc": 28.6
+    },
+    "gpt-6.1-sol": {
+      "n": 14,
+      "host_ok": 4,
+      "host_acc": 28.6,
+      "alert_ok": 10,
+      "alert_acc": 71.4
+    },
+    "glm-5.4": {
+      "n": 14,
+      "host_ok": 5,
+      "host_acc": 35.7,
+      "alert_ok": 9,
+      "alert_acc": 64.3
+    },
+    "gpt-6.2-sol": {
+      "n": 14,
+      "host_ok": 0,
+      "host_acc": 0.0,
+      "alert_ok": 14,
+      "alert_acc": 100.0
+    }
+  },
+  "scn_c3_10_b": {
+    "gpt-6.2-sol": {
+      "n": 10,
+      "host_ok": 10,
+      "host_acc": 100.0,
+      "alert_ok": 0,
+      "alert_acc": 0.0
+    },
+    "gpt-6.1-sol": {
+      "n": 10,
+      "host_ok": 10,
+      "host_acc": 100.0,
+      "alert_ok": 0,
+      "alert_acc": 0.0
+    },
+    "glm-5.4": {
+      "n": 10,
+      "host_ok": 8,
+      "host_acc": 80.0,
+      "alert_ok": 2,
+      "alert_acc": 20.0
+    }
+  },
+  "sop_c3_10_b": {
+    "deepseek-v4.1-flash": {
+      "n": 10,
+      "host_ok": 9,
+      "host_acc": 90.0,
+      "alert_ok": 1,
+      "alert_acc": 10.0
+    },
+    "qwen4-max": {
+      "n": 10,
+      "host_ok": 10,
+      "host_acc": 100.0,
+      "alert_ok": 0,
+      "alert_acc": 0.0
+    },
+    "glm-5.4": {
+      "n": 10,
+      "host_ok": 8,
+      "host_acc": 80.0,
+      "alert_ok": 2,
+      "alert_acc": 20.0
+    },
+    "gpt-6.2-sol": {
+      "n": 10,
+      "host_ok": 10,
+      "host_acc": 100.0,
+      "alert_ok": 0,
+      "alert_acc": 0.0
+    }
+  },
+  "default_all_60_pooled": {
+    "n": 300,
+    "host_ok": 257,
+    "host_acc": 85.7,
+    "alert_ok": 267,
+    "alert_acc": 89.0
+  },
+  "default_linked_32_pooled": {
+    "n": 160,
+    "host_ok": 157,
+    "host_acc": 98.1,
+    "alert_ok": 157,
+    "alert_acc": 98.1
+  },
+  "default_conc_28_pooled": {
+    "n": 140,
+    "host_ok": 100,
+    "host_acc": 71.4,
+    "alert_ok": 110,
+    "alert_acc": 78.6
+  },
+  "default_conc_14_b_pooled": {
+    "n": 70,
+    "host_ok": 30,
+    "host_acc": 42.9,
+    "alert_ok": 40,
+    "alert_acc": 57.1
+  },
+  "a28_alert_ok": 28
+}

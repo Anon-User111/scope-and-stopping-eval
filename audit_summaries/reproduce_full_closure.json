@@ -1,0 +1,824 @@
+{
+  "corpus": {
+    "total_runs": 1193,
+    "multi_turn": 1113,
+    "single_turn": 80,
+    "api_native": 1191,
+    "tok_closed": 1193,
+    "dirs": {
+      "bench_v3_1_validation": 40,
+      "bench_v3_ablation_2x2": 80,
+      "bench_v3_budget_control": 5,
+      "bench_v3_c3_sop": 80,
+      "bench_v3_cgs": 10,
+      "bench_v3_count_masked": 40,
+      "bench_v3_dual_schema": 60,
+      "bench_v3_dual_schema_c1": 60,
+      "bench_v3_exp2_en": 30,
+      "bench_v3_exp3_baselines": 80,
+      "bench_v3_intra_k5": 127,
+      "bench_v3_pure_neutral": 10,
+      "bench_v3_runs": 300,
+      "bench_v3_sc_cgs_heldout": 10,
+      "bench_v3_scn": 76,
+      "bench_v3_single_host_scope": 60,
+      "bench_v3_step3_ext": 125
+    }
+  },
+  "sqlite_archived": {
+    "optc_events": 685344,
+    "peer_events": 20212,
+    "total_stored": 705556
+  },
+  "default_300": {
+    "alert": {
+      "deepseek-v4.1-flash": 48,
+      "qwen4-max": 50,
+      "glm-5.4": 53,
+      "gpt-6.1-sol": 56,
+      "gpt-6.2-sol": 60
+    },
+    "host": {
+      "deepseek-v4.1-flash": 56,
+      "qwen4-max": 56,
+      "glm-5.4": 49,
+      "gpt-6.1-sol": 50,
+      "gpt-6.2-sol": 46
+    },
+    "spearman_rho": -0.8721
+  },
+  "default_cm_40": {
+    "exact_verdict_parity": "39/40",
+    "cells": {
+      "gpt-6.2-sol_C3-A": {
+        "cm_ok": 10,
+        "def_ok": 10,
+        "cm_mean_tok": 306880.9,
+        "def_mean_tok": 53641.7,
+        "ratio": 5.72
+      },
+      "gpt-6.2-sol_C3-B": {
+        "cm_ok": 0,
+        "def_ok": 0,
+        "cm_mean_tok": 671584.0,
+        "def_mean_tok": 52609.4,
+        "ratio": 12.77
+      },
+      "deepseek-v4.1-flash_C3-A": {
+        "cm_ok": 10,
+        "def_ok": 10,
+        "cm_mean_tok": 1484094.5,
+        "def_mean_tok": 1242096.4,
+        "ratio": 1.19
+      },
+      "deepseek-v4.1-flash_C3-B": {
+        "cm_ok": 7,
+        "def_ok": 8,
+        "cm_mean_tok": 1971226.1,
+        "def_mean_tok": 1367577.5,
+        "ratio": 1.44
+      }
+    }
+  },
+  "debiased_validation_40": {
+    "exact_verdict_parity": "37/40",
+    "cells": {
+      "gpt-6.2-sol_C3-A": {
+        "debiased_ok": 10,
+        "debiased_wv": 10,
+        "archived_ok": 10,
+        "debiased_mean_tok": 59103.4,
+        "archived_mean_tok": 53641.7,
+        "ratio": 1.1
+      },
+      "gpt-6.2-sol_C3-B": {
+        "debiased_ok": 0,
+        "debiased_wv": 0,
+        "archived_ok": 0,
+        "debiased_mean_tok": 49249.6,
+        "archived_mean_tok": 52609.4,
+        "ratio": 0.94
+      },
+      "deepseek-v4.1-flash_C3-A": {
+        "debiased_ok": 9,
+        "debiased_wv": 8,
+        "archived_ok": 10,
+        "debiased_mean_tok": 931677.5,
+        "archived_mean_tok": 1242096.4,
+        "ratio": 0.75
+      },
+      "deepseek-v4.1-flash_C3-B": {
+        "debiased_ok": 8,
+        "debiased_wv": 8,
+        "archived_ok": 8,
+        "debiased_mean_tok": 1397227.4,
+        "archived_mean_tok": 1367577.5,
+        "ratio": 1.02
+      }
+    }
+  },
+  "k5_150": {
+    "gpt-6.2-sol": {
+      "hits": 0,
+      "misses": 50,
+      "pass5": 0,
+      "maj5": 0,
+      "verdict_agree_pct": 100.0
+    },
+    "gpt-6.1-sol": {
+      "hits": 13,
+      "misses": 37,
+      "pass5": 3,
+      "maj5": 3,
+      "verdict_agree_pct": 92.0
+    },
+    "glm-5.4": {
+      "hits": 24,
+      "misses": 26,
+      "pass5": 8,
+      "maj5": 5,
+      "verdict_agree_pct": 70.0
+    }
+  },
+  "k5_canonical_150_manifest": [
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-01B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-01B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-01B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-01B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-03B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-03B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-03B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-04B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-04B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-04B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-04B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-04B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-05B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-05B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-05B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-05B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-05B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-06B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-06B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-06B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-06B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-06B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-07B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-07B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-07B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-07B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-07B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-08B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-08B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-08B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-08B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-09B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-09B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-09B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-09B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-09B_r5.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r1.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r2.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r3.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
+    "bench_v3_intra_k5/gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-04B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-04B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-04B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-04B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-04B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-06B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-06B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-06B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-06B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-06B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-07B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-07B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-07B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-07B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-07B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-09B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-09B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-09B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-09B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-09B_r5.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r1.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r2.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r3.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
+    "bench_v3_intra_k5/gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-01B_r1.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-01B_r2.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-01B_r3.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-01B_r4.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-01B_r5.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-02B_r1.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-02B_r2.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-02B_r3.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-02B_r4.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-02B_r5.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-03B_r1.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-03B_r2.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-03B_r3.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-03B_r4.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-03B_r5.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-04B_r1.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-04B_r2.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-04B_r3.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-04B_r4.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-04B_r5.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-05B_r1.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-05B_r2.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-05B_r3.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-05B_r4.json",
+    "bench_v3_intra_k5/glm-5.4_t07/WIN-OPTC-V3-C3-05B_r5.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-06B_r1.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-06B_r2.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-06B_r3.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-06B_r4.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-06B_r5.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-07B_r1.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-07B_r2.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-07B_r3.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-07B_r4.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-07B_r5.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-08B_r1.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-08B_r2.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-08B_r3.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-08B_r4.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-08B_r5.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-09B_r1.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-09B_r2.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-09B_r3.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-09B_r4.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-09B_r5.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-10B_r1.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-10B_r2.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-10B_r3.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-10B_r4.json",
+    "bench_v3_step3_ext/k5_glm54_t07/WIN-OPTC-V3-C3-10B_r5.json"
+  ],
+  "early_stop_146_ci": {
+    "b1b2": {
+      "count": 13,
+      "pct": 8.9,
+      "ci95": [
+        3.4,
+        14.9
+      ]
+    },
+    "unconv": {
+      "count": 16,
+      "pct": 11.0,
+      "ci95": [
+        4.6,
+        17.6
+      ]
+    },
+    "b3b": {
+      "count": 12,
+      "pct": 8.2,
+      "ci95": [
+        2.4,
+        16.9
+      ]
+    },
+    "ioc": {
+      "count": 28,
+      "pct": 19.2,
+      "ci95": [
+        7.9,
+        31.4
+      ]
+    }
+  },
+  "equal_task_macro_ioc_pct": 15.13,
+  "dual_schema_120": {
+    "joint_11_10_01_00": [
+      109,
+      9,
+      1,
+      1
+    ],
+    "joint_ok_and_witness_valid": 84,
+    "shs_to_dual_c3b_11_01_10_00": [
+      18,
+      4,
+      3,
+      5
+    ]
+  },
+  "shs_task_paired_tests": {
+    "shs_minus_default": {
+      "pos": 9,
+      "neg": 0,
+      "tie": 1,
+      "p_two_sided": 0.003906
+    },
+    "dual_minus_shs": {
+      "pos": 3,
+      "neg": 3,
+      "tie": 4,
+      "p_two_sided": 1.0
+    }
+  },
+  "cost_frontier": {
+    "gpt-6.2-sol": {
+      "Def": {
+        "c3a_tok_k": 53.64,
+        "c3b_tok_k": 52.61,
+        "c3b_rec_pct": 0.0
+      },
+      "SHS": {
+        "c3a_tok_k": 524.34,
+        "c3b_tok_k": 557.51,
+        "c3b_rec_pct": 80.0
+      },
+      "DS": {
+        "c3a_tok_k": 482.89,
+        "c3b_tok_k": 535.62,
+        "c3b_rec_pct": 80.0
+      },
+      "SOP": {
+        "c3a_tok_k": 719.75,
+        "c3b_tok_k": 358.64,
+        "c3b_rec_pct": 100.0
+      },
+      "SCN": {
+        "c3a_tok_k": 2061.83,
+        "c3b_tok_k": 219.73,
+        "c3b_rec_pct": 100.0
+      },
+      "FS": {
+        "c3a_tok_k": 8.42,
+        "c3b_tok_k": 13.0,
+        "c3b_rec_pct": 80.0
+      },
+      "SC_CGS_HO5": {
+        "c3a_tok_k": 205.7,
+        "c3b_tok_k": 170.3,
+        "c3b_rec_pct": 80.0
+      }
+    },
+    "gpt-6.1-sol": {
+      "Def": {
+        "c3a_tok_k": 238.68,
+        "c3b_tok_k": 600.28,
+        "c3b_rec_pct": 20.0
+      },
+      "SHS": {
+        "c3a_tok_k": 716.2,
+        "c3b_tok_k": 678.52,
+        "c3b_rec_pct": 70.0
+      },
+      "DS": {
+        "c3a_tok_k": 1413.5,
+        "c3b_tok_k": 625.69,
+        "c3b_rec_pct": 70.0
+      },
+      "SOP": {
+        "c3a_tok_k": 2034.16,
+        "c3b_tok_k": 1389.97,
+        "c3b_rec_pct": 90.0
+      },
+      "SCN": {
+        "c3a_tok_k": 3612.6,
+        "c3b_tok_k": 2099.54,
+        "c3b_rec_pct": 100.0
+      }
+    },
+    "glm-5.4": {
+      "Def": {
+        "c3a_tok_k": 130.65,
+        "c3b_tok_k": 148.44,
+        "c3b_rec_pct": 30.0
+      },
+      "SHS": {
+        "c3a_tok_k": 173.59,
+        "c3b_tok_k": 166.0,
+        "c3b_rec_pct": 60.0
+      },
+      "DS": {
+        "c3a_tok_k": 386.31,
+        "c3b_tok_k": 244.25,
+        "c3b_rec_pct": 70.0
+      },
+      "SOP": {
+        "c3a_tok_k": 361.88,
+        "c3b_tok_k": 465.72,
+        "c3b_rec_pct": 80.0
+      },
+      "SCN": {
+        "c3a_tok_k": 557.36,
+        "c3b_tok_k": 446.04,
+        "c3b_rec_pct": 80.0
+      },
+      "FS": {
+        "c3a_tok_k": 8.48,
+        "c3b_tok_k": 13.11,
+        "c3b_rec_pct": 90.0
+      }
+    }
+  },
+  "witness_matrix": {
+    "Default_C1A": {
+      "host_ok": 30,
+      "host_and_witness": 28,
+      "n": 30
+    },
+    "DualSchema_C1A": {
+      "host_ok": 30,
+      "host_and_witness": 21,
+      "n": 30
+    },
+    "Default_C3B": {
+      "host_ok": 5,
+      "host_and_witness": 4,
+      "n": 30
+    },
+    "SingleHostScope_C3B": {
+      "host_ok": 21,
+      "host_and_witness": 17,
+      "n": 30
+    },
+    "DualSchema_C3B": {
+      "host_ok": 22,
+      "host_and_witness": 16,
+      "n": 30
+    },
+    "SCN_C3B": {
+      "host_ok": 28,
+      "host_and_witness": 25,
+      "n": 30
+    },
+    "SOP_C3B": {
+      "host_ok": 27,
+      "host_and_witness": 23,
+      "n": 30
+    }
+  },
+  "exploratory_paired_witness_tests": {
+    "c1a_default_to_dual": {
+      "cells_30_both_lost_gained_neither": [
+        19,
+        9,
+        2,
+        0
+      ],
+      "task_clustered_10_neg_pos_tie": [
+        5,
+        0,
+        5
+      ],
+      "task_clustered_sign_p": 0.0625
+    },
+    "ablation_s1_t0_to_t1": {
+      "gpt-6.2-sol": {
+        "both_lost_gained_neither": [
+          5,
+          3,
+          1,
+          1
+        ],
+        "two_sided_sign_p": 0.625
+      },
+      "glm-5.4": {
+        "both_lost_gained_neither": [
+          4,
+          3,
+          1,
+          2
+        ],
+        "two_sided_sign_p": 0.625
+      }
+    }
+  },
+  "ablation_160": {
+    "gpt-6.2-sol": {
+      "cells": {
+        "S0_T0": {
+          "c3a_mean": 264088.4,
+          "rec_b": 2,
+          "rec_b_wv": 0
+        },
+        "S0_T1": {
+          "c3a_mean": 63026.9,
+          "rec_b": 2,
+          "rec_b_wv": 1
+        },
+        "S1_T0": {
+          "c3a_mean": 2179446.6,
+          "rec_b": 10,
+          "rec_b_wv": 8
+        },
+        "S1_T1": {
+          "c3a_mean": 542367.8,
+          "rec_b": 8,
+          "rec_b_wv": 6
+        }
+      },
+      "S1_T0_recall_and_wv": [
+        10,
+        8
+      ],
+      "S1_T1_recall_and_wv": [
+        8,
+        6
+      ],
+      "S1_benign_cut_pct": 75.1,
+      "S1_benign_cut_ci95": [
+        64.7,
+        83.4
+      ],
+      "S1_benign_sign_p": 0.001953
+    },
+    "glm-5.4": {
+      "cells": {
+        "S0_T0": {
+          "c3a_mean": 253669.9,
+          "rec_b": 4,
+          "rec_b_wv": 3
+        },
+        "S0_T1": {
+          "c3a_mean": 56583.9,
+          "rec_b": 4,
+          "rec_b_wv": 0
+        },
+        "S1_T0": {
+          "c3a_mean": 1102099.2,
+          "rec_b": 7,
+          "rec_b_wv": 7
+        },
+        "S1_T1": {
+          "c3a_mean": 237810.6,
+          "rec_b": 7,
+          "rec_b_wv": 5
+        }
+      },
+      "S1_T0_recall_and_wv": [
+        7,
+        7
+      ],
+      "S1_T1_recall_and_wv": [
+        7,
+        5
+      ],
+      "S1_benign_cut_pct": 78.4,
+      "S1_benign_cut_ci95": [
+        68.6,
+        87.2
+      ],
+      "S1_benign_sign_p": 0.001953
+    }
+  },
+  "gate8": {
+    "archived": {
+      "date_parity_plus_parent_image": {
+        "All-60": {
+          "correct": 60,
+          "n": 60,
+          "acc_pct": 100.0
+        },
+        "Conc-28": {
+          "correct": 28,
+          "n": 28,
+          "acc_pct": 100.0
+        },
+        "C3-20": {
+          "correct": 20,
+          "n": 20,
+          "acc_pct": 100.0
+        }
+      },
+      "date_parity_only": {
+        "All-60": {
+          "correct": 40,
+          "n": 60,
+          "acc_pct": 66.7
+        },
+        "Conc-28": {
+          "correct": 28,
+          "n": 28,
+          "acc_pct": 100.0
+        },
+        "C3-20": {
+          "correct": 20,
+          "n": 20,
+          "acc_pct": 100.0
+        }
+      },
+      "raw_schema_keyset": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "weekday_plus_keycount": {
+        "All-60": {
+          "correct": 9,
+          "n": 60,
+          "acc_pct": 15.0
+        },
+        "Conc-28": {
+          "correct": 0,
+          "n": 28,
+          "acc_pct": 0.0
+        },
+        "C3-20": {
+          "correct": 6,
+          "n": 20,
+          "acc_pct": 30.0
+        }
+      },
+      "exact_date_string": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "structural_checks": {
+        "distinct_raw_keysets": [
+          [
+            "command_line",
+            "host",
+            "image",
+            "level",
+            "parent_image",
+            "rule_title",
+            "timestamp",
+            "user"
+          ],
+          [
+            "command_line",
+            "host",
+            "image",
+            "level",
+            "rule_title",
+            "timestamp",
+            "user"
+          ]
+        ],
+        "same_date_matched_pairs": 0,
+        "total_pairs": 30
+      }
+    },
+    "debiased": {
+      "date_parity_plus_parent_image": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "date_parity_only": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "raw_schema_keyset": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "weekday_plus_keycount": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "exact_date_string": {
+        "All-60": {
+          "correct": 30,
+          "n": 60,
+          "acc_pct": 50.0
+        },
+        "Conc-28": {
+          "correct": 14,
+          "n": 28,
+          "acc_pct": 50.0
+        },
+        "C3-20": {
+          "correct": 10,
+          "n": 20,
+          "acc_pct": 50.0
+        }
+      },
+      "structural_checks": {
+        "distinct_raw_keysets": [
+          [
+            "command_line",
+            "host",
+            "image",
+            "level",
+            "rule_title",
+            "timestamp",
+            "user"
+          ]
+        ],
+        "same_date_matched_pairs": 30,
+        "total_pairs": 30
+      }
+    }
+  }
+}

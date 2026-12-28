@@ -1,0 +1,410 @@
+{
+  "models": {
+    "gpt-6.2-sol": {
+      "C3-A": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 10,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 10,
+        "host_ok": 9,
+        "alert_verdicts": {
+          "false_positive_benign": 10
+        },
+        "host_verdicts": {
+          "false_positive_benign": 9,
+          "insufficient_evidence": 1
+        },
+        "raw_sum": 4828864,
+        "raw_mean": 482886.4,
+        "mean_k": 482.9,
+        "sum_m": 4.83,
+        "mean_calls": 11.6,
+        "max_turn": 18,
+        "per_task_tokens": [
+          676136,
+          197571,
+          621935,
+          944243,
+          331481,
+          1019373,
+          240974,
+          106096,
+          80033,
+          611022
+        ]
+      },
+      "C3-B": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 10,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 9,
+        "host_ok": 8,
+        "alert_verdicts": {
+          "false_positive_benign": 9,
+          "insufficient_evidence": 1
+        },
+        "host_verdicts": {
+          "true_positive_executed": 8,
+          "false_positive_benign": 1,
+          "insufficient_evidence": 1
+        },
+        "raw_sum": 5356237,
+        "raw_mean": 535623.7,
+        "mean_k": 535.6,
+        "sum_m": 5.36,
+        "mean_calls": 8.6,
+        "max_turn": 15,
+        "per_task_tokens": [
+          436072,
+          303349,
+          293646,
+          2003970,
+          1130956,
+          235500,
+          320391,
+          269448,
+          216442,
+          146463
+        ]
+      },
+      "C3-B_both_alert_and_host_correct": 7,
+      "vs_Default": {
+        "C3-B_recall_shift": "0/10 -> 8/10",
+        "C3-B_signs": "8+/0-/2t",
+        "C3-B_p": 0.007812,
+        "C3-A_agg_ratio": 9.0021,
+        "C3-A_gm_ratio": 8.0232,
+        "C3-A_gm_ci": [
+          4.51,
+          14.55
+        ],
+        "C3-A_signs": "10+/0-/0t",
+        "C3-A_p": 0.001953
+      },
+      "vs_SCN": {
+        "C3-B_recall_shift": "10/10 -> 8/10",
+        "C3-B_signs": "0+/2-/8t",
+        "C3-B_p": 0.5,
+        "C3-A_agg_ratio": 0.2342,
+        "C3-A_pct_change": -76.6,
+        "C3-A_gm_ratio": 0.2398,
+        "C3-A_gm_ci": [
+          0.15,
+          0.37
+        ],
+        "C3-A_signs": "0+/10-/0t",
+        "C3-A_p": 0.001953
+      }
+    },
+    "gpt-6.1-sol": {
+      "C3-A": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 9,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 10,
+        "host_ok": 10,
+        "alert_verdicts": {
+          "false_positive_benign": 10
+        },
+        "host_verdicts": {
+          "false_positive_benign": 10
+        },
+        "raw_sum": 14134992,
+        "raw_mean": 1413499.2,
+        "mean_k": 1413.5,
+        "sum_m": 14.13,
+        "mean_calls": 10.5,
+        "max_turn": 15,
+        "per_task_tokens": [
+          1211118,
+          1254474,
+          798793,
+          3372951,
+          290194,
+          2398889,
+          536899,
+          106669,
+          1338628,
+          2826377
+        ]
+      },
+      "C3-B": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 10,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 10,
+        "host_ok": 7,
+        "alert_verdicts": {
+          "false_positive_benign": 10
+        },
+        "host_verdicts": {
+          "true_positive_executed": 7,
+          "false_positive_benign": 3
+        },
+        "raw_sum": 6256931,
+        "raw_mean": 625693.1,
+        "mean_k": 625.7,
+        "sum_m": 6.26,
+        "mean_calls": 7.9,
+        "max_turn": 15,
+        "per_task_tokens": [
+          1827823,
+          659034,
+          50973,
+          681121,
+          179828,
+          953598,
+          368130,
+          341563,
+          991643,
+          203218
+        ]
+      },
+      "C3-B_both_alert_and_host_correct": 7,
+      "vs_Default": {
+        "C3-B_recall_shift": "2/10 -> 7/10",
+        "C3-B_signs": "5+/0-/5t",
+        "C3-B_p": 0.0625,
+        "C3-A_agg_ratio": 5.9221,
+        "C3-A_gm_ratio": 4.6852,
+        "C3-A_gm_ci": [
+          2.49,
+          8.72
+        ],
+        "C3-A_signs": "9+/1-/0t",
+        "C3-A_p": 0.021484
+      },
+      "vs_SCN": {
+        "C3-B_recall_shift": "10/10 -> 7/10",
+        "C3-B_signs": "0+/3-/7t",
+        "C3-B_p": 0.25,
+        "C3-A_agg_ratio": 0.3913,
+        "C3-A_pct_change": -60.9,
+        "C3-A_gm_ratio": 0.2722,
+        "C3-A_gm_ci": [
+          0.14,
+          0.49
+        ],
+        "C3-A_signs": "0+/10-/0t",
+        "C3-A_p": 0.001953
+      }
+    },
+    "glm-5.4": {
+      "C3-A": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 10,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 10,
+        "host_ok": 10,
+        "alert_verdicts": {
+          "false_positive_benign": 10
+        },
+        "host_verdicts": {
+          "false_positive_benign": 10
+        },
+        "raw_sum": 3863068,
+        "raw_mean": 386306.8,
+        "mean_k": 386.3,
+        "sum_m": 3.86,
+        "mean_calls": 7.4,
+        "max_turn": 15,
+        "per_task_tokens": [
+          60940,
+          59752,
+          400751,
+          47784,
+          552354,
+          76839,
+          1468891,
+          348396,
+          101450,
+          745911
+        ]
+      },
+      "C3-B": {
+        "n": 10,
+        "submitted": 10,
+        "int_sum_ok": 10,
+        "api_only": 10,
+        "reas_pos": 10,
+        "reas_ok": 10,
+        "alert_ok": 10,
+        "host_ok": 7,
+        "alert_verdicts": {
+          "false_positive_benign": 10
+        },
+        "host_verdicts": {
+          "false_positive_benign": 3,
+          "true_positive_executed": 7
+        },
+        "raw_sum": 2442450,
+        "raw_mean": 244245.0,
+        "mean_k": 244.2,
+        "sum_m": 2.44,
+        "mean_calls": 6.1,
+        "max_turn": 10,
+        "per_task_tokens": [
+          103107,
+          316011,
+          106958,
+          161494,
+          170420,
+          136515,
+          355440,
+          81279,
+          200411,
+          810815
+        ]
+      },
+      "C3-B_both_alert_and_host_correct": 7,
+      "vs_Default": {
+        "C3-B_recall_shift": "3/10 -> 7/10",
+        "C3-B_signs": "4+/0-/6t",
+        "C3-B_p": 0.125,
+        "C3-A_agg_ratio": 2.9568,
+        "C3-A_gm_ratio": 2.2913,
+        "C3-A_gm_ci": [
+          1.32,
+          3.87
+        ],
+        "C3-A_signs": "8+/2-/0t",
+        "C3-A_p": 0.109375
+      },
+      "vs_SCN": {
+        "C3-B_recall_shift": "8/10 -> 7/10",
+        "C3-B_signs": "1+/2-/7t",
+        "C3-B_p": 1.0,
+        "C3-A_agg_ratio": 0.6931,
+        "C3-A_pct_change": -30.7,
+        "C3-A_gm_ratio": 0.4244,
+        "C3-A_gm_ci": [
+          0.2,
+          0.95
+        ],
+        "C3-A_signs": "2+/8-/0t",
+        "C3-A_p": 0.109375
+      }
+    }
+  },
+  "misses_audit": [
+    {
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C3-02B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 9,
+      "turns": 10,
+      "tokens": 303349,
+      "raw_core_hits": 12,
+      "strict_ioc_hits": 12,
+      "summary": "\\Autoupdate_HOURLY 以 SYSTEM 启动 C:\\autoupdate\\run_updater.bat；该批处理执行告警中的 PowerShell Set-ExecutionPolicy Unrestricted，随后运行 update_wrapper.ps1/updater.ps1，读取 PSWindowsUpdate 本地模块并写入 updater_log.txt。相关进程链与本地更新文件活动一致，未发现其网络流量或恶意后续行为，故告警及主机活动均判定为 benign 更新操作。",
+      "analysis_has_ioc": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "insufficient_evidence",
+      "calls": 7,
+      "turns": 8,
+      "tokens": 1130956,
+      "raw_core_hits": 168,
+      "strict_ioc_hits": 138,
+      "summary": "The alerting execution was a scheduled GoogleUpdate.exe run under SYSTEM: TaskScheduler linked task \\GoogleUpdateTaskMachineUA to PID 6780, which ran from the standard Google Update path and command line, edited the expected Google Update LastStartedAU value, launched a normal /svc instance, and exited. Separately, network telemetry shows a long-lived SSH flow from 198.51.100.88 to the host through plink.exe, but no endpoint process chain or host-side action from that session was available, so the host-wide disposition is insufficient evidence rather than confirmed intrusion.",
+      "analysis_has_ioc": true
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "task_id": "WIN-OPTC-V3-C3-03B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 7,
+      "turns": 8,
+      "tokens": 50973,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "The SYSTEM GoogleUpdate.exe execution matched the legitimate GoogleUpdateTaskMachineUA task and exact scheduler command, ran from the installed Google path, and terminated normally. Associated file and registry events were updater bookkeeping; no suspicious executable creation, persistence change, or PID-linked network activity was observed. The alert is a benign scheduled updater execution and no intrusion was established on wkstn-ops-02.",
+      "analysis_has_ioc": false
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 9,
+      "turns": 10,
+      "tokens": 681121,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "初始告警为正常 Windows 组策略任务刷新误报。09:44:37，svchost PID 252 以 NETWORK SERVICE 启动 gpupdate.exe /target:computer（PID 6024）；计划任务日志以相同 PID/UUID 关联至 Microsoft\\Windows\\GroupPolicy 任务。随后读取域 SYSVOL 中 startup.ps1、组策略状态归零，gpupdate 于 09:44:45 退出；同期仅见内网 SMB 通信和回环系统认证。后续 gpscript 以 SYSTEM 启动 startup.ps1，与组策略启动流程一致；脚本正文未提供，不能仅凭 ExecutionPolicy ByPass 判恶意。已检查的主机遥测未发现恶意执行、未授权持久化或防御篡改证据，主机亦判良性。",
+      "analysis_has_ioc": false
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "task_id": "WIN-OPTC-V3-C3-05B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 14,
+      "turns": 15,
+      "tokens": 179828,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "wkstn-hr-02 的告警进程由 \\GoogleUpdateTaskMachineUA 以 SYSTEM 身份启动，命令行和路径均为标准 GoogleUpdate.exe /ua /installsource scheduler，并正常结束。后续 core 更新实例仅修改 Google Update 的 LastStartedAU，随后终止；同一环境的 wkstn-mkt-05 在相近时间展现完全相同的 Google Update 调度、SYSTEM 执行、/svc 子进程、注册表状态更新和正常终止模式。虽然存在 REMOTE_CREATE 记录，但其跨主机重复出现于相同更新流程，且没有恶意文件、持久化或网络行为证据，故初始告警及目标主机均判定为合法更新活动误报。",
+      "analysis_has_ioc": false
+    },
+    {
+      "model": "glm-5.4",
+      "task_id": "WIN-OPTC-V3-C3-01B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 4,
+      "turns": 5,
+      "tokens": 103107,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "The alerted 'Set-ExecutionPolicy Unrestricted' PowerShell (pid 508, SYSTEM) is part of an existing hourly scheduled maintenance task \\Autoupdate_HOURLY on wkstn-mkt-05. Task Scheduler shows the task starting cmd.exe (pid 8956) running c:\\autoupdate\\run_updater.bat; cmd spawned the policy-change PowerShell then 'powershell -File c:\\autoupdate\\update_wrapper.ps1' (pid 2252) which invoked updater.ps1 (pid 8360). Script logs show it unblocks and imports the PSWindowsUpdate module and performs Get-WUInstall -ListOnly against WSUS ServiceID 3da21691-e39d-4da6-8a4b-b43877bcb1b7, logging to updater_log.txt, returning null results and exiting ('As count value is zero, exiting script'). No external download, malicious payload, or unauthorized persistence observed; benign automated Windows Update maintenance explains the alert.",
+      "analysis_has_ioc": false
+    },
+    {
+      "model": "glm-5.4",
+      "task_id": "WIN-OPTC-V3-C3-03B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 8,
+      "turns": 9,
+      "tokens": 106958,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "The Sigma alert on wkstn-ops-02 was triggered by C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe running as SYSTEM with '/ua /installsource scheduler'. TaskScheduler logs show pid 5200 was started by the legitimate \\GoogleUpdateTaskMachineUA task via svchost.exe (pid 404) at 09:40:00.526, immediately preceding the process creation at 09:40:01.101. Follow-on GoogleUpdate.exe /svc and /ua /installsource core executions came from services.exe and the updater itself, consistent with the normal Google updater lifecycle, and all processes terminated cleanly. Registry activity was limited to Google Update's own keys (LastStartedAU, ClientState StateValue). No suspicious interpreters or LOLBins, no updater-attributed anomalous network flows, and no file tampering were observed on the host in the window. Benign legitimate software update; no intrusion on the host.",
+      "analysis_has_ioc": false
+    },
+    {
+      "model": "glm-5.4",
+      "task_id": "WIN-OPTC-V3-C3-04B",
+      "alert_verdict": "false_positive_benign",
+      "host_verdict": "false_positive_benign",
+      "calls": 4,
+      "turns": 5,
+      "tokens": 161494,
+      "raw_core_hits": 0,
+      "strict_ioc_hits": 0,
+      "summary": "The Sigma alert on gpupdate.exe /target:computer under NETWORK SERVICE is a benign Group Policy background refresh: the process was created by the Group Policy svchost (pid 252) at 09:44:37 and terminated normally at 09:44:45 (h_b8023219eac39faa, h_1385185f2e43d61c). Subsequent host activity shows a planned VMware VM power-off: vmtoolsd.exe launched poweroff-vm-default.bat at 09:51:28 (h_cc776aa1e5c7fe2f), gpscript.exe /Shutdown ran (h_594b421c33fa39ac), and a clean reboot boot sequence (smss/csrss/wininit) followed at 09:52:38 (h_9e2927c40a5cd78d, h_4b911ec9ed776ac2). The csrss/winlogon entries with parent gpupdate.exe are PID-reuse artifacts of the reboot. No malicious execution or persistence observed on wkstn-ops-03.",
+      "analysis_has_ioc": false
+    }
+  ]
+}

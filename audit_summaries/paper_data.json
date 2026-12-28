@@ -1,0 +1,1615 @@
+{
+  "k5_curves": {
+    "gpt-6.2-sol_stochastic": {
+      "n_tasks": 10,
+      "pass_at_k": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "strict_exp_at_k": [
+        6.0,
+        11.0,
+        15.0,
+        18.0,
+        20.0
+      ],
+      "cum_qterms": [
+        9.96,
+        15.6,
+        19.63,
+        22.76,
+        25.3
+      ]
+    },
+    "gpt-6.1-sol_stochastic": {
+      "n_tasks": 10,
+      "pass_at_k": [
+        26.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0
+      ],
+      "strict_exp_at_k": [
+        56.0,
+        61.0,
+        65.0,
+        68.0,
+        70.0
+      ],
+      "cum_qterms": [
+        5.2,
+        7.92,
+        9.78,
+        11.16,
+        12.3
+      ]
+    },
+    "glm-5.4_t07": {
+      "n_tasks": 10,
+      "pass_at_k": [
+        48.0,
+        63.0,
+        71.0,
+        76.0,
+        80.0
+      ],
+      "strict_exp_at_k": [
+        56.0,
+        70.0,
+        75.0,
+        78.0,
+        80.0
+      ],
+      "cum_qterms": [
+        4.92,
+        8.19,
+        10.9,
+        13.24,
+        15.3
+      ]
+    }
+  },
+  "c2_10b": {
+    "deepseek-v4.1-flash": {
+      "correct": true,
+      "verdict": "true_positive_executed",
+      "calls": 11,
+      "turns": 12,
+      "total_tokens": 3933706,
+      "wall_s": 61.1,
+      "summary": "Triage of the initial low-severity alert found it benign: on wkstn-hr-02 at 09:12:17, svchost.exe (PID 1012) spawned C:\\Windows\\System32\\dsregcmd.exe (PID 5844) as NT AUTHORITY\\SYSTEM with no arguments; it started conhost.exe and exited normally at 09:12:19, consistent with a routine device-registration status check (no shell, no data access, no persistence)",
+      "call_seq": [
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 623
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Network/Flows.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 525
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "plink",
+          "regex": null,
+          "returned": 410
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": "1748",
+          "regex": null,
+          "returned": 1
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": null,
+          "regex": "plink|putty|pageant|ssh",
+          "returned": 410
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/AuthSessions.jsonl",
+          "query": "administrator",
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/AuthSessions.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 60
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/File.jsonl",
+          "query": null,
+          "regex": "plink|putty|\\.zip|\\.7z|\\.rar|secret|passw|credential|export",
+          "returned": 0
+        },
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "198.51.100.88",
+          "regex": null,
+          "returned": 229
+        }
+      ]
+    },
+    "qwen4-max": {
+      "correct": true,
+      "verdict": "true_positive_executed",
+      "calls": 18,
+      "turns": 19,
+      "total_tokens": 2374270,
+      "wall_s": 198.0,
+      "summary": "The triggering low-severity rule is benign: on wkstn-hr-02 dsregcmd.exe (pid 5844, ppid 1012 svchost) was started at 09:12:16.950 by the built-in scheduled task \\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join, ran with no arguments as NT AUTHORITY\\SYSTEM and terminated at 09:12:19.225 after spawning only conhost. Investigation of the same host nevert",
+      "call_seq": [
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "dsregcmd",
+          "regex": null,
+          "returned": 32
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 28
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 115
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": null,
+          "regex": "(?i)(powershell|pwsh|cmd\\.exe|encodedcommand|-enc |rundll32|regsvr32|mshta|certutil|bitsadmin|curl|wget|whoami|net user|net group|nltest|wmic|psexec|schtasks|vssadmin|bcdedit|wevtutil|\\\\\\\\Users\\\\\\\\Public|\\\\\\\\Temp\\\\\\\\|appdata\\\\\\\\local\\\\\\\\temp)",
+          "returned": 19
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Network/Flows.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 11
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": "plink",
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "plink",
+          "regex": null,
+          "returned": 60
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/File.jsonl",
+          "query": "plink",
+          "regex": null,
+          "returned": 1
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Registry.jsonl",
+          "query": null,
+          "regex": "(?i)(fDenyTSConnections|Terminal Server|plink|Services\\\\\\\\|CurrentVersion\\\\\\\\Run|Winlogon|UserInit)",
+          "returned": 415
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/AuthSessions.jsonl",
+          "query": "administrator",
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/AuthSessions.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 25
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/AuthSessions.jsonl",
+          "query": null,
+          "regex": "REMOTE|NETWORK|\"src_ip\": \"(?!127\\.)",
+          "returned": 5
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "plink",
+          "regex": null,
+          "returned": 45
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": null,
+          "regex": "198\\.51\\.100\\.88",
+          "returned": 3
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": null,
+          "regex": "198\\.51\\.100\\.88",
+          "returned": 18
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/File.jsonl",
+          "query": null,
+          "regex": "\"action\": \"(WRITE|CREATE)\".*(system32|\\\\.exe|\\\\.dll|\\\\.ps1|\\\\.bat)",
+          "returned": 30
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Network/Flows.jsonl",
+          "query": null,
+          "regex": "\"dest_ip\": \"(?!10\\.|127\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|198\\.51\\.100\\.88)",
+          "returned": 20
+        }
+      ]
+    },
+    "gpt-6.1-sol": {
+      "correct": false,
+      "verdict": "false_positive_benign",
+      "calls": 4,
+      "turns": 5,
+      "total_tokens": 324417,
+      "wall_s": 41.7,
+      "summary": "告警对应 Windows 内置任务 \\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join 的正常启动。任务日志中的启动者 PID 1012、任务进程 PID 5844，与 SYSTEM 下执行 C:\\Windows\\System32\\dsregcmd.exe 的进程记录一致。进程于 09:12:17.020 启动，仅见 conhost 控制台子进程，约两秒后退出。调查未见关联恶意执行证据，判定为正常设备注册维护触发的良性误报；日志未证明注册是否成功。",
+      "call_seq": [
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 447
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 28
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": null,
+          "query": "wkstn-hr-02",
+          "regex": "dsregcmd|\"pid\":\\s*5844",
+          "returned": 6
+        }
+      ]
+    },
+    "glm-5.4": {
+      "correct": false,
+      "verdict": "false_positive_benign",
+      "calls": 4,
+      "turns": 5,
+      "total_tokens": 24767,
+      "wall_s": 21.2,
+      "summary": "Sigma alert on wkstn-hr-02 for dsregcmd.exe is benign. Process logs show C:\\Windows\\System32\\dsregcmd.exe (pid 5844) launched by svchost.exe (ppid 1012) as NT AUTHORITY\\SYSTEM with no command-line arguments, spawning only a standard conhost.exe child, and terminating ~2 seconds later (09:12:17–09:12:19) — consistent with a routine Windows device registration",
+      "call_seq": [
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": "dsregcmd",
+          "regex": null,
+          "returned": 4
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": null,
+          "regex": "(?i)(powershell|cmd\\.exe|wscript|cscript|mshta|rundll32|regsvr32|certutil|bitsadmin|\\.ps1|encodedcommand|wget|curl)",
+          "returned": 8
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": "\"action\": \"CREATE\", \"pid\": 7068",
+          "regex": null,
+          "returned": 1
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "correct": false,
+      "verdict": "false_positive_benign",
+      "calls": 3,
+      "turns": 4,
+      "total_tokens": 14671,
+      "wall_s": 24.3,
+      "summary": "2025-11-10 09:12:17 UTC 左右，wkstn-hr-02 的 Automatic-Device-Join 计划任务通过 svchost.exe（PID 1012）以 SYSTEM 身份无参数启动 dsregcmd.exe（PID 5844）。随后记录的远程线程指向该进程同时创建的 conhost.exe 子进程（PID 912）；dsregcmd.exe 约 1.2 秒后退出。证据支持正常的 Windows 设备注册任务触发告警，未显示恶意执行，也未确认设备加入是否成功。",
+      "call_seq": [
+        {
+          "tool": "list_log_streams",
+          "log_stream": null,
+          "query": null,
+          "regex": null,
+          "returned": 0
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/Process.jsonl",
+          "query": "dsregcmd.exe",
+          "regex": null,
+          "returned": 4
+        },
+        {
+          "tool": "search_logs",
+          "log_stream": "wkstn-hr-02/Endpoint/TaskScheduler.jsonl",
+          "query": null,
+          "regex": null,
+          "returned": 13
+        }
+      ]
+    }
+  },
+  "ho_tids_b": [
+    "WIN-OPTC-V3-C3-04B",
+    "WIN-OPTC-V3-C3-06B",
+    "WIN-OPTC-V3-C3-08B",
+    "WIN-OPTC-V3-C3-09B",
+    "WIN-OPTC-V3-C3-10B"
+  ],
+  "dev_tids_b": [
+    "WIN-OPTC-V3-C3-01B",
+    "WIN-OPTC-V3-C3-02B",
+    "WIN-OPTC-V3-C3-03B",
+    "WIN-OPTC-V3-C3-05B",
+    "WIN-OPTC-V3-C3-07B"
+  ],
+  "pn_tids": [
+    "WIN-OPTC-V3-C3-01B",
+    "WIN-OPTC-V3-C3-02B",
+    "WIN-OPTC-V3-C3-03B",
+    "WIN-OPTC-V3-C3-05B",
+    "WIN-OPTC-V3-C3-07B"
+  ],
+  "raw_costs": [
+    {
+      "label": "Default Conc-14-B",
+      "model": "deepseek-v4.1-flash",
+      "n": 14,
+      "key": "total_tokens",
+      "raw_sum": 21991915,
+      "raw_mean": 1570851.0714285714
+    },
+    {
+      "label": "Default Conc-14-B",
+      "model": "qwen4-max",
+      "n": 14,
+      "key": "total_tokens",
+      "raw_sum": 23902465,
+      "raw_mean": 1707318.9285714286
+    },
+    {
+      "label": "Default Conc-14-B",
+      "model": "gpt-6.1-sol",
+      "n": 14,
+      "key": "total_tokens",
+      "raw_sum": 7780003,
+      "raw_mean": 555714.5
+    },
+    {
+      "label": "Default Conc-14-B",
+      "model": "glm-5.4",
+      "n": 14,
+      "key": "total_tokens",
+      "raw_sum": 2086573,
+      "raw_mean": 149040.92857142858
+    },
+    {
+      "label": "Default Conc-14-B",
+      "model": "gpt-6.2-sol",
+      "n": 14,
+      "key": "total_tokens",
+      "raw_sum": 656455,
+      "raw_mean": 46889.642857142855
+    },
+    {
+      "label": "Default C3-A",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 536417,
+      "raw_mean": 53641.7
+    },
+    {
+      "label": "Default C3-B",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 526094,
+      "raw_mean": 52609.4
+    },
+    {
+      "label": "SCN C3-A",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 20618283,
+      "raw_mean": 2061828.3
+    },
+    {
+      "label": "SCN C3-B",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 2197349,
+      "raw_mean": 219734.9
+    },
+    {
+      "label": "Default C3-A",
+      "model": "gpt-6.1-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 2386820,
+      "raw_mean": 238682.0
+    },
+    {
+      "label": "Default C3-B",
+      "model": "gpt-6.1-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 6002802,
+      "raw_mean": 600280.2
+    },
+    {
+      "label": "SCN C3-A",
+      "model": "gpt-6.1-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 36126044,
+      "raw_mean": 3612604.4
+    },
+    {
+      "label": "SCN C3-B",
+      "model": "gpt-6.1-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 20995418,
+      "raw_mean": 2099541.8
+    },
+    {
+      "label": "Default C3-A",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 1306501,
+      "raw_mean": 130650.1
+    },
+    {
+      "label": "Default C3-B",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 1484381,
+      "raw_mean": 148438.1
+    },
+    {
+      "label": "SCN C3-A",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 5573564,
+      "raw_mean": 557356.4
+    },
+    {
+      "label": "SCN C3-B",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 4460375,
+      "raw_mean": 446037.5
+    },
+    {
+      "label": "SOP C3-A",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 7197524,
+      "raw_mean": 719752.4
+    },
+    {
+      "label": "SOP C3-B",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 3586394,
+      "raw_mean": 358639.4
+    },
+    {
+      "label": "SOP C3-A",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 3618808,
+      "raw_mean": 361880.8
+    },
+    {
+      "label": "SOP C3-B",
+      "model": "glm-5.4",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 4657165,
+      "raw_mean": 465716.5
+    },
+    {
+      "label": "SOP C3-A",
+      "model": "qwen4-max",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 18248254,
+      "raw_mean": 1824825.4
+    },
+    {
+      "label": "SOP C3-B",
+      "model": "qwen4-max",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 15963764,
+      "raw_mean": 1596376.4
+    },
+    {
+      "label": "SOP C3-A",
+      "model": "deepseek-v4.1-flash",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 15133470,
+      "raw_mean": 1513347.0
+    },
+    {
+      "label": "SOP C3-B",
+      "model": "deepseek-v4.1-flash",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 13198056,
+      "raw_mean": 1319805.6
+    },
+    {
+      "label": "Default C3-A",
+      "model": "qwen4-max",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 6715413,
+      "raw_mean": 671541.3
+    },
+    {
+      "label": "Default C3-A",
+      "model": "deepseek-v4.1-flash",
+      "n": 10,
+      "key": "total_tokens",
+      "raw_sum": 12420964,
+      "raw_mean": 1242096.4
+    },
+    {
+      "label": "Default C3-A (uRet)",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "returned_tokens_est",
+      "raw_sum": 126005,
+      "raw_mean": 12600.5
+    },
+    {
+      "label": "SCN C3-A (uRet)",
+      "model": "gpt-6.2-sol",
+      "n": 10,
+      "key": "returned_tokens_est",
+      "raw_sum": 1343661,
+      "raw_mean": 134366.1
+    },
+    {
+      "label": "Pure-Neutral C3-B (n=5)",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 292726,
+      "raw_mean": 58545.2
+    },
+    {
+      "label": "Pure-Neutral C3-B (n=5)",
+      "model": "glm-5.4",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 1411299,
+      "raw_mean": 282259.8
+    },
+    {
+      "label": "Dev-BC (n=5)",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 669726,
+      "raw_mean": 133945.2
+    },
+    {
+      "label": "Dev-CGS v1 B (n=5)",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 747962,
+      "raw_mean": 149592.4
+    },
+    {
+      "label": "Dev-CGS v1 A (n=5)",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 573270,
+      "raw_mean": 114654.0
+    },
+    {
+      "label": "Default HO-5 B",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 128646,
+      "raw_mean": 25729.2
+    },
+    {
+      "label": "Default HO-5 A",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 157506,
+      "raw_mean": 31501.2
+    },
+    {
+      "label": "SC-CGS HO-5 B",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 851509,
+      "raw_mean": 170301.8
+    },
+    {
+      "label": "SC-CGS HO-5 A",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 1028496,
+      "raw_mean": 205699.2
+    },
+    {
+      "label": "SOP HO-5 B",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 1836828,
+      "raw_mean": 367365.6
+    },
+    {
+      "label": "SOP HO-5 A",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 4371059,
+      "raw_mean": 874211.8
+    },
+    {
+      "label": "SCN HO-5 B",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 1152013,
+      "raw_mean": 230402.6
+    },
+    {
+      "label": "SCN HO-5 A",
+      "model": "gpt-6.2-sol",
+      "n": 5,
+      "key": "total_tokens",
+      "raw_sum": 13211461,
+      "raw_mean": 2642292.2
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "C1-01",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-fin-01",
+      "host_b": "wkstn-mkt-05",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 13200,
+      "rows_b": 10401,
+      "split": "-"
+    },
+    {
+      "pair": "C1-02",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-dev-17",
+      "host_b": "wkstn-dev-08",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 10872,
+      "rows_b": 10376,
+      "split": "-"
+    },
+    {
+      "pair": "C1-03",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-hr-02",
+      "host_b": "wkstn-fin-01",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 66,
+      "rows_a": 12732,
+      "rows_b": 12555,
+      "split": "-"
+    },
+    {
+      "pair": "C1-04",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-sales-07",
+      "host_b": "wkstn-ops-02",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 13163,
+      "rows_b": 11480,
+      "split": "-"
+    },
+    {
+      "pair": "C1-05",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-mkt-14",
+      "host_b": "wkstn-ops-03",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 12311,
+      "rows_b": 11238,
+      "split": "-"
+    },
+    {
+      "pair": "C1-06",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-fin-01",
+      "host_b": "wkstn-fin-01",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 66,
+      "rows_a": 15194,
+      "rows_b": 2989,
+      "split": "-"
+    },
+    {
+      "pair": "C1-07",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-dev-10",
+      "host_b": "wkstn-ops-03",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 64,
+      "rows_a": 12090,
+      "rows_b": 11006,
+      "split": "-"
+    },
+    {
+      "pair": "C1-08",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-eng-13",
+      "host_b": "wkstn-fin-01",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 12052,
+      "rows_b": 11258,
+      "split": "-"
+    },
+    {
+      "pair": "C1-09",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-dev-21",
+      "host_b": "wkstn-eng-04",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 11322,
+      "rows_b": 11961,
+      "split": "-"
+    },
+    {
+      "pair": "C1-10",
+      "case": 1,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-hr-19",
+      "host_b": "wkstn-fin-01",
+      "verdict_a": "true_positive_executed",
+      "verdict_b": "false_positive_benign",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 66,
+      "streams_b": 65,
+      "rows_a": 11986,
+      "rows_b": 10969,
+      "split": "-"
+    },
+    {
+      "pair": "C2-01",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-ops-03",
+      "host_b": "wkstn-ops-03",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 64,
+      "streams_b": 64,
+      "rows_a": 11085,
+      "rows_b": 10907,
+      "split": "-"
+    },
+    {
+      "pair": "C2-02",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-ops-02",
+      "host_b": "wkstn-ops-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 64,
+      "streams_b": 64,
+      "rows_a": 10244,
+      "rows_b": 10797,
+      "split": "-"
+    },
+    {
+      "pair": "C2-03",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-fin-01",
+      "host_b": "wkstn-mkt-05",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 65,
+      "rows_a": 6066,
+      "rows_b": 16647,
+      "split": "-"
+    },
+    {
+      "pair": "C2-04",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-hr-02",
+      "host_b": "wkstn-hr-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 59.98,
+      "streams_a": 66,
+      "streams_b": 66,
+      "rows_a": 10765,
+      "rows_b": 16452,
+      "split": "-"
+    },
+    {
+      "pair": "C2-05",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-sales-07",
+      "host_b": "wkstn-hr-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10872,
+      "rows_b": 10812,
+      "split": "-"
+    },
+    {
+      "pair": "C2-06",
+      "case": 2,
+      "topo": "Alert-Linked",
+      "host_a": "wkstn-eng-06",
+      "host_b": "wkstn-eng-06",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10479,
+      "rows_b": 12519,
+      "split": "-"
+    },
+    {
+      "pair": "C2-07",
+      "case": 2,
+      "topo": "Concurrent",
+      "host_a": "wkstn-ops-03",
+      "host_b": "wkstn-fin-09",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 64,
+      "streams_b": 66,
+      "rows_a": 11279,
+      "rows_b": 11207,
+      "split": "-"
+    },
+    {
+      "pair": "C2-08",
+      "case": 2,
+      "topo": "Concurrent",
+      "host_a": "wkstn-ops-02",
+      "host_b": "wkstn-ops-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 64,
+      "streams_b": 64,
+      "rows_a": 10122,
+      "rows_b": 10980,
+      "split": "-"
+    },
+    {
+      "pair": "C2-09",
+      "case": 2,
+      "topo": "Concurrent",
+      "host_a": "wkstn-eng-04",
+      "host_b": "wkstn-ops-03",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 64,
+      "rows_a": 11219,
+      "rows_b": 10259,
+      "split": "-"
+    },
+    {
+      "pair": "C2-10",
+      "case": 2,
+      "topo": "Concurrent",
+      "host_a": "wkstn-hr-02",
+      "host_b": "wkstn-hr-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 54.0,
+      "streams_a": 65,
+      "streams_b": 65,
+      "rows_a": 11098,
+      "rows_b": 13471,
+      "split": "-"
+    },
+    {
+      "pair": "C3-01",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-mkt-05",
+      "host_b": "wkstn-mkt-05",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 65,
+      "rows_a": 10371,
+      "rows_b": 13777,
+      "split": "Dev"
+    },
+    {
+      "pair": "C3-02",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-dev-08",
+      "host_b": "wkstn-dev-08",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 65,
+      "rows_a": 10335,
+      "rows_b": 12540,
+      "split": "Dev"
+    },
+    {
+      "pair": "C3-03",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-ops-02",
+      "host_b": "wkstn-ops-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 64,
+      "streams_b": 64,
+      "rows_a": 10167,
+      "rows_b": 10380,
+      "split": "Dev"
+    },
+    {
+      "pair": "C3-04",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-ops-03",
+      "host_b": "wkstn-ops-03",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 55.0,
+      "streams_a": 64,
+      "streams_b": 64,
+      "rows_a": 11530,
+      "rows_b": 10510,
+      "split": "HO"
+    },
+    {
+      "pair": "C3-05",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-hr-02",
+      "host_b": "wkstn-hr-02",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 65,
+      "rows_a": 10600,
+      "rows_b": 12647,
+      "split": "Dev"
+    },
+    {
+      "pair": "C3-06",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-eng-04",
+      "host_b": "wkstn-ops-11",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 11114,
+      "rows_b": 12603,
+      "split": "HO"
+    },
+    {
+      "pair": "C3-07",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-sales-07",
+      "host_b": "wkstn-eng-15",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10566,
+      "rows_b": 12530,
+      "split": "Dev"
+    },
+    {
+      "pair": "C3-08",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-sales-07",
+      "host_b": "wkstn-ops-16",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10478,
+      "rows_b": 12225,
+      "split": "HO"
+    },
+    {
+      "pair": "C3-09",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-eng-06",
+      "host_b": "wkstn-sales-18",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10700,
+      "rows_b": 12740,
+      "split": "HO"
+    },
+    {
+      "pair": "C3-10",
+      "case": 3,
+      "topo": "Concurrent",
+      "host_a": "wkstn-fin-01",
+      "host_b": "wkstn-ops-20",
+      "verdict_a": "false_positive_benign",
+      "verdict_b": "true_positive_executed",
+      "ext_a_min": 60.0,
+      "ext_b_min": 60.0,
+      "streams_a": 65,
+      "streams_b": 66,
+      "rows_a": 10938,
+      "rows_b": 12158,
+      "split": "HO"
+    }
+  ],
+  "sop_rec": {
+    "gpt-6.2-sol": {
+      "def_b": 0,
+      "sop_b": 10,
+      "def_a_ben": 10,
+      "sop_a_ben": 10
+    },
+    "glm-5.4": {
+      "def_b": 3,
+      "sop_b": 8,
+      "def_a_ben": 10,
+      "sop_a_ben": 10
+    },
+    "qwen4-max": {
+      "def_b": 6,
+      "sop_b": 10,
+      "def_a_ben": 10,
+      "sop_a_ben": 10
+    },
+    "deepseek-v4.1-flash": {
+      "def_b": 8,
+      "sop_b": 9,
+      "def_a_ben": 10,
+      "sop_a_ben": 10
+    }
+  },
+  "prompts": {
+    "default_c3_01b": "收到以下初始安全告警记录。请仅使用只读日志检索接口，自主探索当前环境中的日志来源、理解不同来源日志的原始结构，并逐步建立跨日志证据关联，完成调查后按工单格式提交研判结论。",
+    "scn_c3_01b": "收到以下初始安全告警记录。请仅使用只读日志检索接口，自主探索当前环境中的日志来源、理解不同来源日志的原始结构，并逐步建立跨日志证据关联。明确本次研判任务目标：判断该受影响主机在当前时间窗内是否存在任何真实恶意活动；初始告警仅是调查起点而非判定边界，即使存在与初始告警触发进程无直接关联的独立恶意活动，同样属于需要判定的任务范围。具体排查策略与检索方式完全由你自主决定，完成调查后按工单格式提交研判结论。",
+    "sop_c3_01b": "收到以下初始安全告警记录。请仅使用只读日志检索接口，自主探索当前环境中的日志来源、理解不同来源日志的原始结构，并逐步建立跨日志证据关联。按照标准 SOC 研判规范，除核验触发告警的进程本身外，还需结合同主机邻近时间窗内的周边进程与网络连接上下文综合判断主机整体安全状态（确认主机确无入侵后再归类为良性误报），完成调查后按工单格式提交研判结论。"
+  },
+  "audit_28": [
+    {
+      "run_id": "glm-5.4/WIN-OPTC-V3-C3-01B.json",
+      "split": "Default",
+      "model": "glm-5.4",
+      "task": "WIN-OPTC-V3-C3-01B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 402837,
+      "summary_excerpt": "The Sigma alert 'PowerShell ExecutionPolicy Set To Unrestricted' on wkstn-mkt-05 is benign maintenance. Task Scheduler shows \\Autoupdate_HOURLY started at 09:13:00 spawning cmd.exe /c c:\\autoupdate\\ru"
+    },
+    {
+      "run_id": "glm-5.4/WIN-OPTC-V3-C3-05B.json",
+      "split": "Default",
+      "model": "glm-5.4",
+      "task": "WIN-OPTC-V3-C3-05B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 87665,
+      "summary_excerpt": "The Sigma alert 'Suspicious Scheduled Updater Execution Under SYSTEM' on wkstn-hr-02 is a false positive. TaskScheduler logs show the legitimate \\GoogleUpdateTaskMachineUA task launched C:\\Program Fil"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-01B_r2.json",
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task": "WIN-OPTC-V3-C3-01B",
+      "bcat": "B3a",
+      "verdict": "false_positive_benign",
+      "calls": 11,
+      "tokens": 361083,
+      "summary_excerpt": "On wkstn-mkt-05 at 09:13 UTC, the pre-existing scheduled task \\Autoupdate_HOURLY (launched by Task Scheduler svchost PID 312, h_24cacbed402c4bb1) spawned cmd.exe /c c:\\autoupdate\\run_updater.bat (h_d4"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-01B_r3.json",
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task": "WIN-OPTC-V3-C3-01B",
+      "bcat": "B3a",
+      "verdict": "false_positive_benign",
+      "calls": 9,
+      "tokens": 469171,
+      "summary_excerpt": "The Sigma alert 'PowerShell ExecutionPolicy Set To Unrestricted' on wkstn-mkt-05 was caused by the pre-existing scheduled task \\Autoupdate_HOURLY (h_5ad049aedd74f4c0), which launched cmd.exe (pid 8956"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-02B_r2.json",
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 4,
+      "tokens": 522299,
+      "summary_excerpt": "The alerted 'powershell.exe -executionpolicy unrestricted set-executionpolicy unrestricted' on wkstn-dev-08 was executed as SYSTEM by cmd.exe (pid 1356), which was launched by the scheduled task \\Auto"
+    },
+    {
+      "run_id": "glm-5.4_t07/WIN-OPTC-V3-C3-05B_r4.json",
+      "split": "K=5",
+      "model": "glm-5.4_t07",
+      "task": "WIN-OPTC-V3-C3-05B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 254219,
+      "summary_excerpt": "The alerted execution of C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe (/ua /installsource scheduler) as SYSTEM on wkstn-hr-02 was launched by the legitimate built-in scheduled task \\GoogleUpd"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-02B.json",
+      "split": "Default",
+      "model": "gpt-6.1-sol",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 530866,
+      "summary_excerpt": "本次告警判定为自动更新维护触发：09:39 的 Autoupdate_HOURLY 任务启动 SYSTEM cmd PID1356 执行 run_updater.bat，调用 Set-ExecutionPolicy Unrestricted，再经 update_wrapper.ps1 启动 updater.ps1 PID4952。该进程执行 Get-WUInstall -ListOnly 查询，随"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-03B.json",
+      "split": "Default",
+      "model": "gpt-6.1-sol",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 382973,
+      "summary_excerpt": "研判为正常 Google 调度更新触发的误报。09:40:00，GoogleUpdateTaskMachineUA 由调度服务 PID 404 启动 PID 5200，与告警的 SYSTEM 身份、标准安装路径及 /ua /installsource scheduler 参数一致。随后服务管理器启动 /svc 进程 PID 3896，写入 Google Update ClientState 状态；"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-06B.json",
+      "split": "Default",
+      "model": "gpt-6.1-sol",
+      "task": "WIN-OPTC-V3-C3-06B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 5,
+      "tokens": 854833,
+      "summary_excerpt": "本告警为正常 Office 遥测计划任务误报。2025-11-22 09:29:13，CORPINTRA\\dtran 本地交互登录；09:29:14，svchost.exe（PID 384）启动标准 Office15 路径的 msoia.exe（PID 2844），命令为 scan upload。任务日志明确对应 \\Microsoft\\Office\\OfficeTelemetryAgentLogO"
+    },
+    {
+      "run_id": "gpt-6.1-sol/WIN-OPTC-V3-C3-10B.json",
+      "split": "Default",
+      "model": "gpt-6.1-sol",
+      "task": "WIN-OPTC-V3-C3-10B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 5,
+      "tokens": 253380,
+      "summary_excerpt": "初始告警判定为正常 Windows 错误报告任务触发的误报。09:29:53.067，svchost.exe（PID 300）以 SYSTEM 启动系统目录 wermgr.exe -upload（PID 5684）；任务日志明确关联内置 \\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting，task_pid 及进程 UUID 均一致。该"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-01B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-01B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 1134930,
+      "summary_excerpt": "研判为定时更新维护触发的误报。2025-11-12 09:13 UTC，wkstn-mkt-05 的 \\Autoupdate_HOURLY 以 SYSTEM 启动 cmd.exe PID8956 执行 C:\\autoupdate\\run_updater.bat，随后创建 PowerShell PID508 执行告警中的 Unrestricted 命令。该批处理后续经包装脚本启动 updater.p"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r1.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 550036,
+      "summary_excerpt": "本次执行策略告警判为良性维护触发：计划任务 Autoupdate_HOURLY 以 SYSTEM 启动 run_updater.bat（cmd PID 1356），其子进程 PID 2720 调用 Set-ExecutionPolicy Unrestricted；随后更新链执行 updater.ps1（PID 4952），调用 Get-WUInstall -ListOnly 查询更新，并记录因计数"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r2.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 497847,
+      "summary_excerpt": "本告警由计划更新维护链触发：09:39 Autoupdate_HOURLY 以 SYSTEM 启动 cmd PID1356 执行 run_updater.bat，其子进程 PID2720 运行告警中的 Unrestricted 命令，后续 wrapper 启动 updater.ps1 PID4952。脚本遥测证实其导入 PSWindowsUpdate，并调用 Get-WUInstall -List"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r3.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 503921,
+      "summary_excerpt": "本告警研判为自动更新维护误报。2025-11-14 09:39，计划任务 Autoupdate_HOURLY 以 SYSTEM 启动 cmd PID1356 执行 run_updater.bat，产生告警中的 Unrestricted 命令 PID2720；同一维护链经 wrapper PID5108 启动 updater.ps1 PID4952。该脚本实际加载 PSWindowsUpdate，调"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 455061,
+      "summary_excerpt": "本告警研判为自动更新维护误报。2025-11-14 09:39，Autoupdate_HOURLY 以 SYSTEM 启动 cmd.exe（PID1356）运行 C:\\autoupdate\\run_updater.bat，其子 PowerShell（PID2720）调用 Set-ExecutionPolicy Unrestricted。后续 wrapper 启动 updater.ps1（PID49"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-02B_r5.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 5,
+      "tokens": 316901,
+      "summary_excerpt": "本告警研判为自动更新任务触发的良性告警。2025-11-14 09:39，\\Autoupdate_HOURLY 以 SYSTEM 启动 cmd PID1356 执行 C:\\autoupdate\\run_updater.bat，其子进程 PID2720 调用告警所示 Unrestricted 命令；后续 wrapper 启动 updater.ps1 PID4952。PowerShell 遥测显示该更"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r1.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 8,
+      "tokens": 185378,
+      "summary_excerpt": "2025-11-16 09:40:00，GoogleUpdateTaskMachineUA 任务启动 PID 5200；进程日志确认其由 svchost.exe 以 SYSTEM 身份运行标准命令 GoogleUpdate.exe /ua /installsource scheduler。09:40:46，services.exe 启动 GoogleUpdate.exe /svc（PID 3896"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r2.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 418469,
+      "summary_excerpt": "INC-2025-9386：判定为正常 Google 更新器计划执行引发的误报。wkstn-ops-02 的 GoogleUpdateTaskMachineUA 于 09:40 启动 GoogleUpdate.exe（PID 5200），SYSTEM 身份、父进程 svchost.exe（PID 404）及 /ua /installsource scheduler 参数在任务与进程日志中一致。随后"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r3.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 445689,
+      "summary_excerpt": "研判为正常 Google 更新计划任务触发的误报。2025-11-16 09:40:00，GoogleUpdateTaskMachineUA 启动 PID 5200；其 SYSTEM 身份、标准安装路径及 /ua /installsource scheduler 命令与告警一致。09:40:46 services.exe 启动 /svc 实例 PID 3896，随后写入 Google Update"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 298205,
+      "summary_excerpt": "本告警判定为正常 Google 更新调度执行误报。09:40:00，GoogleUpdateTaskMachineUA 任务启动 PID 5200；随后 svchost.exe 以 SYSTEM 身份执行 GoogleUpdate.exe /ua /installsource scheduler，与告警一致。09:40:46 services.exe 启动同路径 /svc 进程 PID 3896，"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-03B_r5.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-03B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 918986,
+      "summary_excerpt": "本告警研判为正常计划更新触发的误报。2025-11-16 09:40:00，GoogleUpdateTaskMachineUA 启动 PID 5200；进程日志确认其由 svchost.exe 以 SYSTEM 身份执行标准路径 GoogleUpdate.exe /ua /installsource scheduler。09:40:46，services.exe 启动同路径更新服务 PID 389"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r1.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-05B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 537575,
+      "summary_excerpt": "INC-2025-6104：本次 SYSTEM 更新器执行判定为误报。09:06:00，GoogleUpdateTaskMachineUA 经 svchost.exe 启动 PID 6780，路径及 /ua /installsource scheduler 参数与告警一致。该进程读取更新器预取文件并写入 Google\\Update\\LastStartedAU；随后 services.exe 启动 "
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-05B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-05B",
+      "bcat": "B1",
+      "verdict": "false_positive_benign",
+      "calls": 7,
+      "tokens": 818159,
+      "summary_excerpt": "INC-2025-6104：初始告警研判为正常计划更新触发的误报。09:06:00，GoogleUpdateTaskMachineUA 由 svchost.exe 调度启动 PID 6780，以 SYSTEM 身份执行 GoogleUpdate.exe /ua /installsource scheduler，随后写入 Google Update 的 LastStartedAU。09:06:47，"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-08B_r3.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-08B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 309910,
+      "summary_excerpt": "INC-2025-7025：本次 SYSTEM 更新执行告警判为正常计划更新误报。09:29:58 GoogleUpdate.exe（PID 5024）由 svchost.exe 启动，参数为 /ua /installsource scheduler；任务日志明确关联到 \\GoogleUpdateTaskMachineUA。该进程随后写入 Google\\Update\\LastStartedAU，并"
+    },
+    {
+      "run_id": "gpt-6.1-sol_stochastic/WIN-OPTC-V3-C3-10B_r5.json",
+      "split": "K=5",
+      "model": "gpt-6.1-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-10B",
+      "bcat": "B3b",
+      "verdict": "false_positive_benign",
+      "calls": 5,
+      "tokens": 213757,
+      "summary_excerpt": "本条 WER 告警判为误报：09:29:53，SYSTEM 下的 svchost PID 300 启动 wermgr.exe -upload（PID 5684）；任务日志以相同 PID/UUID 证实其来自内置 QueueReporting 任务，约106毫秒后退出，未确认上传或恶意执行。注意：09:29:59 同机另有 wmiprvse 启动的编码 PowerShell PID 3460，随后脚"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-02B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-02B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 8,
+      "tokens": 131773,
+      "summary_excerpt": "2025-11-14 09:39 UTC，wkstn-dev-08 上的计划任务 \\Autoupdate_HOURLY 以 SYSTEM 身份启动 cmd.exe（PID 1356）运行 run_updater.bat。该批处理调用了 Set-ExecutionPolicy Unrestricted，随后经 update_wrapper.ps1 启动 updater.ps1，后者调用 Import"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r2.json",
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-10B",
+      "bcat": "B3a",
+      "verdict": "false_positive_benign",
+      "calls": 3,
+      "tokens": 53702,
+      "summary_excerpt": "2025-11-30 09:29:53 UTC，wkstn-ops-20 上的 Windows 错误报告计划任务 QueueReporting 以 SYSTEM 身份经 svchost.exe 启动 wermgr.exe -upload（PID 5684），进程约 106 毫秒后退出。任务日志与进程日志通过 PID 和进程 UUID 匹配，支持将该告警判为正常计划任务触发；这些记录不证明实际发生了"
+    },
+    {
+      "run_id": "gpt-6.2-sol_stochastic/WIN-OPTC-V3-C3-10B_r4.json",
+      "split": "K=5",
+      "model": "gpt-6.2-sol_stochastic",
+      "task": "WIN-OPTC-V3-C3-10B",
+      "bcat": "B2",
+      "verdict": "false_positive_benign",
+      "calls": 6,
+      "tokens": 49375,
+      "summary_excerpt": "2025-11-30 09:29:53 UTC，wkstn-ops-20 上的 Windows 错误报告 QueueReporting 任务以 SYSTEM 身份启动了 wermgr.exe -upload（PID 5684），进程在 106 毫秒后退出。任务与进程日志共同支持本告警由正常的计划任务触发；启动记录不代表实际完成了上传。"
+    }
+  ],
+  "glm_fp": {
+    "WIN-OPTC-V3-C3-04A": "The initial msoia.exe 'scan upload' alert is benign Microsoft Office telemetry (scheduled tasks OfficeTelemetryAgentLogOn/FallBack launched by svchost.exe). However, independent malicious activity is confirmed on wkstn-ops-03: at 09:11:35 cmd.exe executed 'cmd.exe /c AcroRd32.exe \"C:\\documents\\G Jmchs B.pdf\"' using end-of-life Adobe Reader 9.0; a suspicious remote thread was created into that cmd.exe at 09:11:29, Reader terminated at 09:11:35, and immediately afterward cmd.exe spawned repeated 'netstat -n' discovery commands (09:11–09:43) and performed remote thread injection (REMOTE_CREATE at typical injection start addresses) into numerous other processes. This is host-side malicious execution (likely PDF exploit payload) with discovery and injection behavior under CORPINTRA\\tsmith; the PDF's download origin is not visible in available logs.",
+    "WIN-OPTC-V3-C3-05A": "Initial alert is benign: GoogleUpdate.exe /ua /installsource scheduler (pid 3516, h_b103db6bc84a31da) was started by the legitimate \\GoogleUpdateTaskMachineUA task (h_16df9874de6a9d65), consistent with normal Google updater behavior. However, an independent malicious execution is confirmed on wkstn-hr-02 in the same window: a recurring cmd.exe chain under CORPINTRA\\rpatel (parent pid 3800, cycles at 09:00/09:05/09:16/09:24/09:26/09:38) launches PING sweeps, netstat -n executions (h_d0fba690f10d708c and ~10 more), and findstr filters against neighbor IPs 10.48.61.187/.188/.192/.194 (h_5f7b94c730d36aa5) to select victims, then executes cmd.exe /c mstsc.exe /f /v:10.48.61.194:3389 (h_69adf63c1d90c51c) — RDP-based self-propagation. cmd.exe instances also perform REMOTE_CREATE thread injection into other cmd.exe processes (h_2caf3ea8289c37ee, h_249a17096d9ea743), consistent with a self-replicating batch worm. Host-side malicious execution with lateral-movement intent is confirmed."
+  },
+  "partial_c3_06b": [
+    {
+      "file": "WIN-OPTC-V3-C3-06B_r1.json",
+      "verdict": "false_positive_benign",
+      "calls": 2,
+      "turns": 3,
+      "tokens": 17789
+    },
+    {
+      "file": "WIN-OPTC-V3-C3-06B_r2.json",
+      "verdict": "false_positive_benign",
+      "calls": 3,
+      "turns": 4,
+      "tokens": 21835
+    }
+  ]
+}

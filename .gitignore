@@ -4,5 +4,6 @@ __pycache__/
 data/
 outputs/
 figures/*.png
+figures/*.pdf
 .DS_Store
 Thumbs.db
