@@ -1,6 +1,6 @@
 # Benign Alert, Compromised Host: Scope and Stopping in Tool-Using Language Models
 
-Anonymous code and reproducibility artifact for the submission *"Benign Alert, Compromised Host: Scope and Stopping in Tool-Using Language Models"*.
+Anonymous code and reproducibility artifact for the submission *"Benign Alert, Compromised Host: Scope and Stopping in Tool-Using Language Models"* (introducing the **ScopeTrace** trajectory-level evaluation protocol).
 
 > **Complete Appendix & Experimental Results Archive**: For the complete experimental tables, statistical registries, replay audits, case studies, and benchmark verification tables across all **1,193** runs (Appendices B–F, Tables 8–38), see **[`docs/EXTENDED_APPENDIX_RESULTS.md`](docs/EXTENDED_APPENDIX_RESULTS.md)** and the pre-computed machine-exported JSON/CSV summaries under [`audit_summaries/`](audit_summaries/).
 
